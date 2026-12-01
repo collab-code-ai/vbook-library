@@ -8,7 +8,7 @@
   "description": "【Đường cái + Toàn dân cầu sinh + Quỷ dị kiểu Trung Quốc + Danh Sách Cộng Điểm + Cực đạo lưu】\n\nTận thế kinh hoàng giáng xuống toàn cầu. Quỷ dị, cương thi, yêu, ma, tà ma, ác quỷ cùng vô số quái vật lần lượt xuất hiện...\n\nThành thị luân hãm, sinh mạng con người rẻ rúng như cỏ rác.\n\nGiữa tận thế vô hạn khủng bố, muốn sống sót, nhân loại chỉ có thể trở thành người sở hữu Danh Sách siêu phàm, đau khổ giãy giụa trên Cầu Sinh Chi Lộ không có điểm cuối, không ngừng tiến về phía trước.\n\nNgười khác thức tỉnh Danh Sách Bác Sĩ, Danh Sách Cầu Sinh Giả, Danh Sách Siêu Nhân, Danh Sách Thợ Máy, Danh Sách Ngự Thú Sư, Danh Sách Đạo Sĩ, Danh Sách Kiếm Tiên...\n\nCòn thứ Trịnh Sanh thức tỉnh lại là Danh Sách Cộng Điểm!\n\nThể chất quá yếu? Cộng điểm! Cộng điểm!\nKhông có kỳ vật siêu phàm? Cộng điểm! Cộng điểm!\nKỹ năng quá phế? Cộng điểm! Cộng điểm!\n\nVạn vật đều có thể cộng điểm!\n\nKhi vô hạn khủng bố ập đến, khóe miệng Trịnh Sanh nhếch lên. Hắn ngửa mặt lên trời cuồng tiếu, thân thể không ngừng bành trướng...\n\n“Hệ thống, cho ta cộng điểm!”",
   "cover": "books/fanqie-7634359094794521662/cover.png",
   "status": "unknown",
-  "updatedAt": "2026-12-01T06:25:06.681Z",
+  "updatedAt": "2026-12-01T09:04:46.218Z",
   "language": "vi",
   "chapters": [
     {
@@ -20,6 +20,60 @@
       "sourceUrls": [
         "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7634359148326437438/"
       ]
+    },
+    {
+      "id": "chapter-0002",
+      "title": "Chương 2: Thi thể khô lâu",
+      "order": 2,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0002.html"
+    },
+    {
+      "id": "chapter-0003",
+      "title": "Chương 3: Hoa hướng dương trắng",
+      "order": 3,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0003.html"
+    },
+    {
+      "id": "chapter-0004",
+      "title": "Chương 4: Quỷ dị kinh khủng, cộng điểm trấn an một chút",
+      "order": 4,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0004.html"
+    },
+    {
+      "id": "chapter-0005",
+      "title": "Chương 5: Máu chó đen",
+      "order": 5,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0005.html"
+    },
+    {
+      "id": "chapter-0006",
+      "title": "Chương 6: Súng săn kiểu cũ",
+      "order": 6,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0006.html"
+    },
+    {
+      "id": "chapter-0007",
+      "title": "Chương 7: Quá lãng phí",
+      "order": 7,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0007.html"
+    },
+    {
+      "id": "chapter-0008",
+      "title": "Chương 8: Thành thị nhân loại",
+      "order": 8,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0008.html"
+    },
+    {
+      "id": "chapter-0009",
+      "title": "Chương 9: Chó đen Trấn Tà",
+      "order": 9,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0009.html"
+    },
+    {
+      "id": "chapter-0010",
+      "title": "Chương 10: Dấu chân đen",
+      "order": 10,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0010.html"
     }
   ],
   "volumes": []
