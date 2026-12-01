@@ -8,7 +8,7 @@
   "description": "【Đường cái + Toàn dân cầu sinh + Quỷ dị kiểu Trung Quốc + Danh Sách Cộng Điểm + Cực đạo lưu】\n\nTận thế kinh hoàng giáng xuống toàn cầu. Quỷ dị, cương thi, yêu, ma, tà ma, ác quỷ cùng vô số quái vật lần lượt xuất hiện...\n\nThành thị luân hãm, sinh mạng con người rẻ rúng như cỏ rác.\n\nGiữa tận thế vô hạn khủng bố, muốn sống sót, nhân loại chỉ có thể trở thành người sở hữu Danh Sách siêu phàm, đau khổ giãy giụa trên Cầu Sinh Chi Lộ không có điểm cuối, không ngừng tiến về phía trước.\n\nNgười khác thức tỉnh Danh Sách Bác Sĩ, Danh Sách Cầu Sinh Giả, Danh Sách Siêu Nhân, Danh Sách Thợ Máy, Danh Sách Ngự Thú Sư, Danh Sách Đạo Sĩ, Danh Sách Kiếm Tiên...\n\nCòn thứ Trịnh Sanh thức tỉnh lại là Danh Sách Cộng Điểm!\n\nThể chất quá yếu? Cộng điểm! Cộng điểm!\nKhông có kỳ vật siêu phàm? Cộng điểm! Cộng điểm!\nKỹ năng quá phế? Cộng điểm! Cộng điểm!\n\nVạn vật đều có thể cộng điểm!\n\nKhi vô hạn khủng bố ập đến, khóe miệng Trịnh Sanh nhếch lên. Hắn ngửa mặt lên trời cuồng tiếu, thân thể không ngừng bành trướng...\n\n“Hệ thống, cho ta cộng điểm!”",
   "cover": "books/fanqie-7634359094794521662/cover.png",
   "status": "unknown",
-  "updatedAt": "2026-12-01T09:04:46.218Z",
+  "updatedAt": "2026-12-02T01:40:00+07:00",
   "language": "vi",
   "chapters": [
     {
@@ -74,6 +74,108 @@
       "title": "Chương 10: Dấu chân đen",
       "order": 10,
       "path": "books/fanqie-7634359094794521662/chapters/chapter-0010.html"
+    },
+    {
+      "id": "chapter-0011",
+      "title": "Chương 11: Phân tổ",
+      "order": 11,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0011.html"
+    },
+    {
+      "id": "chapter-0012",
+      "title": "Chương 12: Nhân Diện Tri Chu Quỷ",
+      "order": 12,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0012.html"
+    },
+    {
+      "id": "chapter-0013",
+      "title": "Chương 13: Ba con ác quỷ",
+      "order": 13,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0013.html"
+    },
+    {
+      "id": "chapter-0014",
+      "title": "Chương 14: Ăn thế thân",
+      "order": 14,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0014.html"
+    },
+    {
+      "id": "chapter-0015",
+      "title": "Chương 15: Trịnh Sanh bị đánh dấu",
+      "order": 15,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0015.html"
+    },
+    {
+      "id": "chapter-0016",
+      "title": "Chương 16: Kết giới mạng nhện",
+      "order": 16,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0016.html"
+    },
+    {
+      "id": "chapter-0017",
+      "title": "Chương 17: Tuyệt cảnh!",
+      "order": 17,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0017.html"
+    },
+    {
+      "id": "chapter-0018",
+      "title": "Chương 18: Trịnh Sanh đẫm máu chó đen",
+      "order": 18,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0018.html"
+    },
+    {
+      "id": "chapter-0019",
+      "title": "Chương 19: Kỳ vật cấm kỵ: Tham Dục Đôn Quái",
+      "order": 19,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0019.html"
+    },
+    {
+      "id": "chapter-0020",
+      "title": "Chương 20: Hiến tế: Hắc Nha Trần Khôn quỷ dị",
+      "order": 20,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0020.html"
+    },
+    {
+      "id": "chapter-0021",
+      "title": "Chương 21: Ma quỷ cơ bắp!",
+      "order": 21,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0021.html"
+    },
+    {
+      "id": "chapter-0022",
+      "title": "Chương 22: Danh Sách: 【Lực Sĩ】",
+      "order": 22,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0022.html"
+    },
+    {
+      "id": "chapter-0023",
+      "title": "Chương 23: Cẩu ca, tất cả đều vì hòa bình thế giới",
+      "order": 23,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0023.html"
+    },
+    {
+      "id": "chapter-0024",
+      "title": "Chương 24: Đánh giết trành quỷ, thu được lượng lớn điểm cầu sinh",
+      "order": 24,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0024.html"
+    },
+    {
+      "id": "chapter-0025",
+      "title": "Chương 25: Huyết mạch thức tỉnh",
+      "order": 25,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0025.html"
+    },
+    {
+      "id": "chapter-0026",
+      "title": "Chương 26: Chó đen thức tỉnh, tinh quái?",
+      "order": 26,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0026.html"
+    },
+    {
+      "id": "chapter-0027",
+      "title": "Chương 27: Danh Sách Ngự Thú Sư",
+      "order": 27,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0027.html"
     }
   ],
   "volumes": []
