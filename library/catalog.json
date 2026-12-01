@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-11-15T16:20:49.951Z",
+  "updatedAt": "2026-12-01T06:00:00.066Z",
   "books": [
     {
       "id": "dp-700-fabric-data-engineering-audio",
@@ -51,6 +51,19 @@
         "DP-600",
         "Microsoft Learn"
       ]
+    },
+    {
+      "id": "fanqie-7634359094794521662",
+      "title": "Toàn dân sinh tồn kinh dị: Ta thức tỉnh Danh Sách Cộng Điểm!",
+      "edition": "normal",
+      "baseTitle": "Toàn dân sinh tồn kinh dị: Ta thức tỉnh Danh Sách Cộng Điểm!",
+      "author": "",
+      "description": "",
+      "cover": "",
+      "status": "unknown",
+      "updatedAt": "2026-12-01T06:00:00.066Z",
+      "latestChapter": "Chương 1: Danh Sách Cộng Điểm!",
+      "bookPath": "books/fanqie-7634359094794521662/book.json"
     }
   ]
 }

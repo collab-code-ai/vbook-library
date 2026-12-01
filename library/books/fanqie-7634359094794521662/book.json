@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "fanqie-7634359094794521662",
+  "title": "Toàn dân sinh tồn kinh dị: Ta thức tỉnh Danh Sách Cộng Điểm!",
+  "edition": "normal",
+  "baseTitle": "Toàn dân sinh tồn kinh dị: Ta thức tỉnh Danh Sách Cộng Điểm!",
+  "author": "",
+  "description": "",
+  "cover": "",
+  "status": "unknown",
+  "updatedAt": "2026-12-01T06:00:00.066Z",
+  "language": "vi",
+  "chapters": [
+    {
+      "id": "chapter-0001",
+      "title": "Chương 1: Danh Sách Cộng Điểm!",
+      "order": 1,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0001.html",
+      "sourceChapterId": "7634359148326437438",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7634359148326437438/"
+      ]
+    }
+  ],
+  "volumes": []
+}
