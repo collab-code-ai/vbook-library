@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-01T09:04:46.218Z",
+  "updatedAt": "2026-12-01T20:02:00+07:00",
   "books": [
     {
       "id": "dp-700-fabric-data-engineering-audio",
@@ -64,6 +64,22 @@
       "updatedAt": "2026-12-01T09:04:46.218Z",
       "latestChapter": "Chương 10: Dấu chân đen",
       "bookPath": "books/fanqie-7634359094794521662/book.json"
+    },
+    {
+      "id": "qidian-1045999486",
+      "title": "Tu hành giả này đang hóa thành tà ma!",
+      "baseTitle": "Tu hành giả này đang hóa thành tà ma!",
+      "edition": "normal",
+      "author": "Điềm Hóa Vạn Vật",
+      "description": "Chương Văn cùng sư phụ Phó Du Vân tu luyện một môn ma công vô danh. Trong thế giới tà ma hoành hành, hắn vừa tìm cách chữa trị chứng tẩu hỏa nhập ma của sư phụ, vừa khám phá con đường tu hành của riêng mình.",
+      "status": "unknown",
+      "genres": [
+        "Huyền huyễn",
+        "Quỷ dị"
+      ],
+      "updatedAt": "2026-12-01T20:02:00+07:00",
+      "latestChapter": "Chương 12: Tà ma dị động",
+      "bookPath": "books/qidian-1045999486/book.json"
     }
   ]
 }

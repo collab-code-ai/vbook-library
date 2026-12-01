@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "qidian-1045999486",
+  "title": "Tu hành giả này đang hóa thành tà ma!",
+  "baseTitle": "Tu hành giả này đang hóa thành tà ma!",
+  "edition": "normal",
+  "author": "Điềm Hóa Vạn Vật",
+  "description": "Chương Văn cùng sư phụ Phó Du Vân tu luyện một môn ma công vô danh. Trong thế giới tà ma hoành hành, hắn vừa tìm cách chữa trị chứng tẩu hỏa nhập ma của sư phụ, vừa khám phá con đường tu hành của riêng mình.",
+  "status": "unknown",
+  "genres": [
+    "Huyền huyễn",
+    "Quỷ dị"
+  ],
+  "updatedAt": "2026-12-01T20:02:00+07:00",
+  "language": "vi",
+  "sourceTitle": "这个修行者正在化为邪祟！",
+  "sourceUrls": [
+    "https://www.sangtacviet.xyz/truyen/qidian/1/1045999486/"
+  ],
+  "chapters": [
+    {
+      "id": "chapter-0001",
+      "title": "Chương 1: Tẩu hỏa nhập ma",
+      "order": 1,
+      "path": "books/qidian-1045999486/chapters/chapter-0001.html",
+      "sourceChapterId": "854533921",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/qidian/1/1045999486/854533921/"
+      ]
+    },
+    {
+      "id": "chapter-0002",
+      "title": "Chương 2: Phương pháp tu hành",
+      "order": 2,
+      "path": "books/qidian-1045999486/chapters/chapter-0002.html",
+      "sourceChapterId": "854582174",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/qidian/1/1045999486/854582174/"
+      ]
+    },
+    {
+      "id": "chapter-0003",
+      "title": "Chương 3: Người sống nhập quan",
+      "order": 3,
+      "path": "books/qidian-1045999486/chapters/chapter-0003.html",
+      "sourceChapterId": "854669286",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/qidian/1/1045999486/854669286/"
+      ]
+    },
+    {
+      "id": "chapter-0004",
+      "title": "Chương 4: Tà ma",
+      "order": 4,
+      "path": "books/qidian-1045999486/chapters/chapter-0004.html",
+      "sourceChapterId": "854673621",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/qidian/1/1045999486/854673621/"
+      ]
+    },
+    {
+      "id": "chapter-0005",
+      "title": "Chương 5: Giả tà ma",
+      "order": 5,
+      "path": "books/qidian-1045999486/chapters/chapter-0005.html",
+      "sourceChapterId": "854828414",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/qidian/1/1045999486/854828414/"
+      ]
+    },
+    {
+      "id": "chapter-0006",
+      "title": "Chương 6: Thoát đi",
+      "order": 6,
+      "path": "books/qidian-1045999486/chapters/chapter-0006.html",
+      "sourceChapterId": "854830685",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/qidian/1/1045999486/854830685/"
+      ]
+    },
+    {
+      "id": "chapter-0007",
+      "title": "Chương 7: Thu dọn tàn cuộc",
+      "order": 7,
+      "path": "books/qidian-1045999486/chapters/chapter-0007.html",
+      "sourceChapterId": "854973608",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/qidian/1/1045999486/854973608/"
+      ]
+    },
+    {
+      "id": "chapter-0008",
+      "title": "Chương 8: Tránh đầu sóng ngọn gió",
+      "order": 8,
+      "path": "books/qidian-1045999486/chapters/chapter-0008.html",
+      "sourceChapterId": "854974744",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/qidian/1/1045999486/854974744/"
+      ]
+    },
+    {
+      "id": "chapter-0009",
+      "title": "Chương 9: Đòi báo đáp",
+      "order": 9,
+      "path": "books/qidian-1045999486/chapters/chapter-0009.html",
+      "sourceChapterId": "855142106",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/qidian/1/1045999486/855142106/"
+      ]
+    },
+    {
+      "id": "chapter-0010",
+      "title": "Chương 10: Chạy trốn trong đêm",
+      "order": 10,
+      "path": "books/qidian-1045999486/chapters/chapter-0010.html",
+      "sourceChapterId": "855142598",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/qidian/1/1045999486/855142598/"
+      ]
+    },
+    {
+      "id": "chapter-0011",
+      "title": "Chương 11: Thiên tài",
+      "order": 11,
+      "path": "books/qidian-1045999486/chapters/chapter-0011.html",
+      "sourceChapterId": "855315888",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/qidian/1/1045999486/855315888/"
+      ]
+    },
+    {
+      "id": "chapter-0012",
+      "title": "Chương 12: Tà ma dị động",
+      "order": 12,
+      "path": "books/qidian-1045999486/chapters/chapter-0012.html",
+      "sourceChapterId": "855315370",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/qidian/1/1045999486/855315370/"
+      ]
+    }
+  ],
+  "volumes": []
+}
