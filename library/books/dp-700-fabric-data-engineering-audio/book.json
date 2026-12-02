@@ -12,7 +12,7 @@
     "DP-700",
     "Audio"
   ],
-  "updatedAt": "2026-11-12T10:08:03.677Z",
+  "updatedAt": "2026-12-03T02:34:00+07:00",
   "chapters": [],
   "volumes": [
     {
@@ -292,6 +292,50 @@
           "path": "books/dp-700-fabric-data-engineering-audio/volumes/learning-path-06-exam-review/dp700-exam-review-26-modules.html",
           "audioStandardVersion": "1.0",
           "sourceDescription": "Nội dung ôn thi trong cuộc trò chuyện, dựa trên DP700-LP1.pdf đến DP700-LP5.pdf; bài tổng ôn diễn giải lại để nghe bằng TTS."
+        },
+        {
+          "id": "dp700-exam-traps-d3-3-optimize-performance",
+          "title": "Ôn thi DP-700 | D3.3 – Optimize performance (23 tình huống bẫy)",
+          "order": 2,
+          "path": "books/dp-700-fabric-data-engineering-audio/volumes/learning-path-06-exam-review/dp700-exam-traps-d3-3-optimize-performance.html",
+          "audioStandardVersion": "1.0",
+          "sourceDescription": "DP-700_Batch-09_D3.3_Optimize-Performance.md; D3.3.001–D3.3.023. Bài giảng TTS chuyển đổi từ 23 tình huống tự biên soạn, không phải câu thi thật.",
+          "sourceUrls": [
+            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700",
+            "https://learn.microsoft.com/en-gb/fabric/fundamentals/table-maintenance-optimization",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-lake-time-travel",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-lake-vacuum",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-lake-z-order",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-api",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-table-maintenance",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/liquid-clustering",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/native-execution-engine-overview",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/spark-monitoring-best-practices",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/table-compaction",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/troubleshoot-spark-memory-performance",
+            "https://learn.microsoft.com/en-us/fabric/data-factory/copy-activity-performance-and-scalability-guide",
+            "https://learn.microsoft.com/en-us/fabric/data-factory/dataflow-gen2-performance-best-practices",
+            "https://learn.microsoft.com/en-us/fabric/data-factory/foreach-activity",
+            "https://learn.microsoft.com/en-us/fabric/data-factory/monitor-copy-activity",
+            "https://learn.microsoft.com/en-us/fabric/data-warehouse/data-clustering",
+            "https://learn.microsoft.com/en-us/fabric/data-warehouse/guidelines-warehouse-performance",
+            "https://learn.microsoft.com/en-us/fabric/data-warehouse/query-insights",
+            "https://learn.microsoft.com/en-us/fabric/data-warehouse/statistics",
+            "https://learn.microsoft.com/en-us/fabric/data-warehouse/tables",
+            "https://learn.microsoft.com/en-us/fabric/fundamentals/delta-lake-overview",
+            "https://learn.microsoft.com/en-us/fabric/real-time-analytics/data-policies",
+            "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/monitor-capacity-consumption",
+            "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/monitor-logs-scaleout-events",
+            "https://learn.microsoft.com/en-us/kusto/management/materialized-views/materialized-view-overview?view=microsoft-fabric",
+            "https://learn.microsoft.com/en-us/kusto/query/best-practices?view=microsoft-fabric",
+            "https://learn.microsoft.com/en-us/kusto/query/materialize-function?view=microsoft-fabric",
+            "https://learn.microsoft.com/fabric/data-engineering/delta-optimization-and-v-order",
+            "https://learn.microsoft.com/fabric/data-factory/copy-data-activity",
+            "https://learn.microsoft.com/fabric/data-factory/copy-performance-sql-databases",
+            "https://learn.microsoft.com/fabric/data-factory/data-factory-limitations",
+            "https://learn.microsoft.com/fabric/real-time-intelligence/event-streams/configure-settings",
+            "https://learn.microsoft.com/kusto/management/cache-policy?view=microsoft-fabric"
+          ]
         }
       ]
     }
