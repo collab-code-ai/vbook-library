@@ -1,0 +1,60 @@
+<p>Khi xây dựng lớp dữ liệu phục vụ phân tích, có thể tạo View, Function, Stored Procedure hoặc bảng vật lý. Hãy dựa vào loại kết quả, khả năng ghi dữ liệu và Engine thực thi để chọn đúng công cụ.</p>
+<p>Muốn cung cấp tổng doanh thu theo tháng mà không lưu bản sao 100 triệu dòng.</p>
+<p>View thông thường lưu định nghĩa truy vấn, không lưu kết quả vật lý. Ví dụ dùng CREATE VIEW trên bảng Sales, nhóm OrderDate theo năm và tháng, rồi tính SUM của Revenue. Engine thực hiện logic khi truy vấn.</p>
+<p>View khi không cần bản sao; bảng tổng hợp hoặc materialization nếu cần lưu kết quả. View không mặc định nhanh hơn Table.</p>
+<p>Endpoint read-only nên không thể CREATE VIEW, FUNCTION hay PROCEDURE?</p>
+<p>Structured Query Language, viết tắt SQL. Structured là có cấu trúc, Query là truy vấn, Language là ngôn ngữ. SQL được sử dụng để truy vấn và quản lý dữ liệu quan hệ.</p>
+<p>Transact-SQL, viết tắt T-SQL, là phần mở rộng của SQL dùng trong các hệ thống của Microsoft. Phạm vi lệnh thực tế phụ thuộc Engine.</p>
+<p>Read-only với dữ liệu Delta không đồng nghĩa cấm SQL metadata objects. Endpoint hỗ trợ View, Function, Stored Procedure trong T-SQL surface area; không cho INSERT/UPDATE/DELETE trực tiếp trên Delta. Stored Procedure SELECT có thể dùng.</p>
+<p>Không nên dùng Stored Procedure để vượt giới hạn read-only; dùng Spark ghi Delta.</p>
+<p>Muốn tự duy trì Gold từ Silver bằng khai báo SQL.</p>
+<p>Materialized Lake View lưu kết quả, View thông thường không. Spark SQL: dùng CREATE MATERIALIZED LAKE VIEW để tạo monthly sales ở lớp Gold, lấy bảng Sales ở lớp Silver rồi nhóm theo mã khách hàng và cộng Amount. Fabric có thể quản lý dependency và refresh theo khả năng hỗ trợ.</p>
+<p>Kusto Query Language, viết tắt KQL. Kusto là tên công nghệ, Query là truy vấn, Language là ngôn ngữ. KQL dùng để truy vấn và phân tích dữ liệu sự kiện.</p>
+<p>Không nhầm Materialized Lake View với SQL View hay KQL Materialized View; kiểm tra trạng thái tính năng.</p>
+<p>Muốn truyền StartDate/EndDate vào View.</p>
+<p>SQL View thông thường không nhận parameter. Lọc View ở SELECT bên ngoài; inline table-valued function nhận tham số và trả table; procedure thực thi nhiều bước.</p>
+<p>Table-valued Function, viết tắt TVF. Table-valued là có giá trị trả về dạng bảng, Function là hàm. TVF có thể nhận tham số và trả về tập dòng.</p>
+<p>View cho logic không tham số; TVF cho kết quả có thể JOIN; procedure cho quy trình.</p>
+<p>Value Added Tax, viết tắt VAT. Value là giá trị, Added là gia tăng, Tax là thuế. VAT là thuế giá trị gia tăng.</p>
+<p>Tính VAT từng dòng và trả tất cả giao dịch một Customer.</p>
+<p>User-defined Function, viết tắt UDF. User-defined là do người dùng định nghĩa, Function là hàm. UDF đóng gói phép tính có thể tái sử dụng.</p>
+<p>Scalar trả một giá trị; TVF trả table. Scalar ví dụ trả về số tiền Amount nhân 10 phần trăm để tính VAT. Inline TVF trả về bảng OrderID và Amount của khách hàng có CustomerID bằng tham số truyền vào. Cần kiểm tra T-SQL surface area và giới hạn scalar UDF.</p>
+<p>Không nên mặc định mọi UDF SQL Server được hỗ trợ; chọn đúng kiểu kết quả.</p>
+<p>Đọc staging, update Dimension, insert Fact, audit log.</p>
+<p>Data Manipulation Language, viết tắt DML. Data là dữ liệu, Manipulation là thao tác, Language là ngôn ngữ. DML là nhóm lệnh thao tác dữ liệu như INSERT, UPDATE và DELETE.</p>
+<p>Function không được thiết kế cho quy trình DML nhiều bước. Procedure có thể thực hiện DML, parameter và transaction được hỗ trợ; ví dụ dùng INSERT SELECT đưa OrderID và Amount từ StageSales vào FactSales trong procedure.</p>
+<p>Extract, Transform và Load, viết tắt ETL. Extract là trích xuất, Transform là chuyển đổi, Load là nạp. ETL lấy dữ liệu từ nguồn, xử lý rồi nạp vào đích.</p>
+<p>Function cho tính toán tái sử dụng; Stored Procedure cho ETL nhiều bước; View cho lớp truy vấn.</p>
+<p>Procedure tổng hợp doanh thu cần chạy 07:00 mỗi ngày.</p>
+<p>Procedure không tự là Scheduler. Pipeline gọi Procedure qua Activity phù hợp; Schedule kích hoạt Pipeline. Event-driven orchestration khi cần phản ứng theo sự kiện.</p>
+<p>Không tạo Procedure rồi kỳ vọng tự chạy; thiết lập orchestration.</p>
+<p>View không chứa Salary, nhưng user vẫn có SELECT bảng nguồn.</p>
+<p>Column-level Security, viết tắt CLS. Column-level là cấp cột, Security là bảo mật. Đây là cách kiểm soát những cột được phép đọc.</p>
+<p>Object-level Security, viết tắt OLS. Object-level là cấp đối tượng, Security là bảo mật. Cơ chế này hạn chế truy cập vào các đối tượng như bảng hoặc cột.</p>
+<p>View không thu hồi quyền trực tiếp. Kiểm tra permissions View và Base Table, GRANT và REVOKE/CLS hoặc OLS tương ứng. View có thể trình bày tập cột hạn chế khi người dùng không có đường truy cập rộng hơn.</p>
+<p>Không nên dùng View như security boundary duy nhất nếu base table vẫn đọc được.</p>
+<p>Muốn tái sử dụng kết quả JOIN giữa nhiều câu SQL.</p>
+<p>Common Table Expression, viết tắt CTE. Common là dùng chung, Table là bảng, Expression là biểu thức. CTE là tập kết quả được đặt tên trong phạm vi một câu lệnh.</p>
+<p>Phạm vi tồn tại khác nhau. CTE: câu lệnh ngay sau định nghĩa. Temporary Table: session theo hỗ trợ. View: đối tượng truy vấn lưu lâu dài. Permanent Table: dữ liệu vật lý.</p>
+<p>CTE không tự materialize; temp table cho nhiều câu lệnh trong session; View cho logic tái sử dụng.</p>
+<p>Tiếp theo là làm giàu dữ liệu bằng cột và bảng mới, đồng thời giữ đúng lớp xử lý.</p>
+<p>Muốn Profit bằng Revenue trừ Cost nhưng không sửa nguồn.</p>
+<p>Data Analysis Expressions, viết tắt DAX. Data là dữ liệu, Analysis là phân tích, Expressions là biểu thức. Đây là ngôn ngữ biểu thức và truy vấn dùng với mô hình ngữ nghĩa.</p>
+<p>Có thể enrich ở query layer hoặc materialize vật lý. View: dùng SELECT lấy OrderID, Revenue, Cost và tính Profit bằng Revenue trừ Cost. Table Transformation cho dữ liệu vật lý dùng bởi nhiều engine; DAX Measure cho phép tính theo filter context.</p>
+<p>Không thêm cột nguồn nếu chỉ cần query; không dùng cột cố định thay measure động.</p>
+<p>INSERT SELECT vào GoldSales chưa tồn tại.</p>
+<p>Create Table As Select, viết tắt CTAS. Create Table là tạo bảng, As Select là từ kết quả truy vấn SELECT. CTAS tạo bảng mới và nạp dữ liệu từ truy vấn.</p>
+<p>INSERT SELECT yêu cầu bảng đích có sẵn. CTAS: dùng CREATE TABLE AS SELECT để tạo GoldSales từ kết quả nhóm theo CustomerID và cộng Amount. SELECT INTO tạo bảng mới theo khả năng hỗ trợ. INSERT SELECT thêm dữ liệu vào bảng đã có; MERGE upsert.</p>
+<p>Không nên dùng CTAS như append; không INSERT SELECT khi target chưa tồn tại.</p>
+<p>Tạo Gold Table trên Lakehouse SQL endpoint bị từ chối.</p>
+<p>Cùng SQL nhưng khác engine. Spark SQL: dùng CREATE TABLE với USING DELTA và AS SELECT để tạo Gold Sales từ Silver Sales, chỉ lấy dòng có Amount lớn hơn không. Warehouse dùng T-SQL tạo bảng; Lakehouse SQL endpoint đọc Delta và tạo View.</p>
+<p>Chọn Spark tạo Delta, T-SQL tạo Warehouse Table; không cấp thêm quyền để vượt giới hạn endpoint.</p>
+<p>Người dùng chọn Currency động, Developer lưu ConvertedRevenue cố định.</p>
+<p>ETL tính khi xử lý, Measure tính theo Filter Context. Tỷ giá lịch sử cố định mỗi giao dịch phù hợp cột vật lý. Tỷ giá theo lựa chọn người dùng cần Measure và mô hình tỷ giá thích hợp.</p>
+<p>Không nên mặc định chuyển mọi phép tính xuống Warehouse; phân biệt row-level fixed và context-dependent.</p>
+<p>Hai Query dùng Customers, cần tự nhận thay đổi logic gốc.</p>
+<p>Reference duy trì dependency, Duplicate tạo bản sao độc lập. Reference tham chiếu kết quả Query gốc; Duplicate sao chép các bước hiện có. Reference không đảm bảo Query gốc chỉ chạy một lần; staging hoặc materialized intermediate giúp kiểm soát thực thi.</p>
+<p>Reference cho tái sử dụng logic; Duplicate cho chỉnh độc lập; không coi Reference là cache.</p>
+<p>Phân loại Gold/Silver/Bronze, tính Profit phức tạp.</p>
+<p>Power Query có nhiều cách thêm cột. Conditional Column phù hợp IF đơn giản; Custom Column cho M expression. Ví dụ nếu Revenue từ 100 triệu trở lên thì gán Gold, nếu từ 50 triệu đến dưới 100 triệu thì Silver, còn lại Bronze. Add Column from Examples, Merge hoặc Invoke Custom Function tùy nhu cầu.</p>
+<p>Không nên dùng ví dụ suy luận tự động mà không kiểm tra; Merge bổ sung thuộc tính từ bảng khác.</p>

@@ -1,0 +1,100 @@
+<p>Trước khi phân tích dữ liệu, cần biết dữ liệu nằm ở đâu và sẽ truy cập bằng cách nào. Không phải lúc nào cũng cần sao chép. Các tình huống sau giúp phân biệt Connection, công cụ khám phá dữ liệu, công cụ nạp và loại kho lưu trữ.</p>
+<p>Structured Query Language, viết tắt SQL. Structured là có cấu trúc, Query là truy vấn, Language là ngôn ngữ. SQL được sử dụng để truy vấn và quản lý dữ liệu quan hệ.</p>
+<p>5 Model dùng một Azure SQL DB, có cần 5 bộ Credentials?</p>
+<p>Nguồn và cách kết nối là hai khái niệm khác. Một nguồn có thể có nhiều Connection; Shareable Cloud Connection có thể phục vụ nhiều Item được hỗ trợ. Quản lý quyền sử dụng tập trung.</p>
+<p>Không tạo Database mới chỉ để đổi Credentials; không chia sẻ mật khẩu trực tiếp.</p>
+<p>10 Model cần quản lý một bộ Credentials.</p>
+<p>Personal gắn người dùng, Shareable có thể tái sử dụng. Tạo Shareable Cloud Connection, cấu hình Credentials và cấp quyền sử dụng cho người cần kết nối, sau đó gắn Model vào Connection. Quyền Use không mặc định cho phép sửa Credentials hoặc chia sẻ Connection.</p>
+<p>Chọn Shareable khi dùng chung; phân biệt Owner và User.</p>
+<p>SQL Server nội bộ và Azure SQL public endpoint.</p>
+<p>Gateway giải quyết đường kết nối mạng. On-premises Gateway cho nguồn nội bộ; Azure SQL public có thể dùng cloud connection. Private Endpoint xem VNet Gateway hoặc phương thức mạng được hỗ trợ.</p>
+<p>Gateway không tự cấp quyền Database; không cài cho mọi nguồn cloud.</p>
+<p>Nhiều Dataflow/Model và người dùng cần gateway chung.</p>
+<p>High Availability, viết tắt HA. High là cao, Availability là tính sẵn sàng. HA giúp dịch vụ vẫn hoạt động khi một thành phần bị gián đoạn.</p>
+<p>Personal Mode không hướng tới workload doanh nghiệp dùng chung. Standard hỗ trợ quản trị tập trung, nhiều người dùng và workload tương thích, HA cluster. Personal dành cho phạm vi Power BI cá nhân.</p>
+<p>Không nên chọn Personal chỉ vì dễ cài; chọn Standard cho đội nhóm.</p>
+<p>Azure Data Lake Storage, viết tắt ADLS. Azure là nền tảng Microsoft, Data Lake là hồ dữ liệu, Storage là lưu trữ. ADLS lưu dữ liệu phân tích trên Azure.</p>
+<p>Nhân viên nghỉ, Pipeline không truy cập ADLS.</p>
+<p>Credential cá nhân phụ thuộc vòng đời tài khoản. Workspace Identity do Fabric quản lý; cấp quyền ADLS phù hợp rồi dùng phương thức xác thực được Connector hỗ trợ. Service Principal là lựa chọn workload identity khác.</p>
+<p>Identity không tự có quyền Storage; kiểm tra Connector support.</p>
+<p>Entra xác thực thành công nhưng query báo Access Denied.</p>
+<p>Identity and Access Management, viết tắt IAM. Identity là danh tính, Access là truy cập, Management là quản lý. IAM kiểm soát danh tính và quyền truy cập.</p>
+<p>Token hợp lệ không đồng nghĩa có quyền dữ liệu. Kiểm tra database SELECT, IAM, firewall/network, quyền Connection và danh tính thực thi.</p>
+<p>Gateway Online không chứng minh credentials đúng; test connection không bảo đảm mọi bảng đọc được.</p>
+<p>Sau kết nối dữ liệu, xét cách tìm nguồn dữ liệu trong tổ chức.</p>
+<p>Muốn tìm toàn bộ Data Assets, có cần tạo Lakehouse danh mục?</p>
+<p>Catalog không phải Data Store. OneLake lưu dữ liệu; OneLake Catalog khám phá, tìm kiếm, quản trị Asset. Quyền truy cập quản lý riêng.</p>
+<p>Catalog không tự cấp Read hoặc lưu Delta Tables.</p>
+<p>Tìm Certified Model và luồng Event Hubs.</p>
+<p>Change Data Capture, viết tắt CDC. Change là thay đổi, Data là dữ liệu, Capture là ghi nhận. CDC ghi nhận thao tác thêm, sửa hoặc xóa để không phải đọc lại toàn bộ nguồn.</p>
+<p>Hai Discovery tool khác trọng tâm. Catalog tìm Model/Lakehouse/Warehouse. Real-Time Hub khám phá streams, CDC sources, Fabric Job Events và data-in-motion.</p>
+<p>Không nên chọn Real-Time Hub chỉ vì dữ liệu Batch refresh thường xuyên.</p>
+<p>Tìm thấy Certified Model nhưng không tạo Report được.</p>
+<p>Row-level Security, viết tắt RLS. Row-level là cấp dòng, Security là bảo mật. Cơ chế này giới hạn các dòng dữ liệu mà người dùng được phép đọc.</p>
+<p>Object-level Security, viết tắt OLS. Object-level là cấp đối tượng, Security là bảo mật. Cơ chế này hạn chế truy cập vào các đối tượng như bảng hoặc cột.</p>
+<p>Tìm thấy không đồng nghĩa được truy cập. Discoverable cho phép thấy metadata và request access; Read và Build và license cần được cấp. RLS và OLS vẫn thực thi.</p>
+<p>Certified không tự cấp Build, Request Access không phải Granted Access.</p>
+<p>Khám phá IoT, lọc sự kiện, lưu lịch sử và gửi cảnh báo.</p>
+<p>Real-Time Intelligence, viết tắt RTI. Real-Time là thời gian thực, Intelligence là phân tích và khai thác thông tin. Đây là nhóm khả năng phân tích sự kiện của Fabric.</p>
+<p>Kusto Query Language, viết tắt KQL. Kusto là tên công nghệ, Query là truy vấn, Language là ngôn ngữ. KQL dùng để truy vấn và phân tích dữ liệu sự kiện.</p>
+<p>Real-Time Hub không thay thế mọi thành phần RTI. Hub khám phá; Eventstream ingest/process/route; Eventhouse lưu/query KQL; Activator điều kiện/hành động; Real-Time Dashboard trực quan.</p>
+<p>Chọn đúng chức năng; không dùng Hub làm kho dữ liệu.</p>
+<p>Khi đã tìm được nguồn, lựa chọn tiếp theo là đọc trực tiếp hay sao chép dữ liệu.</p>
+<p>10 terabyte Delta ADLS, không muốn bản sao.</p>
+<p>Không phải mọi kịch bản cần copy. Shortcut tham chiếu nguồn; Copy Activity ghi dữ liệu vật lý đích; cân nhắc độ độc lập, bảo mật, xử lý và hiệu suất.</p>
+<p>Zero-copy: Shortcut; bản sao độc lập: Copy; biến đổi: Dataflow/Notebook.</p>
+<p>Comma-separated Values, viết tắt CSV. Comma-separated nghĩa là phân tách bằng dấu phẩy, Values là các giá trị. Đây là định dạng tệp văn bản lưu dữ liệu dạng hàng và cột.</p>
+<p>Shortcut trỏ CSV, muốn Direct Lake.</p>
+<p>Standard Shortcut không tự chuyển định dạng. CSV trong Files khác Delta Table. Có thể chuyển bằng Notebook/Dataflow Gen2 hoặc Shortcut Transformations hỗ trợ.</p>
+<p>Không nên dùng shortcut thông thường thay chuyển định dạng; Direct Lake cần bảng tương thích.</p>
+<p>Extract, Transform và Load, viết tắt ETL. Extract là trích xuất, Transform là chuyển đổi, Load là nạp. ETL lấy dữ liệu từ nguồn, xử lý rồi nạp vào đích.</p>
+<p>Cần copy trong ETL, đồng bộ định kỳ và làm sạch Power Query.</p>
+<p>Mục tiêu tối ưu khác nhau. Copy Activity trong Pipeline nhiều bước; Copy Job đơn giản hóa full/incremental copy; Dataflow Gen2 biến đổi Power Query; Notebook cho custom code.</p>
+<p>Không nên dùng Copy Job thay toàn bộ orchestration; không chọn Dataflow chỉ vì có khả năng copy.</p>
+<p>Azure SQL được mirror liên tục vào OneLake.</p>
+<p>Có nhiều loại Mirroring. Database Mirroring sao chép dữ liệu/thay đổi; Metadata Mirroring đồng bộ metadata và tham chiếu; Open Mirroring cho hệ thống bên ngoài gửi thay đổi theo giao thức hỗ trợ.</p>
+<p>Không đồng nhất mọi Mirroring với Shortcut.</p>
+<p>Create, Read, Update và Delete, viết tắt CRUD. Bốn từ lần lượt nghĩa là tạo, đọc, cập nhật và xóa bản ghi.</p>
+<p>Ứng dụng muốn CRUD trên Mirrored Tables.</p>
+<p>Mirror phục vụ Analytics, không phải database vận hành. Ghi tại Source DB; Fabric replicate cho phân tích. Curated Tables được tạo riêng cho transformation.</p>
+<p>Không chuyển ứng dụng ghi sang mirrored SQL endpoint.</p>
+<p>100 triệu dòng, 10.000 thay đổi/ngày, cần cập nhật liên tục.</p>
+<p>Chiến lược khác nhau về độ trễ và thay đổi được phát hiện. Full đọc lại; Incremental đọc mới/thay đổi; CDC nhận insert/update/delete tùy nguồn; Mirroring quản lý replication nguồn hỗ trợ.</p>
+<p>Watermark thường không phát hiện hard delete; cần xét CDC/Mirroring.</p>
+<p>Tiếp theo, chọn kho dữ liệu theo loại công việc thay vì chỉ dựa vào ngôn ngữ truy vấn.</p>
+<p>JavaScript Object Notation, viết tắt JSON. JavaScript là tên ngôn ngữ, Object là đối tượng, Notation là cách biểu diễn. JSON là định dạng văn bản biểu diễn dữ liệu có cấu trúc.</p>
+<p>Transact-SQL, viết tắt T-SQL, là phần mở rộng của SQL dùng trong các hệ thống của Microsoft. Phạm vi lệnh thực tế phụ thuộc Engine.</p>
+<p>Một nhóm dùng JSON/Parquet/PySpark; nhóm khác T-SQL Fact/Dimension.</p>
+<p>Data Manipulation Language, viết tắt DML. Data là dữ liệu, Manipulation là thao tác, Language là ngôn ngữ. DML là nhóm lệnh thao tác dữ liệu như INSERT, UPDATE và DELETE.</p>
+<p>Cùng Analytics nhưng phương pháp khác. Lakehouse cho file, Delta, Spark; Warehouse cho SQL-centric relational analytics và DML. Cả hai phục vụ Power BI.</p>
+<p>Không nên chọn Warehouse chỉ vì cần SELECT; Lakehouse có SQL endpoint.</p>
+<p>Muốn UPDATE Customers Delta bằng T-SQL endpoint.</p>
+<p>Read-only với dữ liệu Delta không phải thiếu permission. SQL endpoint đọc Delta, tạo View/SQL objects được hỗ trợ. Spark SQL/PySpark ghi Delta. Warehouse hỗ trợ T-SQL DML.</p>
+<p>Không cấp thêm quyền để vượt giới hạn read-only.</p>
+<p>Application logs theo phút và doanh thu theo Product.</p>
+<p>Event Analytics khác relational analytics. Eventhouse/KQL cho time series, telemetry, logs; Warehouse/T-SQL cho Fact/Dimension và báo cáo nghiệp vụ.</p>
+<p>Timestamp không tự làm dữ liệu phù hợp Eventhouse; Spark batch chọn Lakehouse.</p>
+<p>Ứng dụng đặt hàng cần giao dịch CRUD đồng thời.</p>
+<p>Online Transaction Processing, viết tắt OLTP. Online là trực tuyến, Transaction là giao dịch, Processing là xử lý. OLTP tập trung xử lý giao dịch vận hành.</p>
+<p>Online Analytical Processing, viết tắt OLAP. Online là trực tuyến, Analytical là phân tích, Processing là xử lý. OLAP phục vụ truy vấn tổng hợp và báo cáo.</p>
+<p>OLTP khác OLAP. SQL Database in Fabric phục vụ operational transactions; Warehouse phục vụ analytics. Lakehouse data engineering; Eventhouse events.</p>
+<p>Warehouse có UPDATE không đồng nghĩa tối ưu cho OLTP.</p>
+<p>Muốn tạo 10 OneLake cho 10 Workspace.</p>
+<p>OneLake là lớp lưu trữ thống nhất cấp tổ chức. Workspace phân vùng quản trị; Lakehouse/Warehouse là Item dùng OneLake; Domain phân loại nghiệp vụ.</p>
+<p>Không tạo OneLake riêng cho mỗi Workspace; tách môi trường bằng Workspace.</p>
+<p>Đặc biệt, có hai hướng tích hợp với OneLake cần phân biệt rõ: đưa dữ liệu ra OneLake và đọc dữ liệu từ OneLake.</p>
+<p>Data Scientist muốn Spark đọc KQL data mà không Pipeline copy.</p>
+<p>OneLake Availability cung cấp biểu diễn Delta. Bật ở Database/Table được hỗ trợ; Spark/Engine tương thích đọc Delta theo quyền; có thể tạo Lakehouse Shortcut.</p>
+<p>Native KQL cho truy vấn sự kiện; Availability cho chia sẻ dữ liệu với OneLake.</p>
+<p>Vừa ingest KQL nhưng chưa thấy ở Delta representation.</p>
+<p>Near-real-time không đồng nghĩa đồng thời. Biểu diễn Delta có độ trễ, phụ thuộc retention nguồn, không phải bản backup/archive độc lập.</p>
+<p>Cần sự kiện mới nhất: query Eventhouse trực tiếp; không kỳ vọng mọi engine thấy đồng thời.</p>
+<p>Muốn Notebook sử dụng Import Semantic Model đã xử lý.</p>
+<p>Hướng dữ liệu ngược nhau. Direct Lake đọc dữ liệu từ OneLake vào Semantic Model khi truy vấn. OneLake Integration xuất dữ liệu của các bảng Import được hỗ trợ trong Semantic Model thành Delta Tables trong OneLake. Bật tính năng rồi Refresh Model để xuất dữ liệu. Measure không tự trở thành cột Delta. Muốn truy vấn Measure trong Notebook, cân nhắc Semantic Link.</p>
+<p>Không chuyển Model sang Direct Lake chỉ để xuất Import data.</p>
+<p>Premium Per User, viết tắt PPU. Premium là cấp tính năng nâng cao, Per User là theo từng người dùng. PPU là mô hình cấp phép Power BI cho từng người dùng.</p>
+<p>PPU muốn xuất Delta và Viewer đọc với RLS tương tự Model.</p>
+<p>XML for Analysis, viết tắt XMLA. XML là Extensible Markup Language, ngôn ngữ đánh dấu mở rộng. Analysis là phân tích. XMLA là giao thức truy cập và quản trị mô hình phân tích.</p>
+<p>Data Analysis Expressions, viết tắt DAX. Data là dữ liệu, Analysis là phân tích, Expressions là biểu thức. Đây là ngôn ngữ biểu thức và truy vấn dùng với mô hình ngữ nghĩa.</p>
+<p>Capacity requirement và security khác XMLA. Tài liệu đã học: cần F hoặc P capacity phù hợp, không hỗ trợ PPU/Pro Shared/A/EM tương tự. Bảng Delta không phải DAX endpoint; Model có RLS và OLS thì quyền đọc output bị giới hạn theo quy định, chủ yếu người có quyền ghi.</p>
+<p>Không giả định DAX RLS tự áp dụng khi Spark đọc Delta. Kiểm tra tenant settings, capacity và refresh.</p>

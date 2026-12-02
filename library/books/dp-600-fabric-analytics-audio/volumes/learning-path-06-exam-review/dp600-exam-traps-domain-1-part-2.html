@@ -1,0 +1,118 @@
+<p>Khi nhiều người cùng phát triển một giải pháp phân tích, quản lý phiên bản và triển khai sang môi trường khác nhau là hai nhiệm vụ riêng. Hãy bắt đầu từ Git, sau đó xem cách đưa báo cáo và mô hình vào Production mà không làm mất cấu hình đang hoạt động.</p>
+<p>Clone repository chứa Notebook, Warehouse, Lakehouse và Model, có nhận toàn bộ dữ liệu không?</p>
+<p>Git quản lý Definition, không phải Data Backup. Item Definition gồm code, measures, relationships, metadata và cấu hình được hỗ trợ. Dữ liệu Delta, Import cache, Run History và Runtime State không tự được đồng bộ. Git ghi lại thay đổi code như thêm filter vào Notebook.</p>
+<p>Version Control: Git. Copy dữ liệu: Pipeline hoặc giải pháp phù hợp. Logging: Monitoring. Không nên dùng Git thay backup OneLake.</p>
+<p>Hai thao tác có cùng chiều và luôn giữ thay đổi không?</p>
+<p>Commit và Update đi hai chiều ngược nhau. Commit lưu thay đổi từ Workspace vào Git. Update lấy nội dung từ Git về Workspace. Lần đồng bộ đầu có thể ghi đè nội dung một phía. Nếu cùng một Item được sửa ở cả hai bên, cần giải quyết conflict. Việc Merge và Pull Request của Git là quy trình riêng.</p>
+<p>Không Update khi chưa kiểm tra thay đổi; Commit trước khi cập nhật nếu phù hợp, xử lý conflict khi cả hai phía đổi.</p>
+<p>Admin Workspace chỉ có Git Read; Contributor có Git Write; Viewer có Git Admin. Ai Commit được?</p>
+<p>Phải có quyền đồng thời ở Fabric và Git Provider. Connect/Disconnect cần Workspace Admin. Commit/Update cần Contributor trở lên và quyền Item phù hợp; GitHub Contents Read cho đọc, Read và Write cho commit/branch. Switch Branch có thể được ủy quyền qua setting. GitHub Connection theo từng người dùng.</p>
+<p>Personal Access Token, viết tắt PAT. Personal là cá nhân, Access là truy cập, Token là mã xác thực. Đây là thông tin xác thực cá nhân cho Git Provider.</p>
+<p>Git Admin không vượt Workspace Viewer; Workspace Admin không vượt Git Read-only. Không chia sẻ PAT chung.</p>
+<p>Muốn thử feature mà không ảnh hưởng Workspace Dev.</p>
+<p>Cùng liên quan Branch nhưng khác Workspace đích. Branch out tạo/kết nối branch với Workspace riêng. Checkout new branch tạo branch từ last synced commit, chuyển kết nối Workspace hiện tại nhưng không đổi nội dung ngay. Switch branch chuyển Workspace hiện tại sang branch có sẵn, có thể ghi đè Item.</p>
+<p>Cần Workspace độc lập: Branch out. Cần branch mới trên Workspace hiện tại: Checkout. Cần branch có sẵn: Switch.</p>
+<p>Report thay Visual A trong Workspace và Visual B trong Git.</p>
+<p>Conflict không thể giải quyết bằng Update đơn thuần. Accept incoming giữ Git; Keep current giữ Workspace rồi commit; hoặc branch out và merge trong Git để kết hợp thay đổi. Compare last sync, Git và Workspace trước khi quyết định.</p>
+<p>Không disconnect/reconnect tùy tiện vì có thể ghi đè; chỉ Git đổi thì Update, chỉ Workspace đổi thì Commit.</p>
+<p>Workspace chứa Notebook và Push Semantic Model; có kết nối Git được không?</p>
+<p>Không yêu cầu mọi Item đều hỗ trợ. Item không hỗ trợ bị bỏ qua, không tự xóa. Ví dụ Push Semantic Model, một số Live Connection Analysis Services và Model V1. My Workspace, submodules và kích thước file có giới hạn; sensitivity labels có thể ảnh hưởng export. Kiểm tra bảng hỗ trợ hiện hành và thay đổi quyền Git được công bố cho 28/02/2027 trong tài liệu Microsoft dùng khi soạn bài.</p>
+<p>Không nên mặc định toàn bộ Workspace được backup; kiểm tra Item Type, phiên bản, giới hạn Git provider.</p>
+<p>Khi cần đưa báo cáo vào Git, định dạng lưu trữ dự án Power BI Desktop có vai trò rất quan trọng.</p>
+<p>Đổi Sales.pbix thành Sales.pbip rồi mở Desktop.</p>
+<p>PBIX là định dạng tệp đóng gói của Power BI Desktop, chứa báo cáo và mô hình hoặc kết nối tương ứng.</p>
+<p>Power BI Desktop Project, thường được gọi là PBIP theo phần mở rộng của tệp. Project nghĩa là dự án. Định dạng này tổ chức định nghĩa báo cáo và mô hình thành các tệp có thể quản lý bằng Git.</p>
+<p>PBIX đóng gói; PBIP gồm thư mục và definition. Save As Power BI Project để chuyển đổi. Project gồm Sales.pbip, Sales.Report/definition.pbir, Sales.SemanticModel/definition.pbism, các file definition và .gitignore. PBIP thuận tiện Git diff, cộng tác, automation. Tính năng được đánh dấu Preview trong tài liệu Microsoft dùng khi soạn bài.</p>
+<p>Không rename extension; dùng Save As. PBIX cho một file đóng gói, PBIP cho source control.</p>
+<p>Muốn quản lý từng Visual và từng Measure bằng Git.</p>
+<p>Power BI Enhanced Report Format, được gọi là PBIR. Report là báo cáo, Format là định dạng. Đây là định dạng định nghĩa báo cáo tăng cường, tách nội dung thành nhiều tệp.</p>
+<p>JavaScript Object Notation, viết tắt JSON. JavaScript là tên ngôn ngữ, Object là đối tượng, Notation là cách biểu diễn. JSON là định dạng văn bản biểu diễn dữ liệu có cấu trúc.</p>
+<p>Tabular Model Definition Language, viết tắt TMDL. Tabular Model là mô hình dạng bảng, Definition là định nghĩa, Language là ngôn ngữ. TMDL biểu diễn cấu trúc mô hình bằng văn bản.</p>
+<p>Tabular Model Scripting Language, viết tắt TMSL. Tabular Model là mô hình dạng bảng, Scripting là viết lệnh, Language là ngôn ngữ. TMSL dùng lệnh dạng JSON để quản lý mô hình.</p>
+<p>Project Format khác ngôn ngữ/định dạng Definition. PBIP bao gồm Report và Model. PBIR lưu JSON theo page/visual/bookmark, PBIR-Legacy dùng report.json. TMDL lưu model.tmdl, relationships.tmdl, tables/*.tmdl, roles; TMSL JSON thường ở model.bim. definition.pbir và definition.pbism là file metadata/tham chiếu.</p>
+<p>Data Analysis Expressions, viết tắt DAX. Data là dữ liệu, Analysis là phân tích, Expressions là biểu thức. Đây là ngôn ngữ biểu thức và truy vấn dùng với mô hình ngữ nghĩa.</p>
+<p>PBIR cho Report; TMDL hoặc TMSL cho Model; DAX cho tính toán, không phải định dạng Model.</p>
+<p>Có thể sửa mọi JSON và file trong VS Code không?</p>
+<p>Unicode Transformation Format 8-bit, viết tắt UTF-8, là cách mã hóa văn bản Unicode theo đơn vị tám bit.</p>
+<p>Byte Order Mark, viết tắt BOM. Byte Order là thứ tự byte, Mark là dấu nhận diện. Đây là dấu ở đầu tệp văn bản dùng trong một số cách mã hóa.</p>
+<p>Text-based không đồng nghĩa mọi file hỗ trợ sửa. TMDL và PBIR có schema công khai là lựa chọn phù hợp. report.json legacy, mobileState.json, diagram layout có hạn chế. Chú ý UTF-8 không BOM, line ending, unappliedChanges.json, đường dẫn dài. Desktop cần nạp lại/thực hiện Apply External Changes tùy phiên bản.</p>
+<p>Không chỉnh file nội bộ chưa hỗ trợ; validate JSON Schema và Model trước khi deploy.</p>
+<p>Application Programming Interface, viết tắt API. Application là ứng dụng, Programming là lập trình, Interface là giao diện. API cho phép phần mềm gọi chức năng của một hệ thống khác.</p>
+<p>Git, API và Desktop Publish đều chỉ đưa Metadata?</p>
+<p>Desktop Publish dùng PBIX tạm và có thể đưa local data cache. Git và Fabric APIs triển khai Item Definition. Desktop Publish có thể đưa Metadata và cache Import hiện có. Sau publish kiểm tra nguồn, Credentials và Refresh. PBIP có hạn chế sensitivity labels theo tài liệu Microsoft dùng khi soạn bài.</p>
+<p>Git Commit không phải Refresh. API Definition không phải bản sao data cache.</p>
+<p>Sau khi mã nguồn đã được quản lý, cần chuyển nội dung sang môi trường kiểm thử và vận hành.</p>
+<p>User Acceptance Testing, viết tắt UAT. User là người dùng, Acceptance là chấp nhận, Testing là kiểm thử. Đây là giai đoạn người dùng nghiệp vụ xác nhận giải pháp.</p>
+<p>Muốn 5 stage Development, Integration, Test, UAT, Production.</p>
+<p>Ba stage truyền thống không phải giới hạn duy nhất. Deployment Pipeline hỗ trợ 2–10 stage theo tài liệu Microsoft dùng khi soạn bài; đặt tên lúc tạo, gán Workspace hoặc tạo khi deploy vào stage trống đủ điều kiện. Không mặc định tất cả Workspace được tạo ngay.</p>
+<p>Stage là môi trường triển khai, không phải Git Branch; kiểm tra hạn chế đổi cấu trúc sau khi tạo.</p>
+<p>Import Model Dev có 10 triệu dòng, deploy Test có ngay dữ liệu không?</p>
+<p>Definition không đồng nghĩa Data Refresh. Deploy cấu trúc Measures, Relationships, Report pages và Visuals; dữ liệu Import không được copy giữa stage. Refresh sau triển khai ban đầu; lần sau dữ liệu đích có thể giữ nếu thay đổi tương thích.</p>
+<p>Copy dữ liệu dùng Data Pipeline; Refresh dùng Semantic Model Refresh; không giả định mỗi deploy xóa toàn bộ Target data.</p>
+<p>500 người dùng Report Production, deploy bản sửa có phải share lại?</p>
+<p>Uniform Resource Locator, viết tắt URL. Uniform là thống nhất, Resource là tài nguyên, Locator là địa chỉ định vị. URL là địa chỉ truy cập tài nguyên.</p>
+<p>Paired Item được cập nhật thay vì tạo mới. ID, URL và quyền đích hiện có thường được giữ khi deploy lên Item đã ghép cặp. Xóa rồi tạo mới làm mất đảm bảo này. Power BI App có bước Update App riêng.</p>
+<p>Không xóa Item Production trước mỗi deploy; kiểm tra pairing.</p>
+<p>Structured Query Language, viết tắt SQL. Structured là có cấu trúc, Query là truy vấn, Language là ngôn ngữ. SQL được sử dụng để truy vấn và quản lý dữ liệu quan hệ.</p>
+<p>Lưu Data Source Rule đổi SQL-DEV thành SQL-TEST nhưng Model chưa đổi.</p>
+<p>Rule được áp dụng khi deploy vào stage đích. Data Source Rule đổi nguồn cùng loại được hỗ trợ; Parameter Rule đổi giá trị tham số; Default Lakehouse Rule đổi Lakehouse Notebook. Cần quyền phù hợp, thường là Owner Item.</p>
+<p>Không chỉ Save Rule rồi kỳ vọng đổi nguồn; không dùng Data Source Rule chuyển SQL thành Oracle.</p>
+<p>Muốn Parameter Rule cho Dataflow Gen2, Notebook và Paginated Report.</p>
+<p>Mỗi Item hỗ trợ tập Rule khác nhau. Semantic Model và Dataflow Gen1 hỗ trợ Data Source Rule và Parameter Rule; Paginated Report và Mirrored Database hỗ trợ Data Source theo bảng tài liệu; Notebook hỗ trợ Default Lakehouse. Gen2/Pipeline có thể cần Variable Library hoặc parameterization phù hợp.</p>
+<p>Không áp dụng khả năng Gen1 cho Gen2; kiểm tra bảng hỗ trợ hiện hành.</p>
+<p>Test chưa có Model A, chỉ deploy Report A.</p>
+<p>Selective Deployment không loại bỏ dependency. Nếu Target có Model tương ứng, Report có thể autobind. Nếu dependency cần thiết chưa tồn tại, deploy có thể lỗi. Select related giúp chọn Item liên quan.</p>
+<p>Không nên mặc định deploy Report luôn tạo Model. Kiểm tra shared Model và autobinding nếu cần giữ nguồn chung.</p>
+<p>Deploy Lakehouse và Direct Lake Model, Test vẫn đọc Dev.</p>
+<p>Direct Lake có ngoại lệ autobinding. Theo tài liệu Microsoft dùng khi soạn bài, Direct Lake on SQL dùng Data Source Rule; Direct Lake on OneLake dùng M Parameter kết hợp Parameter Rule phù hợp. Kiểm tra binding sau deploy.</p>
+<p>Không áp dụng hành vi Report autobinding cho mọi storage mode.</p>
+<p>Dev đã có tất cả cấu hình, muốn Production không cần thiết lập gì.</p>
+<p>Row-level Security, viết tắt RLS. Row-level là cấp dòng, Security là bảo mật. Cơ chế này giới hạn các dòng dữ liệu mà người dùng được phép đọc.</p>
+<p>Model Definition khác cấu hình vận hành. Role Definition/DAX filter có thể deploy, nhưng không mặc định copy RLS membership, credentials, gateway mapping, item permissions, refresh schedule. Target settings hiện có thường được duy trì theo cơ chế hỗ trợ.</p>
+<p>Provision môi trường đích, gán security membership, cấu hình connection và refresh riêng.</p>
+<p>Trước khi thay đổi hoặc xóa nội dung, cần đánh giá những thành phần phụ thuộc.</p>
+<p>Muốn biết Warehouse lấy dữ liệu từ đâu và Report nào bị ảnh hưởng khi xóa.</p>
+<p>Lineage biểu diễn quan hệ; Impact Analysis tập trung downstream. Upstream: nguồn. Downstream: các Item phụ thuộc. Impact Analysis hỗ trợ đánh giá ảnh hưởng kể cả ngoài Workspace theo khả năng nhận diện.</p>
+<p>Không nên dùng Impact Analysis thay Query Performance Analysis.</p>
+<p>Đổi Revenue thành TotalRevenue, thấy ba Model phụ thuộc Lakehouse.</p>
+<p>Item-level lineage không bảo đảm Column-level dependency đầy đủ. Kiểm tra View SQL, M query, DAX, Notebook, Relationships và Visuals. Một dependency không xuất hiện không chứng minh không tồn tại. Notify Contacts khi hỗ trợ.</p>
+<p>Không xóa cột chỉ vì không có cảnh báo; phân tích Definition chi tiết.</p>
+<p>Tiếp theo là quản lý Semantic Model thông qua giao thức truy cập và chỉnh sửa mô hình.</p>
+<p>SQL Server Management Studio, viết tắt SSMS. SQL Server là tên hệ thống, Management là quản trị, Studio là môi trường công cụ. SSMS hỗ trợ quản lý và truy vấn các Engine tương thích.</p>
+<p>SSMS kết nối được nhưng không tạo Measure.</p>
+<p>Kết nối đọc không chứng minh endpoint cho ghi. Read-only cho query và metadata. Read-write hỗ trợ deploy, sửa Model, xử lý Partition. Off tắt truy cập tương ứng. Quyền Item và tenant setting vẫn cần.</p>
+<p>Read-only đủ phân tích; Read-write kết hợp Write cho chỉnh sửa.</p>
+<p>XML for Analysis, viết tắt XMLA. XML là Extensible Markup Language, ngôn ngữ đánh dấu mở rộng. Analysis là phân tích. XMLA là giao thức truy cập và quản trị mô hình phân tích.</p>
+<p>Build cùng XMLA Read-write, muốn tạo Relationship.</p>
+<p>Endpoint Mode và Item Permission độc lập. Build cho kết nối và query; Write cho thay đổi Model. Write kết hợp Read-only vẫn không ghi được. Read-write không tự cấp Write.</p>
+<p>Không cấp Write khi chỉ Analyze in Excel; kiểm tra tenant/capacity settings.</p>
+<p>Pro trong Shared Capacity muốn SSMS qua XMLA.</p>
+<p>Premium Per User, viết tắt PPU. Premium là cấp tính năng nâng cao, Per User là theo từng người dùng. PPU là mô hình cấp phép Power BI cho từng người dùng.</p>
+<p>License cá nhân khác Workspace Capacity. XMLA hỗ trợ Fabric/Premium/PPU/Embedded phù hợp. PPU có điều kiện license người dùng. Kiểm tra endpoint setting, tenant setting, Model Permission.</p>
+<p>Pro Shared không tự có XMLA; XMLA khác SQL Analytics Endpoint.</p>
+<p>Cần quản trị Partition, sửa hàng trăm Measure, phân tích DAX timing.</p>
+<p>Các công cụ kết nối Model nhưng mục đích khác. SSMS: quản trị/TMSL/processing. Tabular Editor: metadata, measures, calculation groups. DAX Studio: query, Server Timings, Query Plan. Desktop: xây dựng Model/Report.</p>
+<p>Transact-SQL, viết tắt T-SQL, là phần mở rộng của SQL dùng trong các hệ thống của Microsoft. Phạm vi lệnh thực tế phụ thuộc Engine.</p>
+<p>Không nên dùng DAX Studio tạo Report hoặc SSMS XMLA như T-SQL Warehouse.</p>
+<p>Model 10 năm, chỉ tháng hiện tại đổi.</p>
+<p>XMLA hỗ trợ xử lý ở phạm vi Partition. TMSL refresh type full với objects database SalesModel, table Sales, partition 2026-12 xử lý đầy đủ Partition đó, không phải mọi bảng. Cần XMLA Read-write và quản lý policy incremental tương thích.</p>
+<p>Không full refresh toàn Model nếu chỉ cần Partition; Measure mới không nhất thiết nạp lại dữ liệu.</p>
+<p>Sửa Model trong Service rồi muốn Download PBIX gốc.</p>
+<p>Sửa XMLA không đồng bộ về PBIX nguồn; có thể ảnh hưởng khả năng download. Giữ PBIP/TMDL, Git và bản PBIX nguồn. XMLA dùng quản trị trực tiếp Model trong Service.</p>
+<p>Không giả định tải lại PBIX đầy đủ sau mọi thao tác XMLA.</p>
+<p>GitHub Actions cần deploy/refresh không đăng nhập nhân viên.</p>
+<p>Có App Registration chưa đủ quyền. Cần Entra Service Principal, tenant setting phù hợp, Workspace/Model permission, XMLA Read-write khi ghi. Phân biệt Deployment Identity với Data Source Identity.</p>
+<p>Service Principal, viết tắt SP. Service là dịch vụ, Principal là danh tính bảo mật. Đây là danh tính ứng dụng có thể dùng để tự động hóa.</p>
+<p>Client secret không thay quyền Workspace; không xem SP quản trị là người dùng chịu RLS.</p>
+<p>Đối với tài nguyên dùng lại, hãy xem người nhận cần mẫu thiết kế, kết nối hay mô hình dùng chung.</p>
+<p>Gửi mẫu báo cáo cho 20 chi nhánh không gửi dữ liệu doanh thu trụ sở.</p>
+<p>Power BI Template, được gọi là PBIT theo phần mở rộng. Template là mẫu. Tệp này lưu thiết kế và cấu trúc, không mang theo dữ liệu Import của mô hình.</p>
+<p>PBIT chứa template, không chứa Import data cache. Giữ Report layout, Model structure, Measures, Relationships, M Queries, Parameters; người nhận kết nối nguồn riêng. Metadata/filter values có thể chứa thông tin nhạy cảm.</p>
+<p>PBIT cho template; PBIX cho file đóng gói có cache; PBIP cho source control. Không coi PBIT là cơ chế ẩn danh hóa.</p>
+<p>Muốn file nhỏ mở đúng SQL Server/Database, không cần layout.</p>
+<p>Power BI Data Source file, được gọi là PBIDS. Data Source là nguồn dữ liệu. Đây là tệp lưu thông tin kết nối để người dùng mở đúng nguồn.</p>
+<p>PBIDS chỉ chuẩn hóa thông tin Data Source Connection. PBIDS lưu thông tin kết nối, người dùng tự xác thực. PBIT giữ thiết kế; PBIP lưu project definitions.</p>
+<p>Không nên dùng PBIT nếu chỉ chia sẻ connection; Shared Model nếu muốn dùng chung Measures.</p>
+<p>10 phòng ban dùng cùng định nghĩa doanh thu, RLS, Customer Dimension.</p>
+<p>Report và Model là Artifact độc lập. Một Shared Model, nhiều Thin Reports kết nối Live Connection; Author cần Build. Nếu cần thêm bảng cục bộ, xem Composite Model.</p>
+<p>Không sao chép 10 Model nếu chỉ đổi layout; không cấp Write cho tác giả Report nếu Build đủ.</p>

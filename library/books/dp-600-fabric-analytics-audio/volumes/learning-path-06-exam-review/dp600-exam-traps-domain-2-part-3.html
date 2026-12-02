@@ -1,0 +1,117 @@
+<p>Chuyển đổi dữ liệu không chỉ là làm sạch. Cần giữ đúng mức chi tiết nghiệp vụ, khóa và quan hệ để báo cáo không bị sai. Các tình huống sau đi từ mô hình sao đến tổng hợp, nối bảng, loại lỗi, chuyển kiểu và lọc dữ liệu.</p>
+<p>Lakehouse chỉ chứa dữ liệu thô, chỉ Warehouse có Star Schema?</p>
+<p>Transact-SQL, viết tắt T-SQL, là phần mở rộng của SQL dùng trong các hệ thống của Microsoft. Phạm vi lệnh thực tế phụ thuộc Engine.</p>
+<p>Structured Query Language, viết tắt SQL. Structured là có cấu trúc, Query là truy vấn, Language là ngôn ngữ. SQL được sử dụng để truy vấn và quản lý dữ liệu quan hệ.</p>
+<p>Star Schema là phương pháp mô hình hóa, không độc quyền một engine. Lakehouse dùng Delta/Spark tạo Fact và Dimension; Warehouse dùng T-SQL. Semantic Model tiếp tục định nghĩa Relationships, Measures và thuộc tính nghiệp vụ.</p>
+<p>Không nên mặc định Storage Layer Star Schema tự cấu hình đúng toàn bộ Relationships.</p>
+<p>Product có UnitPrice số, Sales có OrderStatus text; Product là Fact?</p>
+<p>Vai trò nghiệp vụ và Grain quyết định, không phải kiểu dữ liệu. Fact ghi nhận sự kiện/giao dịch và measures/keys; Dimension cung cấp thuộc tính lọc, nhóm, giải thích. Product có thuộc tính số; Fact có thể chứa mã hoặc text.</p>
+<p>Không coi mọi Numeric là Measure hay mọi Text là Dimension.</p>
+<p>Muốn phân tích doanh thu từng Product nhưng Fact có một dòng mỗi Order.</p>
+<p>Grain xác định mỗi dòng đại diện điều gì. Nếu Order nhiều Product, cần Grain Order Line để phân tích Product chính xác. Có thể tổng hợp lên Order, Customer, Product, Date.</p>
+<p>Không trộn nhiều Grain trong một Fact nếu chưa có thiết kế rõ; giữ chi tiết theo yêu cầu drill down.</p>
+<p>Actual từng giao dịch, Target tháng/chi nhánh; join Target vào mọi giao dịch.</p>
+<p>Target bị nhân bản theo số giao dịch. Target 100 triệu lặp trên 100 giao dịch thành 10 tỷ khi SUM. Dùng FactSales và FactTarget riêng, Conformed DimDate/DimBranch và Measure phù hợp Grain.</p>
+<p>Không JOIN hai Fact khác Grain rồi SUM trực tiếp; so sánh qua dimension chung.</p>
+<p>Customer Relationship Management, viết tắt CRM. Customer là khách hàng, Relationship là quan hệ, Management là quản lý. CRM là hệ thống quản lý quan hệ khách hàng.</p>
+<p>CRM A và B đều có CustomerID 1001.</p>
+<p>Slowly Changing Dimension, viết tắt SCD. Slowly Changing là thay đổi chậm, Dimension là chiều phân tích. SCD mô tả cách duy trì thuộc tính Dimension khi thay đổi theo thời gian.</p>
+<p>Natural Key có thể chỉ duy nhất trong từng nguồn. DimCustomer dùng Customer_SK 1/2 cho CRM_A/CRM_B; kết hợp SourceSystem kết hợp CustomerID làm business identity. Surrogate key cần thiết cho phiên bản SCD Type 2.</p>
+<p>Không nên dùng Natural Key không duy nhất xuyên nguồn làm khóa Dimension.</p>
+<p>Warehouse có Primary Key, kỳ vọng từ chối ProductID trùng.</p>
+<p>Extract, Transform và Load, viết tắt ETL. Extract là trích xuất, Transform là chuyển đổi, Load là nạp. ETL lấy dữ liệu từ nguồn, xử lý rồi nạp vào đích.</p>
+<p>Fabric Warehouse key constraints NOT ENFORCED. Ví dụ khai báo PRIMARY KEY NONCLUSTERED trên ProductKey với tùy chọn NOT ENFORCED. ETL phải kiểm tra uniqueness và referential integrity.</p>
+<p>Không coi khai báo constraint là data validation; kiểm tra duplicate và orphan bằng query/anti join.</p>
+<p>Customer chuyển Hà Nội vào HCMC, doanh thu cũ vẫn tính Hà Nội.</p>
+<p>Type 1 ghi đè lịch sử, Type 2 lưu phiên bản. Type 2 tạo Customer_SK mới, giữ phiên bản cũ, IsCurrent/EffectiveFrom/EffectiveTo phù hợp. Fact lịch sử trỏ đúng surrogate key tại thời điểm giao dịch.</p>
+<p>Chỉ cần hiện trạng: Type 1. Cần lịch sử: Type 2. Không join mọi Fact lịch sử vào phiên bản hiện tại.</p>
+<p>FactSales/Inventory dùng Product; Sales có OrderDate/ShipDate/OrderNumber.</p>
+<p>Mỗi loại Dimension phục vụ vai trò khác. Conformed Dimension dùng chung nhiều Fact. Role-playing Dimension cùng vai trò nguồn nhưng nhiều ngữ nghĩa ngày. Degenerate Dimension là mã nghiệp vụ ngay trong Fact không cần bảng riêng. Junk Dimension kết hợp thuộc tính phân loại nhỏ.</p>
+<p>Không tạo bản sao DimProduct riêng vô lý; OrderNumber không cần Dimension nếu không có thuộc tính bổ sung.</p>
+<p>Khi đã xác định Fact và Dimension, hãy xét việc giảm mức chuẩn hóa cho dữ liệu phân tích.</p>
+<p>Product, Subcategory, Category tách ba bảng, muốn tránh lặp dữ liệu.</p>
+<p>Online Transaction Processing, viết tắt OLTP. Online là trực tuyến, Transaction là giao dịch, Processing là xử lý. OLTP tập trung xử lý giao dịch vận hành.</p>
+<p>Analytics thường ưu tiên dimension dễ truy vấn, khác OLTP. Gộp Category/Subcategory vào DimProduct giảm JOIN, tạo hierarchy đơn giản. Snowflake vẫn có thể phù hợp nếu có yêu cầu đặc thù.</p>
+<p>Không normalize mọi dimension chỉ vì muốn tiết kiệm ít text lặp; cân nhắc usability/performance.</p>
+<p>Muốn gộp Sales, Date, Customer, Product thành một bảng cực rộng.</p>
+<p>Denormalization chọn lọc không đồng nghĩa bỏ Star Schema. Gộp thuộc tính trong DimProduct có thể tốt; lặp mọi Dimension trên Fact tỷ dòng tăng dung lượng và khó quản trị. Conformed Dimensions hữu ích cho nhiều Fact.</p>
+<p>Không gộp mọi bảng khi chưa đánh giá Grain, dữ liệu và workload.</p>
+<p>Excel có Product, Jan, Feb, Mar là các cột doanh thu.</p>
+<p>Tháng đang nằm ở tên cột thay vì giá trị thuộc tính. Unpivot chuyển A:100,200,300 thành ba dòng A–Jan–100, A–Feb–200, A–Mar–300. Pivot chuyển thuộc tính dạng dòng thành cột.</p>
+<p>Unpivot cho fact theo thời gian; Pivot cho trình bày dạng rộng. Không tạo 12 Measure chỉ vì nguồn có 12 cột.</p>
+<p>Khi tổng hợp dữ liệu, cần biết phép tính có làm thay đổi số dòng hay mức chi tiết hay không.</p>
+<p>Muốn giữ OrderID nhưng thêm tổng doanh thu Customer.</p>
+<p>GROUP BY giảm dòng; Window Function giữ chi tiết. dùng SUM với OVER và PARTITION BY CustomerID để bổ sung tổng doanh thu theo khách hàng vào mỗi dòng giao dịch. GROUP BY CustomerID cho mỗi khách một dòng; ORDER BY trong window cho running total.</p>
+<p>Tổng hợp bảng: GROUP BY. Giữ chi tiết: Window Function.</p>
+<p>1000 dòng, 100 CustomerID NULL, 200 ID khác nhau.</p>
+<p>Ba hàm đếm đối tượng khác nhau. COUNT tất cả dòng trả 1.000, COUNT trên CustomerID trả 900, COUNT DISTINCT trên CustomerID trả 200 nếu 200 giá trị không NULL khác nhau.</p>
+<p>Đếm giao dịch dùng COUNT(*); đếm ID không NULL dùng COUNT(Column); đếm khách duy nhất dùng DISTINCT.</p>
+<p>A giá 100 bán 1, B giá 200 bán 9. Giá trung bình 150?</p>
+<p>AVG đơn giản không theo số lượng. Weighted average bằng 100 nhân 1 cộng 200 nhân 9, rồi chia cho 10, được 190. SQL cộng tích UnitPrice và Quantity của từng dòng rồi chia cho tổng Quantity, dùng NULLIF để tránh chia cho không; dùng kiểu số thích hợp để tránh chia nguyên.</p>
+<p>Không lấy trung bình các tỷ lệ đã tổng hợp mà không xét trọng số.</p>
+<p>Inventory Balance 100,120,150 qua ba ngày. tổng bằng 370 có đúng không?</p>
+<p>Số dư không cộng qua thời gian như doanh thu. Additive: Revenue/Quantity; Semi-additive: Balance theo sản phẩm cùng thời điểm, không SUM qua ngày; Non-additive: Unit Price/Ratio/Percentage. Tồn cuối kỳ lấy 150 nếu ngày cuối có dữ liệu đầy đủ.</p>
+<p>Tồn bình quân dùng phương pháp trung bình phù hợp, không SUM mọi số.</p>
+<p>Fact một tỷ dòng, aggregate theo tháng nhưng cần drill đến ngày.</p>
+<p>Aggregate không khôi phục Grain đã mất. Duy trì FactSalesDetail và FactSalesMonthly. Bảng tháng phục vụ query phổ biến; bảng chi tiết phục vụ drill down. Model aggregation có cơ chế riêng.</p>
+<p>Không xóa Fact chi tiết nếu nghiệp vụ còn cần dữ liệu ngày/giao dịch.</p>
+<p>Tiếp theo là ghép dữ liệu từ nhiều bảng. Sai kiểu nối có thể làm mất dòng hoặc nhân bản doanh thu.</p>
+<p>Gộp Sales2025/2026 rồi bổ sung CustomerName.</p>
+<p>Append thêm dòng, Merge nối theo khóa. Append 100 dòng và 200 dòng thành 300, ánh xạ theo tên cột trong Power Query. Merge nối Customers theo key rồi expand thuộc tính.</p>
+<p>Gộp năm: Append; thêm thuộc tính: Merge. Không nhầm với SQL MERGE.</p>
+<p>Muốn giữ mọi Sales kể cả thiếu Customer.</p>
+<p>Inner loại dòng không khớp. A={1,2,3}, B={2,3,4}. Inner: 2,3; Left: 1,2,3; Right: 2,3,4; Full: 1,2,3,4; Left Anti: 1; Right Anti: 4. Ví dụ giả định key duy nhất; join nhiều dòng có thể nhân bản.</p>
+<p>Left Outer với Sales ở bên trái giữ mọi giao dịch; Full Outer giữ unmatched cả hai phía.</p>
+<p>Tìm Sales có CustomerID không tồn tại trong DimCustomer.</p>
+<p>Anti tìm không khớp, Inner tìm khớp. SQL dùng NOT EXISTS để tìm giao dịch Sales không có CustomerID tương ứng trong DimCustomer. PySpark dùng phương thức join với CustomerID và kiểu left anti. Power Query Left Anti.</p>
+<p>Anti cho orphan; Inner/Semi cho matching; Left Outer giữ cả unmatched và bổ sung thông tin.</p>
+<p>Sau JOIN tổng doanh thu 100 tỷ thành 150 tỷ.</p>
+<p>Một khóa có thể khớp nhiều bản ghi Dimension, nhân bản Fact. Sales C001=100 nối với hai record C001 cho hai dòng tổng 200. Kiểm tra uniqueness, cardinality, grain và SCD version; dùng surrogate key hoặc match theo thời gian.</p>
+<p>Không nên dùng DISTINCT che lỗi cardinality; xác định nguyên nhân trùng.</p>
+<p>Hai hệ thống lưu tên cùng một khách hàng dưới ba dạng: Cong ty Minh An, Công ty Minh An và Công ty cổ phần Minh An. Không có mã khách hàng chung.</p>
+<p>Gần giống chuỗi không chứng minh cùng thực thể. Fuzzy Merge Power Query dùng similarity threshold, chuẩn hóa, transformation table; cần đối soát. Exact Merge dùng business key tin cậy.</p>
+<p>Không tự xác nhận danh tính tài chính chỉ bằng Fuzzy; ưu tiên mã nghiệp vụ.</p>
+<p>Muốn update khách cũ, insert khách mới; chọn Merge Queries.</p>
+<p>Data Manipulation Language, viết tắt DML. Data là dữ liệu, Manipulation là thao tác, Language là ngôn ngữ. DML là nhóm lệnh thao tác dữ liệu như INSERT, UPDATE và DELETE.</p>
+<p>Power Query Merge là JOIN, SQL MERGE là DML. SQL dùng MERGE đối chiếu Customers với StageCustomers theo CustomerID, WHEN MATCHED cập nhật City và WHEN NOT MATCHED thêm khách hàng mới. Delta MERGE dùng engine phù hợp. Kiểm tra duplicate key nguồn.</p>
+<p>Không kỳ vọng Merge Queries tự UPDATE database; dùng SQL/Delta MERGE để upsert.</p>
+<p>Sau khi ghép bảng, hãy kiểm tra bản ghi trùng, giá trị thiếu và lỗi chất lượng dữ liệu.</p>
+<p>C001 có hai dòng City Hanoi/HCMC; Remove Duplicates tất cả cột.</p>
+<p>Hai dòng không giống nhau hoàn toàn. Deduplicate theo Business Key và quy tắc chọn record hợp lệ nếu chỉ cần trạng thái hiện tại. Nếu SCD Type 2, hai phiên bản có thể cùng hợp lệ.</p>
+<p>Không xóa lịch sử SCD Type 2 vì key lặp; phân biệt exact row với business key.</p>
+<p>Sort ModifiedDate DESC rồi Table.Distinct, có giữ mới nhất chắc chắn?</p>
+<p>Kusto Query Language, viết tắt KQL. Kusto là tên công nghệ, Query là truy vấn, Language là ngôn ngữ. KQL dùng để truy vấn và phân tích dữ liệu sự kiện.</p>
+<p>Power Query không bảo đảm giữ thứ tự qua mọi transformation. Trong SQL, dùng ROW_NUMBER để chia nhóm theo CustomerID, sắp xếp ModifiedDate rồi RecordID giảm dần, sau đó giữ dòng có thứ hạng một. Trong KQL, dùng summarize với arg_max trên ModifiedDate, trả về cả dòng và nhóm theo CustomerID. Cần thêm tiêu chí phân xử khi Timestamp trùng. Table.Buffer có thể hữu ích tùy trường hợp nhưng có chi phí.</p>
+<p>Không nên dùng DISTINCT nếu cần chọn record cụ thể; kiểm tra tie-breaker ổn định.</p>
+<p>Muốn thay mọi doanh thu thiếu bằng 0.</p>
+<p>Data Analysis Expressions, viết tắt DAX. Data là dữ liệu, Analysis là phân tích, Expressions là biểu thức. Đây là ngôn ngữ biểu thức và truy vấn dùng với mô hình ngữ nghĩa.</p>
+<p>Giá trị thiếu khác số 0 thực sự. SQL NULL: chưa biết/thiếu; empty string: chuỗi rỗng; 0: số; DAX BLANK có ngữ nghĩa riêng. hàm COALESCE với Revenue và giá trị thay thế bằng không chỉ khi nghiệp vụ quy định.</p>
+<p>Không thay mọi NULL bằng 0; không coi BLANK hoàn toàn tương đương SQL NULL.</p>
+<p>Amount N/A đổi Decimal bị Error.</p>
+<p>Error không phải NULL. Remove Errors bỏ dòng; Replace Errors thay giá trị; Keep Errors giữ để điều tra; M dùng try và otherwise để chuyển Amount thành số, nếu lỗi thì trả null chuyển lỗi sang null theo logic phù hợp. Có thể tách quarantine.</p>
+<p>Không Replace NULL rồi kỳ vọng lỗi conversion biến mất; không bỏ lỗi mà mất khả năng truy vết.</p>
+<p>Preview 100% valid, kết luận 10 triệu dòng không lỗi.</p>
+<p>Profiling có thể chỉ dùng mẫu. Quality: Valid/Error/Empty; Distribution: distinct/unique; Profile: thống kê cột. Mặc định thường 1000 dòng đầu, có thể chuyển entire dataset. A,A,B,C: Distinct=3, Unique=2.</p>
+<p>Không xem preview là kiểm tra toàn bộ; dùng đúng công cụ và phạm vi.</p>
+<p>Kiểu dữ liệu cũng quyết định kết quả tính toán, độ chính xác và cách đọc giá trị.</p>
+<p>Số tiền floating-point có sai số nhỏ.</p>
+<p>Decimal Number dùng dấu phẩy động; Fixed Decimal có độ chính xác cố định. Power BI/Power Query Fixed Decimal 4 chữ số thập phân; Warehouse DECIMAL(p,s) phù hợp nhu cầu. Whole Number cho số nguyên; Text cho mã 000123.</p>
+<p>Không nên dùng floating point mặc định cho tiền cần độ chính xác cố định; chọn scale theo nghiệp vụ.</p>
+<p>03/12/2026 bị hiểu thành 12/03.</p>
+<p>Locale quyết định cách parse ngày và số. Power Query hỗ trợ hàm Date.FromText với Culture là en-GB, tức quy ước tiếng Anh tại Vương quốc Anh, để đọc chuỗi ngày 3 tháng 12 năm 2026. Change Type Using Locale cho phép chỉ định kiểu Date và thiết lập vùng phù hợp. Locale cũng ảnh hưởng cách hiểu dấu thập phân.</p>
+<p>Không đổi format hiển thị để sửa giá trị date đã parse sai.</p>
+<p>VARCHAR chứa 1000,2500,N/A; CAST lỗi.</p>
+<p>CAST lỗi conversion có thể làm query thất bại. hàm TRY_CAST chuyển Amount thành DECIMAL với precision 18 và scale 2 trả NULL nếu conversion được phép nhưng giá trị không hợp lệ. Tìm lỗi bằng điều kiện Amount khác NULL nhưng kết quả TRY_CAST Amount lại bằng NULL. CONVERT hỗ trợ style phù hợp.</p>
+<p>TRY_CAST không tự làm dữ liệu hợp lệ; kiểm tra NULL phát sinh. Một số phép chuyển đổi không được phép vẫn lỗi.</p>
+<p>Cuối cùng là lọc dữ liệu ở đúng giai đoạn và đúng tầng bảo mật.</p>
+<p>Tìm Customer tổng doanh thu Completed lớn hơn 100 triệu.</p>
+<p>Common Table Expression, viết tắt CTE. Common là dùng chung, Table là bảng, Expression là biểu thức. CTE là tập kết quả được đặt tên trong phạm vi một câu lệnh.</p>
+<p>WHERE lọc dòng trước group; HAVING lọc nhóm. dùng WHERE giữ Completed Orders, GROUP BY CustomerID tính SUM Revenue, rồi HAVING giữ nhóm có tổng trên 100 triệu. Window Function có thể lọc qua CTE/subquery ngoài.</p>
+<p>Không WHERE SUM của cùng cấp truy vấn; chọn HAVING cho aggregate.</p>
+<p>100 triệu dòng, chỉ cần tháng này nhưng JOIN/Sort/Group trước filter.</p>
+<p>Filter muộn có thể tăng lượng xử lý. Filter và select columns sớm khi giữ nguyên ngữ nghĩa; ưu tiên Query Folding để source xử lý. Filter giao dịch &gt;100 triệu trước group khác filter Customer tổng &gt;100 triệu sau group.</p>
+<p>Không đẩy filter lên đầu một cách máy móc nếu thay đổi kết quả; kiểm tra folding.</p>
+<p>Lọc North trong Power Query rồi kỳ vọng South user thấy South.</p>
+<p>Row-level Security, viết tắt RLS. Row-level là cấp dòng, Security là bảo mật. Cơ chế này giới hạn các dòng dữ liệu mà người dùng được phép đọc.</p>
+<p>ETL loại dữ liệu khỏi tập nạp; RLS kiểm soát người xem. Power Query Filter giảm dữ liệu nạp; SQL WHERE lọc query; Report Filter/Slicer đổi phạm vi hiển thị; DAX FILTER tạo table expression; RLS giới hạn quyền dòng theo security role.</p>
+<p>Không nên dùng Report Filter hay Hide Column làm security boundary. Dynamic RLS cho phân quyền theo người dùng.</p>

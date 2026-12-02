@@ -1,0 +1,112 @@
+<p>Khi phân quyền cho dữ liệu Fabric, hãy xác định người dùng đang truy cập ở tầng nào. Quyền vào Workspace, quyền trên từng Item, quyền trên dữ liệu và chính sách quản trị là những lớp khác nhau. Chúng ta sẽ dùng các tình huống thực tế để phân biệt chúng.</p>
+<p>Một chuyên viên chỉ cần xem một Report trong Workspace chứa Lakehouse, Warehouse, Notebook và Semantic Model. Cấp Viewer hay chia sẻ riêng Report?</p>
+<p>Workspace Viewer có phạm vi toàn Workspace, không phải từng Item. Workspace Role cấp quyền trên nhiều Item. Item-level sharing giới hạn quyền theo Item được chia sẻ; cần kiểm tra quyền Semantic Model phía sau Report và yêu cầu licensing. Least Privilege là cấp phạm vi nhỏ nhất đáp ứng công việc.</p>
+<p>Chỉ cần một Report: chia sẻ Report; cần toàn Workspace: Viewer. Không cấp Viewer nếu yêu cầu không được thấy các Item khác.</p>
+<p>Analyst phải tạo Notebook, Lakehouse, Model và Report nhưng không được thêm thành viên.</p>
+<p>Contributor có quyền phát triển nội dung, không có quyền quản lý thành viên như Member hoặc Admin. Admin quản lý Workspace, thêm Admin và các vai trò khác. Member có thể thêm thành viên với quyền bằng hoặc thấp hơn theo quy định. Contributor tạo, sửa Item; Viewer tiêu thụ nội dung. Khả năng chia sẻ phụ thuộc Item và quyền được cấp.</p>
+<p>Chọn Contributor cho phát triển; Member hoặc Admin khi cần quản lý thành viên; Viewer cho tiêu thụ. Không cấp Admin chỉ để tạo Notebook.</p>
+<p>Role North đã cấu hình nhưng một Contributor vẫn xem doanh thu toàn bộ khu vực. Vì sao?</p>
+<p>Row-level Security, viết tắt RLS. Row-level là cấp dòng, Security là bảo mật. Cơ chế này giới hạn các dòng dữ liệu mà người dùng được phép đọc.</p>
+<p>Data Analysis Expressions, viết tắt DAX. Data là dữ liệu, Analysis là phân tích, Expressions là biểu thức. Đây là ngôn ngữ biểu thức và truy vấn dùng với mô hình ngữ nghĩa.</p>
+<p>RLS Semantic Model không giới hạn Admin, Member, Contributor có quyền chỉnh sửa. RLS áp dụng cho người tiêu thụ với quyền đọc, ví dụ Viewer. DAX điều kiện Region bằng North lọc dữ liệu người dùng trong Role tương ứng. Viewer được cấp Build vẫn chịu RLS. Kiểm tra cả quyền Write được cấp qua đường khác.</p>
+<p>Không cấp Contributor cho người dùng cuối cần chịu RLS; Build không giống Write.</p>
+<p>Structured Query Language, viết tắt SQL. Structured là có cấu trúc, Query là truy vấn, Language là ngôn ngữ. SQL được sử dụng để truy vấn và quản lý dữ liệu quan hệ.</p>
+<p>Người dùng mở được Lakehouse nhưng không đọc được bảng qua SQL Analytics Endpoint.</p>
+<p>Read Item không đồng nghĩa quyền đọc toàn bộ dữ liệu. Read cho phép truy cập Item và metadata theo phạm vi hỗ trợ. SQL cần quyền SQL phù hợp, hoặc ReadData trong chế độ delegated. Spark hoặc OneLake cần ReadAll hoặc OneLake Security Role tương ứng.</p>
+<p>Kiểm tra quyền tại đúng Engine, không cấp quyền Workspace rộng chỉ vì người dùng cần một bảng.</p>
+<p>Người được cấp ReadData chạy Notebook Spark bị Access Denied.</p>
+<p>ReadData và ReadAll phục vụ đường truy cập khác nhau. ReadData cấp quyền đọc SQL trong chế độ delegated phù hợp. ReadAll cấp quyền đọc OneLake qua DefaultReader theo cấu hình mặc định. Read là quyền Item; Write là quyền ghi. OneLake Security và endpoint mode ảnh hưởng quyền thực tế.</p>
+<p>Không nên dùng ReadData thay ReadAll cho Spark. Không nên mặc định ReadAll là cần thiết nếu đã có OneLake Role hẹp phù hợp.</p>
+<p>XML for Analysis, viết tắt XMLA. XML là Extensible Markup Language, ngôn ngữ đánh dấu mở rộng. Analysis là phân tích. XMLA là giao thức truy cập và quản trị mô hình phân tích.</p>
+<p>Bốn nhóm cần xem báo cáo, tạo báo cáo, chia sẻ Model và chỉnh sửa qua XMLA.</p>
+<p>Build không phải Write; Reshare không phải quyền chỉnh sửa. Read cho tiêu thụ; Build cho tạo Report, Analyze in Excel và truy vấn XMLA được hỗ trợ; Reshare cho chia sẻ; Write cho chỉnh sửa Model và quản trị được hỗ trợ. Owner có trách nhiệm và quyền riêng như cấu hình Credentials, Schedule. XMLA Write còn cần endpoint Read-write.</p>
+<p>Không cấp Write cho người chỉ cần Analyze in Excel. Kiểm tra quyền Owner khi đổi Credentials.</p>
+<p>Cột EmployeeSalary bị Hide, người có Build có thể truy cập không?</p>
+<p>Object-level Security, viết tắt OLS. Object-level là cấp đối tượng, Security là bảo mật. Cơ chế này hạn chế truy cập vào các đối tượng như bảng hoặc cột.</p>
+<p>Hide là tính năng trình bày, không phải bảo mật. Hide giảm trường xuất hiện mặc định trong Field List. OLS giới hạn truy cập bảng hoặc cột và metadata. Build có thể tiếp cận trường ẩn nếu không có bảo mật phù hợp.</p>
+<p>Ẩn cột kỹ thuật: Hide; bảo vệ Salary: OLS; giới hạn dòng: RLS.</p>
+<p>Muốn giữ Contributor nhưng xóa Build riêng trên một Model.</p>
+<p>Quyền kế thừa Workspace Role không thể thu hồi bằng cách xóa quyền trực tiếp. Contributor được cấp Read, Build, Write theo vai trò. Muốn thu hồi phải đổi Workspace Role hoặc tách Workspace hoặc Item theo kiến trúc phù hợp. Quyền trực tiếp có thể quản lý tại Manage Permissions.</p>
+<p>Không xóa Build trực tiếp rồi kỳ vọng quyền kế thừa biến mất; Viewer có thêm Build khi chỉ cần tạo báo cáo.</p>
+<p>Sales chỉ được sử dụng SalesModel trong Workspace có 20 Model.</p>
+<p>Viewer rộng hơn chia sẻ riêng. Share SalesModel cấp phạm vi riêng, không biến người nhận thành Workspace Member. Nếu muốn tạo nội dung mới, cấp Build; nếu cần giới hạn khu vực, cấu hình RLS.</p>
+<p>Human Resources, viết tắt HR, nghĩa là bộ phận nhân sự.</p>
+<p>Không cấp Viewer toàn Workspace khi cần cách ly Finance/HR Model.</p>
+<p>Viewer có Build, kết nối Excel vào Model có RLS Region. Có thấy mọi vùng không?</p>
+<p>Build không vô hiệu hóa RLS. Excel, Report mới và các truy vấn được hỗ trợ vẫn chịu RLS khi người dùng không có quyền chỉnh sửa Model. Viewer North chỉ nhận North.</p>
+<p>Không nhầm quyền tạo nội dung với quyền sửa bảo mật; Contributor trở lên là trường hợp khác.</p>
+<p>Bây giờ, xét các cơ chế giới hạn dữ liệu theo người dùng, thay vì chỉ cấp quyền mở Item.</p>
+<p>5.000 người thuộc 100 phòng ban; có nên tạo 100 Role cố định?</p>
+<p>User Principal Name, viết tắt UPN. User là người dùng, Principal là danh tính bảo mật, Name là tên. Đây là tên định danh đăng nhập, thường có dạng địa chỉ thư điện tử.</p>
+<p>Static RLS khó mở rộng khi quyền thay đổi thường xuyên. Static: điều kiện Department bằng Finance. Dynamic: bảng UserAccess chứa UPN và Department; Role điều kiện UserEmail bằng giá trị hàm USERPRINCIPALNAME và Relationship truyền lọc đến Fact. Một người có nhiều dòng ánh xạ sẽ truy cập nhiều phòng ban. USERNAME có định dạng khác giữa Desktop và Service; USEROBJECTID trả định danh đối tượng. UPN không luôn bằng email.</p>
+<p>Vài nhóm cố định: Static; nhiều người và quyền động: Dynamic. Không tạo một Role mỗi nhân viên.</p>
+<p>User thuộc North, South và Role hàm FALSE. Thấy gì?</p>
+<p>RLS nhiều Role cộng quyền, không phải Deny overrides Allow. North và South cho cả hai vùng. hàm FALSE không thu hồi quyền từ Role khác. Role unrestricted có thể cho toàn bộ dữ liệu. Trong cùng Role, biểu thức điều kiện Region bằng North đồng thời Department bằng Sales yêu cầu cả hai điều kiện.</p>
+<p>Muốn thu hồi quyền phải loại bỏ Role đang cấp. Không nên dùng Role hàm FALSE để chặn quyền Role khác.</p>
+<p>DAX đúng nhưng FactSales vẫn hiển thị toàn bộ.</p>
+<p>Bộ lọc phải truyền qua Relationship đúng hướng. UserAccess thường ở phía many của DimDepartment. Bộ lọc thông thường từ one sang many nên không tự truyền ngược. Kiểm tra Active Relationship, Cross-filter Direction và Apply security filter in both directions. Có thể thiết kế RLS trên Dimension với logic ánh xạ phù hợp.</p>
+<p>Không bật Both mọi Relationship; có thể tạo Ambiguity và giảm hiệu suất. Cross-filter Both không tự động là Security Filter Both.</p>
+<p>Có thể thêm Microsoft 365 Group vào RLS Role không?</p>
+<p>Single Sign-On, viết tắt SSO. Single là một lần, Sign-On là đăng nhập. Trong tình huống này danh tính của người truy cập được chuyển đến nguồn để kiểm tra quyền.</p>
+<p>Business-to-Business, viết tắt B2B. Business là doanh nghiệp, to là kết nối giữa hai bên. Đây là cơ chế hợp tác giữa tổ chức, chẳng hạn tài khoản khách Microsoft Entra.</p>
+<p>Group dùng cho Workspace không nhất thiết được hỗ trợ cho RLS. RLS hỗ trợ User, Microsoft Entra Security Group, Distribution Group và Mail-enabled Security Group; không hỗ trợ Microsoft 365 Group. Định nghĩa Role, Publish, gán thành viên, Test as role. DirectQuery sử dụng SSO không hỗ trợ Test as role; cần dùng tài khoản thực tế. Một số B2B Guest có thể cần gán trực tiếp thay vì qua Group.</p>
+<p>Không nhầm Workspace Membership và RLS Membership. Desktop View as khác Service Test as role.</p>
+<p>Muốn giới hạn Region và ẩn Salary/Payroll, gán một Role RLS và một Role OLS.</p>
+<p>Tabular Model Definition Language, viết tắt TMDL. Tabular Model là mô hình dạng bảng, Definition là định nghĩa, Language là ngôn ngữ. TMDL biểu diễn cấu trúc mô hình bằng văn bản.</p>
+<p>Tổ hợp RLS và OLS từ các Role riêng biệt có thể không tương thích. Thiết kế cùng Role với RLS DAX và OLS metadataPermission none trên bảng hoặc cột. Có thể cấu hình bằng TMDL View, Tabular Editor và công cụ Tabular phù hợp. Visual tham chiếu đối tượng bị chặn có thể báo lỗi, không chỉ Blank. OLS không giới hạn người có quyền chỉnh sửa Model.</p>
+<p>RLS: dòng; OLS: bảng hoặc cột. Không nên dùng Hide thay OLS, không tách Role không tương thích.</p>
+<p>SQL Server Management Studio, viết tắt SSMS. SQL Server là tên hệ thống, Management là quản trị, Studio là môi trường công cụ. SSMS hỗ trợ quản lý và truy vấn các Engine tương thích.</p>
+<p>Chỉ cấu hình RLS Model, người dùng truy vấn Warehouse trực tiếp bằng SSMS có bị lọc không?</p>
+<p>Table-valued Function, viết tắt TVF. Table-valued là có giá trị trả về dạng bảng, Function là hàm. TVF có thể nhận tham số và trả về tập dòng.</p>
+<p>Column-level Security, viết tắt CLS. Column-level là cấp cột, Security là bảo mật. Đây là cách kiểm soát những cột được phép đọc.</p>
+<p>Dynamic Data Masking, viết tắt DDM. Dynamic là động, Data là dữ liệu, Masking là che giá trị. DDM che một phần dữ liệu hiển thị theo quyền, không thay thế các lớp bảo mật khác.</p>
+<p>Model RLS không bảo vệ đường truy cập nguồn trực tiếp. SQL RLS sử dụng Security Predicate dạng inline TVF và CREATE SECURITY POLICY ADD FILTER PREDICATE. Ví dụ Predicate so sánh UserName với USER_NAME(). SQL CLS dùng GRANT SELECT trên cột; Object Permissions dùng GRANT, DENY và REVOKE; DDM che giá trị. Fabric SQL hỗ trợ Filter Predicate, không mặc định hỗ trợ Block Predicate như SQL Server.</p>
+<p>Bảo vệ SQL trực tiếp: SQL RLS; bảo vệ Model: DAX RLS; nhiều Engine: OneLake Security phù hợp.</p>
+<p>Người dùng chỉ được xem Report, không được truy cập Lakehouse trực tiếp.</p>
+<p>SSO kiểm tra danh tính người dùng ở nguồn; cấp quyền nguồn có thể mở đường đọc trực tiếp. Fixed Identity kết hợp tắt SSO dùng danh tính kết nối để truy cập nguồn, còn Model RLS áp dụng người dùng cuối. Tùy Direct Lake on SQL hay on OneLake mà kiểm tra SQL SELECT hoặc OneLake Data Permissions. Nếu SSO vẫn bật, Fixed Identity có thể chỉ phục vụ Refresh.</p>
+<p>Không cấp ReadAll cho toàn bộ người dùng chỉ để tránh lỗi Report; không nhầm Fixed Identity với vô hiệu hóa Model RLS.</p>
+<p>SalesReader chỉ cho ba bảng nhưng User vẫn đọc Payroll.</p>
+<p>OneLake cấp quyền theo Grant Model, Role hẹp không thu hồi quyền rộng. Kiểm tra DefaultReader gắn ReadAll, Workspace Admin, Member và Contributor và Role khác. Các Grant thường cộng quyền; RLS và CLS cấu hình trên Read Role, không mặc định áp dụng cho ReadWrite. Cần kiểm tra ngoại lệ theo Engine.</p>
+<p>Không tạo Role hẹp như Deny; giảm quyền rộng từ nguồn cấp phù hợp.</p>
+<p>User có quyền thư mục Public bên trong Finance thuộc Files; có đọc Payroll, contracts.csv hay HR không?</p>
+<p>Comma-separated Values, viết tắt CSV. Comma-separated nghĩa là phân tách bằng dấu phẩy, Values là các giá trị. Đây là định dạng tệp văn bản lưu dữ liệu dạng hàng và cột.</p>
+<p>Duyệt thư mục cha không bằng quyền đọc toàn bộ thư mục cha. Read trên Public truyền xuống file và thư mục con Archive. Traversal cho phép đi qua Finance để đến Public nhưng không cấp quyền Payroll, contracts.csv hoặc HR nếu không có Grant khác. RLS và CLS áp dụng cho bảng được hỗ trợ, không trực tiếp lọc dòng CSV thông thường.</p>
+<p>Folder Security cho file; bảo mật ở cấp bảng, cột hoặc dòng cho Delta Table. Không nhầm traversal với read.</p>
+<p>CLS chỉ cấp EmployeeID, Name, Department; Spark SELECT tất cả cột thành công nhưng SQL SELECT tất cả cột lỗi.</p>
+<p>Engine có thể xử lý cột bị hạn chế khác nhau. Spark có thể chỉ trả cột được phép; SQL hoặc Semantic Model có thể lỗi khi truy vấn cột bị chặn. SQL User Identity Mode thực thi OneLake Security; Delegated Mode dùng quyền SQL tương ứng. Tài liệu đã học nêu ngoại lệ CLS nhiều Role: Spark có thể hợp các cột, SQL endpoint có thể lấy giao; tổ hợp RLS và CLS khác nhau có giới hạn. Kiểm tra phiên bản tài liệu trước khi áp dụng.</p>
+<p>Chỉ định cột được phép; không cấp Admin để sửa lỗi security mode. Không giả định Dynamic/multitable RLS được hỗ trợ trên mọi Engine.</p>
+<p>Chuyển sang quản trị thông tin nhạy cảm. Phân loại và hạn chế quyền truy cập không phải một cơ chế duy nhất.</p>
+<p>Highly Confidential đã gắn nhưng Viewer vẫn truy cập được.</p>
+<p>Gắn nhãn phân loại không tự động thu hồi quyền. Sensitivity Label phân loại; Access Control cấp quyền; Protection Policy hạn chế quyền theo nhãn đối với Item được hỗ trợ; Encryption bảo vệ file theo cấu hình và đường xuất. Public/General/Confidential là nhãn do tổ chức tự định nghĩa.</p>
+<p>RLS lọc dòng; OLS hoặc CLS bảo vệ cột; Protection Policy kiểm soát truy cập theo nhãn. Không nên mặc định mọi nhãn đều mã hóa.</p>
+<p>Fabric Admin muốn tạo Confidential – Finance và cấp cho Finance Group.</p>
+<p>Tạo nhãn, publish policy, bật tenant setting và áp dụng là các thao tác khác nhau. Microsoft Purview tạo label và Label Policy; Fabric Admin bật tenant setting; người dùng có nhãn được publish, quyền Item và licensing phù hợp mới áp dụng. Workspace Admin không tự động có quyền quản trị Purview.</p>
+<p>Không tạo nhãn mới trong Fabric Admin Portal; Fabric Capacity không thay thế mọi yêu cầu Purview Licensing.</p>
+<p>Muốn tự gắn General và không cho lưu báo cáo thiếu nhãn.</p>
+<p>Application Programming Interface, viết tắt API. Application là ứng dụng, Programming là lập trình, Interface là giao diện. API cho phép phần mềm gọi chức năng của một hệ thống khác.</p>
+<p>Default tự gắn; Mandatory bắt buộc có nhãn. Có thể kết hợp hai policy. Domain Default Label hỗ trợ nhãn theo Domain, có điều kiện ưu tiên và giới hạn Preview trong tài liệu Microsoft dùng khi soạn bài. Nhãn thủ công không bị thay tự động; nhãn tự động ưu tiên thấp có thể bị thay. Phạm vi thực thi Mandatory khác nhau theo Item, API/Service Principal và đường tạo.</p>
+<p>Không giả định mọi Fabric Item bắt buộc nhãn giống Desktop; kiểm tra Programmatic Labeling và trạng thái Preview.</p>
+<p>Tắt tự động downstream, tạo Report mới từ Model Confidential. Có kế thừa không?</p>
+<p>Kế thừa khi tạo mới khác lan truyền nhãn tới Item đã tồn tại. Creation: Item mới dựa trên nguồn có nhãn. Downstream: nhãn nguồn thay đổi và truyền tới Item phụ thuộc, chế độ user consent hoặc fully automated. Data source inheritance: từ nguồn được hỗ trợ. Inheritance upon update: thay nguồn/quan hệ lineage mới theo đường hỗ trợ.</p>
+<p>Tắt downstream không tắt tất cả inheritance. Không suy ngược từ Report lên Model nguồn.</p>
+<p>Model General được gắn thủ công, nguồn Highly Confidential.</p>
+<p>Nhãn thủ công được bảo toàn trong cơ chế kế thừa tự động. Chọn nhãn nghiêm ngặt nhất trong các nguồn đủ điều kiện, không tự động hạ nhãn cao hơn hoặc ghi đè nhãn thủ công. Owner cần được phép sử dụng nhãn nguồn. Refresh có thể thành công dù kế thừa thất bại. Tài liệu đã học nêu giới hạn 80 downstream Items: vượt ngưỡng thì không mặc định xử lý 80 Item đầu.</p>
+<p>Không nên dùng trạng thái Refresh để xác nhận inheritance. Kiểm tra label priority trong Purview.</p>
+<p>Report nhãn Highly Confidential có encryption; xuất Excel và CSV gửi ngoài Finance.</p>
+<p>Portable Document Format, viết tắt PDF. Portable là có thể chuyển mang, Document là tài liệu, Format là định dạng. PDF giữ bố cục tài liệu khi chia sẻ.</p>
+<p>PBIX là định dạng tệp đóng gói của Power BI Desktop, chứa báo cáo và mô hình hoặc kết nối tương ứng.</p>
+<p>Không phải mọi định dạng xuất đều kế thừa nhãn. Đường xuất được hỗ trợ gồm Excel, PDF, PowerPoint, Analyze in Excel và Download PBIX theo điều kiện. CSV hoặc tệp văn bản TXT không kế thừa tương tự. PBIX tải xuống có thể nhận nhãn nghiêm ngặt hơn giữa Report và Model.</p>
+<p>Muốn ngăn rò rỉ CSV: kiểm soát Export Tenant Settings và quyền. Không nên mặc định mọi đường export Notebook/Lakehouse được bảo vệ như Power BI.</p>
+<p>Admin muốn hạ nhãn encrypted do người khác gán nhưng bị từ chối.</p>
+<p>Workspace Role không phải Usage Rights của protected label. Thay nhãn bảo vệ cần quyền phù hợp như OWNER, EXPORT, hoặc cả EDIT và EDITRIGHTSDATA theo quy định. Nhãn tự động có ngoại lệ và tenant setting cho Admin override. Protection Policy khác protected label: hạn chế quyền truy cập Item được hỗ trợ dựa trên nhãn, không tự cấp quyền mới. Có giới hạn B2B, Report và Dashboard, Git và Deployment và ngoại lệ người gán nhãn gần nhất.</p>
+<p>Không nên mặc định Admin có quyền xóa mọi nhãn. Kiểm tra đúng loại policy và Usage Rights.</p>
+<p>Cuối cùng, hãy phân biệt xác nhận chất lượng nội dung với cấp quyền sử dụng.</p>
+<p>Một Model được nhóm Sales đề xuất, một Model đã kiểm định, một danh mục khách hàng chuẩn.</p>
+<p>Ba endorsement không cùng ý nghĩa; Master Data không đơn giản cao hơn Certified. Promoted: khuyến khích tái sử dụng. Certified: xác nhận đạt tiêu chuẩn tổ chức bởi người được ủy quyền. Master Data: nguồn chuẩn cho đối tượng nghiệp vụ. Không loại nào tự cấp quyền truy cập.</p>
+<p>Muốn phân loại nhạy cảm: Label; muốn xác nhận chất lượng: Certified; muốn dữ liệu chuẩn: Master Data.</p>
+<p>Admin không thuộc nhóm Certification; Contributor được ủy quyền; Viewer được ủy quyền. Ai Certified được?</p>
+<p>Cần cả Write Permission và quyền Certification. Contributor được ủy quyền đáp ứng hai điều kiện. Admin thiếu authorization không mặc định Certified được; Viewer thiếu Write. Promote cần quyền ghi phù hợp. Master Data cần quyền ủy quyền tương ứng; loại Item được hỗ trợ khác nhau. Domain delegation có thể quản lý Certification theo Domain.</p>
+<p>Không đồng nhất Admin với người chứng nhận; kiểm tra loại Item và phạm vi ủy quyền.</p>
+<p>Muốn mọi Analyst tìm thấy Model chuẩn nhưng chưa được đọc hoặc Build cho đến khi được cấp quyền.</p>
+<p>Certified không tự động làm Model discoverable hoặc cấp quyền. Cấu hình Make promoted content discoverable, Make certified content discoverable, Discover content; đánh dấu Make discoverable cho Model đủ điều kiện. User tìm thấy, Request Access, được duyệt Read và Build. Kết hợp Dynamic RLS, OLS, sensitivity label và Fixed Identity khi phù hợp.</p>
+<p>Discoverability khác Build, Request Access khác Granted Access; không share toàn tenant chỉ để tăng khả năng tìm kiếm.</p>

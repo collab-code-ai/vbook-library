@@ -1,0 +1,111 @@
+<p>Structured Query Language, viết tắt SQL. Structured là có cấu trúc, Query là truy vấn, Language là ngôn ngữ. SQL được sử dụng để truy vấn và quản lý dữ liệu quan hệ.</p>
+<p>Kusto Query Language, viết tắt KQL. Kusto là tên công nghệ, Query là truy vấn, Language là ngôn ngữ. KQL dùng để truy vấn và phân tích dữ liệu sự kiện.</p>
+<p>Data Analysis Expressions, viết tắt DAX. Data là dữ liệu, Analysis là phân tích, Expressions là biểu thức. Đây là ngôn ngữ biểu thức và truy vấn dùng với mô hình ngữ nghĩa.</p>
+<p>Một yêu cầu phân tích có thể được giải quyết bằng nhiều ngôn ngữ truy vấn. Chọn đúng Engine và hiểu phạm vi của kết quả là bước đầu tiên. Chúng ta sẽ đi từ Visual Query Editor đến SQL, KQL và DAX.</p>
+<p>Transact-SQL, viết tắt T-SQL, là phần mở rộng của SQL dùng trong các hệ thống của Microsoft. Phạm vi lệnh thực tế phụ thuộc Engine.</p>
+<p>Analyst không biết T-SQL, muốn JOIN Sales với Product, lọc năm 2026 và Group By Category trên Warehouse.</p>
+<p>Visual query editor là giao diện truy vấn trực quan; không phải Dataflow Gen2 hoặc Report Visual. Trong Warehouse hoặc SQL analytics endpoint, tạo New visual query, thêm bảng rồi dùng Merge, Filter, Group By, Choose columns. Các bước xây dựng truy vấn đọc dữ liệu. SQL query editor phù hợp khi muốn viết T-SQL trực tiếp và kiểm soát cú pháp.</p>
+<p>Không tạo Dataflow Gen2 chỉ để khám phá dữ liệu. Không nên dùng Power BI Visual thay cho truy vấn nguồn nếu mục tiêu là kiểm tra bảng.</p>
+<p>Analyst Remove columns và Filter rows trong Visual Query Editor. Có mất các cột và dòng trong Warehouse không?</p>
+<p>Data Definition Language, viết tắt DDL. Data là dữ liệu, Definition là định nghĩa, Language là ngôn ngữ. DDL định nghĩa cấu trúc đối tượng như bảng.</p>
+<p>Data Manipulation Language, viết tắt DML. Data là dữ liệu, Manipulation là thao tác, Language là ngôn ngữ. DML là nhóm lệnh thao tác dữ liệu như INSERT, UPDATE và DELETE.</p>
+<p>Query shaping khác DDL/DML. Các bước thay đổi tập kết quả của truy vấn, không xóa cột hay dòng tại nguồn. Ví dụ bảng 1 triệu dòng lọc Region bằng North chỉ trả phần North; các vùng khác vẫn tồn tại. Nếu cần cập nhật bảng vật lý phải dùng thao tác ghi được engine hỗ trợ.</p>
+<p>Remove columns trong truy vấn không phải ALTER TABLE DROP COLUMN; Filter rows không phải DELETE; không sử dụng truy vấn như cơ chế phân quyền.</p>
+<p>Một truy vấn tổng hợp doanh thu cần tái sử dụng ngày mai. Developer nghĩ Save query đã tạo bảng tổng hợp.</p>
+<p>Lưu định nghĩa truy vấn không đồng nghĩa lưu kết quả. Visual query có thể được lưu để chạy lại; nếu cần đối tượng SQL dùng chung, cân nhắc tạo View từ query khi được hỗ trợ. Nếu cần materialization, tạo bảng vật lý và quy trình refresh phù hợp. View thông thường đọc dữ liệu nguồn khi truy vấn.</p>
+<p>Save query không tự tạo lịch refresh hoặc bảng Gold; chọn View để tái sử dụng logic, Table để lưu kết quả.</p>
+<p>Extract, Transform và Load, viết tắt ETL. Extract là trích xuất, Transform là chuyển đổi, Load là nạp. ETL lấy dữ liệu từ nguồn, xử lý rồi nạp vào đích.</p>
+<p>Hai giao diện cùng có Merge, Append và Group By. Có thể dùng Visual Query Editor thay cho Dataflow Gen2 để ETL nhiều nguồn không?</p>
+<p>Các thao tác trông giống nhau nhưng phạm vi thực thi và đầu ra khác nhau. Visual query editor truy vấn Warehouse/SQL endpoint với các phép biến đổi được hỗ trợ. Dataflow Gen2 có connector đa nguồn, Power Query và Data Destination để nạp dữ liệu theo quy trình. Không phải mọi hàm M đều khả dụng ở visual query editor.</p>
+<p>Khám phá dữ liệu SQL: visual query; ETL và ghi kết quả: Dataflow Gen2; viết DML: Warehouse SQL query editor.</p>
+<p>Cần tìm Category có tổng doanh thu trên 100 triệu từ các đơn Completed. Lọc Amount trước khi Group By có đúng không?</p>
+<p>Điều kiện lọc giao dịch và điều kiện lọc tổng nhóm khác nhau. Chọn Filter OrderStatus bằng Completed, sau đó Group By Category và Sum Amount, cuối cùng Filter TotalAmount lớn hơn 100 triệu. Nếu lọc từng giao dịch Amount lớn hơn 100 triệu trước khi nhóm, các giao dịch nhỏ sẽ biến mất dù tổng của chúng đạt ngưỡng.</p>
+<p>Đừng đảo thứ tự bước chỉ vì muốn giảm dữ liệu; kiểm tra Grain của từng bước. Đây cũng là sự khác biệt giữa WHERE và HAVING trong SQL.</p>
+<p>Tiếp theo, xét các phép truy vấn bằng SQL, đặc biệt là thứ tự lọc, tổng hợp và các hàm cửa sổ.</p>
+<p>Cần danh sách CustomerID không trùng và một truy vấn khác tính tổng doanh thu từng Customer. Dùng DISTINCT cho cả hai?</p>
+<p>DISTINCT loại các dòng kết quả trùng; GROUP BY tạo nhóm cho phép tính tổng hợp. SELECT DISTINCT trên CustomerID của Sales trả danh sách khách hàng. SELECT CustomerID và SUM Amount, GROUP BY CustomerID trả doanh thu mỗi khách hàng. DISTINCT trên nhiều cột xét tổ hợp tất cả cột.</p>
+<p>Không nên dùng DISTINCT để sửa sai tổng doanh thu do JOIN; không đưa OrderID vào DISTINCT nếu chỉ cần CustomerID duy nhất.</p>
+<p>Tìm Region có trên 100 đơn Completed. Viết WHERE COUNT(*) lớn hơn 100 có hợp lệ?</p>
+<p>Common Table Expression, viết tắt CTE. Common là dùng chung, Table là bảng, Expression là biểu thức. CTE là tập kết quả được đặt tên trong phạm vi một câu lệnh.</p>
+<p>WHERE chạy ở cấp dòng trước khi tổng hợp; HAVING lọc nhóm. lọc Status bằng Completed bằng WHERE, nhóm theo Region và dùng HAVING để giữ các vùng có hơn 100 đơn WHERE chọn giao dịch hợp lệ; HAVING giữ vùng vượt ngưỡng. Nếu cần dùng alias tổng hợp trong điều kiện, có thể bọc truy vấn bằng CTE/subquery.</p>
+<p>Không nên dùng WHERE trên aggregate cùng cấp; không lọc Amount lớn hơn 100 nếu yêu cầu là đếm hơn 100 đơn.</p>
+<p>Có 4 dòng Amount: 100, NULL, 0, 200. COUNT(*), COUNT(Amount), AVG(Amount) ra gì?</p>
+<p>NULL bị bỏ qua bởi nhiều hàm tổng hợp; 0 là một giá trị. COUNT tất cả dòng trả 4, COUNT Amount trả 3, SUM Amount trả 300, AVG Amount trả 100 nếu kiểu và phép tính phù hợp. Thay NULL bằng 0 trước AVG cho kết quả 75, mang ý nghĩa khác.</p>
+<p>Không xem NULL là 0 nếu nghiệp vụ chưa xác định. COUNT DISTINCT bỏ NULL trong T-SQL.</p>
+<p>Cần 10 khách hàng doanh thu cao nhất. Developer dùng SELECT TOP (10) mà không ORDER BY.</p>
+<p>TOP giới hạn số dòng chứ không tự hiểu tiêu chí xếp hạng. Nhóm theo CustomerID, tính SUM(Amount), sau đó ORDER BY Revenue giảm dần, rồi CustomerID tăng dần để phân biệt các trường hợp bằng nhau cùng TOP (10). Khóa phụ giúp thứ tự ổn định khi bằng doanh thu. WITH TIES có thể trả nhiều hơn 10 dòng nếu dùng tiêu chí phù hợp.</p>
+<p>TOP không ORDER BY không bảo đảm top doanh thu. ORDER BY không có TOP thì không giới hạn số dòng.</p>
+<p>Ba nhân viên có doanh thu 100, 100, 90. Muốn xếp hạng đồng hạng mà không bỏ số thứ tự.</p>
+<p>Ba hàm xếp hạng xử lý hòa điểm khác nhau. RANK cho 1,1,3; DENSE_RANK cho 1,1,2; ROW_NUMBER cho 1,2,3 với thứ tự hòa điểm cần khóa phụ. DENSE_RANK với OVER, sắp xếp Revenue giảm dần giữ hạng liên tiếp. PARTITION BY Region đặt lại hạng theo vùng.</p>
+<p>Muốn đúng một dòng mỗi khóa khi deduplicate: ROW_NUMBER; muốn đồng hạng: RANK hoặc DENSE_RANK theo yêu cầu.</p>
+<p>Cần hiển thị từng giao dịch cùng doanh thu lũy kế của Customer theo ngày.</p>
+<p>GROUP BY làm mất chi tiết; window aggregate không tự giảm số dòng. SUM Amount với OVER, chia nhóm theo CustomerID, sắp xếp theo OrderDate và OrderID, dùng ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW để cộng từ đầu nhóm đến dòng hiện tại tính lũy kế theo khách. Khóa OrderID phân biệt các giao dịch cùng ngày. Nếu bỏ ORDER BY, SUM OVER cho tổng toàn nhóm.</p>
+<p>Đừng dùng GROUP BY nếu còn cần OrderID; đừng dùng window mặc định nếu cần kiểm soát các dòng hòa điểm và frame.</p>
+<p>Cần so sánh doanh thu tháng hiện tại với tháng trước trong bảng đã tổng hợp theo tháng.</p>
+<p>LAG đọc dòng trước theo thứ tự, không bảo đảm đó là tháng lịch trước nếu thiếu tháng. LAG của Revenue với độ lệch một dòng, chia nhóm theo Branch và sắp xếp MonthStart lấy dòng trước của mỗi chi nhánh. Nếu thiếu tháng, nên tạo calendar scaffold hoặc JOIN theo MonthStart lùi một tháng để đảm bảo đúng kỳ.</p>
+<p>LEAD lấy dòng sau; LAG không tự tạo dòng tháng bị thiếu; không nhầm với DAX DATEADD dùng date context.</p>
+<p>Cần giữ toàn bộ Customer, kể cả không có đơn Completed. Developer LEFT JOIN Sales rồi WHERE S.Status='Completed'.</p>
+<p>WHERE loại cả dòng NULL do LEFT JOIN tạo ra. Đặt điều kiện điều kiện Status của Sales bằng Completed trong ON của LEFT JOIN nếu muốn giữ Customer không có đơn phù hợp. Dùng COUNT trên OrderID của Sales để đếm số đơn; COUNT(*) có thể đếm dòng placeholder.</p>
+<p>WHERE trên bảng phải có thể làm mất dòng unmatched. Không nên dùng INNER JOIN nếu yêu cầu phải giữ tất cả khách hàng.</p>
+<p>Hai bảng chứa giao dịch năm 2025 và 2026. Cần giữ tất cả bản ghi, kể cả hai giao dịch có cùng giá trị các cột.</p>
+<p>UNION loại dòng trùng, UNION ALL giữ cả hai. UNION ALL phù hợp khi gộp các tập giao dịch độc lập. Các SELECT phải có số cột và kiểu tương thích; SQL ghép theo vị trí, không theo tên cột như Power Query Append. UNION phù hợp khi thật sự cần tập hợp không trùng.</p>
+<p>Không nên dùng UNION để chống trùng Business Key; phải xác định grain và quy tắc deduplication.</p>
+<p>Muốn lọc chỉ các dòng có ROW_NUMBER bằng 1, Developer đặt WHERE thứ hạng một ngay trong SELECT tạo rn.</p>
+<p>Alias và window function không thể được lọc trực tiếp ở WHERE cùng cấp theo cách đó. Dùng CTE tên R dùng ROW_NUMBER, chia nhóm CustomerID và sắp xếp ModifiedDate, RecordID giảm dần, sau đó SELECT từ R và chỉ giữ thứ hạng một. CTE chỉ tồn tại cho câu lệnh kế tiếp và không mặc định materialize.</p>
+<p>Không nên dùng HAVING thay WHERE để lọc window result; không kỳ vọng CTE là bảng tạm lưu kết quả nhiều câu lệnh.</p>
+<p>Cần phân loại Profit và tính Margin, có Revenue bằng 0.</p>
+<p>CASE chọn kết quả theo điều kiện; COALESCE thay NULL; không có hàm nào tự xử lý mọi phép chia 0. CASE WHEN Profit lớn hơn không thì trả Profit, ngược lại Other phân loại. lấy Profit chia cho NULLIF của Revenue với giá trị so sánh là không tránh chia 0, trả NULL khi mẫu số 0. Ép kiểu decimal phù hợp để tránh chia nguyên. COALESCE dùng khi cần giá trị thay thế được nghiệp vụ chấp nhận.</p>
+<p>Không đổi NULL thành 0 nếu cần phân biệt thiếu dữ liệu; không tính AVG của từng margin nếu yêu cầu margin toàn bộ là SUM(Profit)/SUM(Revenue).</p>
+<p>Đối với dữ liệu sự kiện trong Eventhouse, cần làm quen với các toán tử của KQL.</p>
+<p>Cần lọc nhiệt độ lớn hơn 80, tạo cột Fahrenheit và chỉ trả DeviceID, TempF.</p>
+<p>KQL là chuỗi toán tử; project chọn cột, extend bổ sung/tính cột, where lọc dòng. đọc DeviceEvents, dùng where giữ Temperature trên 80, extend tạo TempF bằng Temperature nhân 1,8 rồi cộng 32, cuối cùng project chỉ giữ DeviceID và TempF (mũi tên biểu thị toán tử pipe KQL). Đặt where sớm để giảm dữ liệu. project-away loại cột chỉ định.</p>
+<p>Không nên dùng SELECT/WHERE kiểu T-SQL trong KQL Queryset; extend không mặc định bỏ cột gốc.</p>
+<p>Muốn đếm lỗi mỗi giờ theo DeviceID. GROUP BY có phải cú pháp KQL?</p>
+<p>KQL dùng summarize và by; bin căn Timestamp vào khoảng thời gian. bảng DeviceEvents sau đó where để giữ Severity bằng Error, rồi summarize dùng count để đếm lỗi theo DeviceID và bin EventTime theo một giờ. Kết quả chỉ có các nhóm có dữ liệu; để tạo giờ trống với giá trị 0 cần make-series hoặc bổ sung dãy thời gian phù hợp.</p>
+<p>Không nhầm bin với streaming Tumbling Window duy trì state; không cho rằng bin tự sinh mọi giờ trong kỳ.</p>
+<p>Cần đếm tất cả sự kiện, lỗi và số thiết bị duy nhất chính xác.</p>
+<p>dcount là phép đếm ước lượng, không phải luôn chính xác. summarize dùng count đếm tổng sự kiện, countif đếm Severity bằng Error, dcount ước lượng số DeviceID khác nhau và count_distinct đếm chính xác minh họa. count_distinct có giới hạn và chi phí cao hơn; kiểm tra quy mô. countif chỉ đếm dòng thỏa điều kiện.</p>
+<p>Nếu đề yêu cầu approximate distinct count: dcount. Nếu exact và hỗ trợ: count_distinct. Không nên dùng count(DeviceID) theo cú pháp T-SQL.</p>
+<p>Muốn tìm từ Error trong log và một trường hợp tìm chuỗi con err trong Terror.</p>
+<p>has tìm theo term, contains tìm substring; chúng không đồng nghĩa. where với has để tìm term Error tìm term Error; where với contains để tìm chuỗi con err có thể khớp chuỗi con. has_cs và contains_cs phân biệt hoa thường; toán tử hai dấu bằng phân biệt hoa thường, toán tử dấu bằng và dấu ngã không. has có thể tận dụng term index khi phù hợp.</p>
+<p>Không đổi contains thành has chỉ để tăng tốc nếu điều kiện nghiệp vụ là substring; dùng toán tử đúng ý nghĩa.</p>
+<p>Muốn giữ toàn bộ bản ghi mới nhất của mỗi Device, nhưng summarize max(EventTime) chỉ có thời gian.</p>
+<p>max trả giá trị lớn nhất; arg_max trả các cột từ dòng đạt giá trị lớn nhất. bảng DeviceEvents rồi summarize với arg_max trên EventTime, trả về tất cả cột của dòng được chọn và nhóm theo DeviceID trả một bản ghi mới nhất mỗi thiết bị. Nếu nhiều dòng cùng EventTime, không mặc định chọn đúng bản ghi theo nghiệp vụ; cần tie-breaker hoặc sắp xếp/ranking rõ ràng.</p>
+<p>Dùng max khi chỉ cần Timestamp; arg_max khi cần cả Temperature, Status; không JOIN lại theo Timestamp không duy nhất mà chưa kiểm tra.</p>
+<p>Hai bảng sự kiện và danh mục cần giữ mọi dòng bên trái có khóa khớp, kể cả nhiều sự kiện cùng DeviceID. Developer chỉ viết join.</p>
+<p>KQL join mặc định là innerunique, có thể deduplicate khóa ở bên trái. Chỉ định join với kind là inner, nối Devices theo DeviceID để giữ phép inner join thông thường. kind là leftouter giữ mọi dòng trái; kind là leftanti tìm dòng không khớp; kind là leftsemi giữ dòng trái có khớp mà không bổ sung cột phải.</p>
+<p>Không nên mặc định join trong KQL tương đương SQL INNER JOIN. Kiểm tra Cardinality nếu bảng phải có nhiều dòng cùng khóa.</p>
+<p>Cần 20 sự kiện mới nhất, Developer dùng take 20.</p>
+<p>take giới hạn mẫu dòng, không bảo đảm chọn dòng mới nhất. bảng DeviceEvents rồi top 20 theo EventTime giảm dần lấy top theo thời gian. sort theo EventTime giảm dần rồi take 20 cũng thể hiện yêu cầu. Nếu cần thứ tự ổn định khi Timestamp trùng, dùng sort với khóa phụ.</p>
+<p>take phù hợp lấy mẫu nhanh; top phù hợp xếp hạng. Không nhầm top với top-nested dùng phân cấp nhóm.</p>
+<p>JavaScript Object Notation, viết tắt JSON. JavaScript là tên ngôn ngữ, Object là đối tượng, Notation là cách biểu diễn. JSON là định dạng văn bản biểu diễn dữ liệu có cấu trúc.</p>
+<p>Cột Payload kiểu string chứa JSON, cần lấy DeviceID và Temperature để tính trung bình.</p>
+<p>Chuỗi JSON chưa phải cột số; cần parse và ép kiểu. extend tạo biến p bằng parse_json của Payload rồi extend lấy deviceId thành chuỗi và temperature thành số thực; tiếp tục summarize tính avg của Temp theo DeviceID. Nếu Payload đã dynamic có thể truy cập thuộc tính trực tiếp. Kiểm tra giá trị thiếu hoặc chuyển kiểu thất bại.</p>
+<p>Không summarize AVG trực tiếp trên chuỗi JSON; không coi mọi dynamic value là scalar số; dùng mv-expand khi cần tách mảng thành dòng.</p>
+<p>Khi truy vấn Semantic Model, chúng ta sử dụng DAX thay vì truy vấn trực tiếp bảng vật lý.</p>
+<p>Analyst muốn lấy danh sách Category và doanh thu từ Semantic Model trong DAX Query View. Họ chỉ viết measure Total Sales.</p>
+<p>DAX Query phải trả về bảng qua EVALUATE; Measure trả giá trị scalar theo context. EVALUATE với SUMMARIZECOLUMNS nhóm Product theo Category và trả measure Total Sales dưới tên Revenue trả bảng nhóm và measure. Nếu chỉ cần scalar, dùng EVALUATE với ROW trả một dòng chứa measure Total Sales. DAX Query không tạo Visual hay tự lưu Measure.</p>
+<p>Không nên dùng SELECT FROM để truy vấn Tabular Model; không nhầm Measure formula với câu DAX Query.</p>
+<p>Muốn thử công thức Profit mới mà không ghi đè Measure Production.</p>
+<p>DEFINE MEASURE trong query có phạm vi truy vấn, không tự lưu vào Model. DEFINE MEASURE tạo Trial Profit bằng tổng Revenue trừ tổng Cost, rồi EVALUATE với ROW trả giá trị Profit. DAX Query View có thao tác cập nhật Model riêng nếu muốn lưu và có quyền. Một query có thể chứa nhiều EVALUATE.</p>
+<p>Không coi Run Query là Deploy Model. Muốn thay đổi metadata cần thao tác lưu/cập nhật rõ ràng.</p>
+<p>Cần một bảng chỉ có CustomerName và Revenue, nhưng Developer dùng ADDCOLUMNS và vẫn thấy toàn bộ cột cũ.</p>
+<p>SELECTCOLUMNS xây projection mới, ADDCOLUMNS giữ cột hiện có rồi thêm cột. SELECTCOLUMNS trên Sales trả OrderID dưới tên Order và Amount dưới tên Amount chỉ trả cột đã chọn. ADDCOLUMNS trên tập CustomerID duy nhất do VALUES trả về, thêm measure Total Sales dưới tên Revenue thêm doanh thu theo khách với measure được đánh giá theo context.</p>
+<p>Không nên dùng ADDCOLUMNS để loại cột; SELECTCOLUMNS không tự loại duplicate. Không nhầm cả hai với calculated table được lưu vào Model.</p>
+<p>Cần trả bảng giao dịch North, sau đó cần tính doanh thu North. Có dùng CALCULATE để trả bảng không?</p>
+<p>FILTER/CALCULATETABLE trả bảng, CALCULATE trả giá trị scalar. EVALUATE với FILTER trên Sales, chỉ giữ Region North lọc bảng. EVALUATE với CALCULATETABLE trên Sales và bộ lọc Region North đánh giá bảng trong filter context sửa đổi. Measure CALCULATE tính Total Sales trong filter Region North trả scalar.</p>
+<p>FILTER không tự tính SUM; CALCULATE không thay thế EVALUATE khi kết quả scalar; dùng ROW để trả scalar trong DAX Query.</p>
+<p>Muốn query doanh thu theo Category và Year, không muốn tự JOIN Fact và Dimension.</p>
+<p>DAX dùng relationships và filter context; SUMMARIZECOLUMNS xây kết quả theo nhóm. EVALUATE với SUMMARIZECOLUMNS theo Product Category và năm của Date, trả measure Total Sales dưới tên Revenue. SUMMARIZE nhận table làm đối số và nhóm theo cột liên quan; SUMMARIZECOLUMNS thường phù hợp DAX queries. Với expressions trả BLANK, SUMMARIZECOLUMNS có thể bỏ nhóm nếu mọi biểu thức đều blank.</p>
+<p>Không nên mặc định mọi tổ hợp Dimension đều xuất hiện; không tạo Cartesian product thủ công chỉ để nhóm khi model relationships phù hợp.</p>
+<p>Bảng Sales có ProductKey không khớp DimProduct. Analyst thấy một nhóm Blank trong VALUES(DimProduct[ProductKey]).</p>
+<p>VALUES có thể đưa thêm blank member do vi phạm tính toàn vẹn quan hệ regular. DISTINCT trên cột trả tập giá trị thực khác nhau; VALUES cũng trả giá trị duy nhất nhưng có thể thêm blank row do unmatched foreign key. Kiểm tra orphan fact và xử lý Unknown Dimension nếu nghiệp vụ yêu cầu.</p>
+<p>Không xóa nhóm Blank khỏi báo cáo để che dữ liệu mất khóa; không đồng nhất DAX BLANK với SQL NULL trong mọi phép tính.</p>
+<p>Cần top 5 Product theo Revenue, kết quả phải sắp xếp giảm dần. Chỉ dùng TOPN có đủ không?</p>
+<p>TOPN chọn các dòng theo tiêu chí nhưng không bảo đảm thứ tự bảng trả về; tie ở ngưỡng có thể trả hơn N. TOPN lấy 5 sản phẩm từ bảng nhóm theo ProductKey và tính Revenue, xếp theo Revenue giảm dần rồi ProductKey tăng dần để xử lý đồng hạng, cuối cùng ORDER BY để sắp xếp kết quả. Khóa duy nhất làm tie-breaker; ORDER BY sắp kết quả.</p>
+<p>Không nên dùng ORDER BY thay TOPN; nếu nghiệp vụ muốn giữ đồng hạng thì không tùy tiện loại tie bằng khóa phụ.</p>
+<p>Row-level Security, viết tắt RLS. Row-level là cấp dòng, Security là bảo mật. Cơ chế này giới hạn các dòng dữ liệu mà người dùng được phép đọc.</p>
+<p>Report RLS chỉ cho North. Analyst muốn so sánh kết quả DAX và câu SQL SELECT tại Warehouse.</p>
+<p>Object-level Security, viết tắt OLS. Object-level là cấp đối tượng, Security là bảo mật. Cơ chế này hạn chế truy cập vào các đối tượng như bảng hoặc cột.</p>
+<p>Ba ngôn ngữ truy vấn các tầng và danh tính khác nhau. DAX truy vấn Semantic Model, dùng Measure, Relationship, filter context và RLS và OLS theo quyền. SQL truy vấn Warehouse/SQL endpoint, KQL truy vấn KQL Database; không tự thực hiện DAX Measure hoặc RLS Model. Cần đối soát cùng grain, filter và identity.</p>
+<p>Muốn kiểm tra Measure: DAX Query View. Muốn kiểm tra raw rows: SQL/KQL phù hợp. Không kết luận sai số liệu trước khi đồng nhất ngữ cảnh.</p>
