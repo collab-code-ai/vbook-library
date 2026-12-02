@@ -315,9 +315,183 @@
           ]
         },
         {
+          "id": "dp600-exam-traps-domain-1-part-2",
+          "title": "Domain 1 - Part 2",
+          "order": 2,
+          "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-1-part-2.html",
+          "audioStandardVersion": "1.0",
+          "sourceDescription": "DP-600_Batch-02_analytics-development-lifecycle.md — D1.2.001–D1.2.030; 30 tình huống tự biên soạn, không phải đề thi thật.",
+          "sourceUrls": [
+            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
+            "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration",
+            "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-integration-process",
+            "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/conflict-resolution",
+            "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview",
+            "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report",
+            "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset",
+            "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/understand-the-deployment-process",
+            "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/create-rules",
+            "https://learn.microsoft.com/en-us/fabric/governance/lineage",
+            "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools",
+            "https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-report-lifecycle-datasets"
+          ]
+        },
+        {
+          "id": "dp600-exam-traps-domain-2-part-1",
+          "title": "Domain 2 - Part 1",
+          "order": 3,
+          "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-2-part-1.html",
+          "audioStandardVersion": "1.0",
+          "sourceDescription": "DP-600_Batch-03_get-data.md — D2.1.001–D2.1.025; 25 tình huống tự biên soạn, không phải đề thi thật.",
+          "sourceUrls": [
+            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
+            "https://learn.microsoft.com/en-us/power-bi/connect-data/service-connect-cloud-data-sources",
+            "https://learn.microsoft.com/en-us/fabric/security/workspace-identity-authenticate",
+            "https://learn.microsoft.com/en-us/training/modules/discover-data-onelake/",
+            "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview",
+            "https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts",
+            "https://learn.microsoft.com/en-us/fabric/mirroring/overview",
+            "https://learn.microsoft.com/en-us/fabric/get-started/decision-guide-warehouse-lakehouse",
+            "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-house-onelake-availability",
+            "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/onelake-integration-overview"
+          ]
+        },
+        {
+          "id": "dp600-exam-traps-domain-2-part-2",
+          "title": "Domain 2 - Part 2",
+          "order": 4,
+          "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-2-part-2.html",
+          "audioStandardVersion": "1.0",
+          "sourceDescription": "DP-600_Batch-04_create-data-objects.md — D2.2.001–D2.2.015; 15 tình huống tự biên soạn, không phải đề thi thật.",
+          "sourceUrls": [
+            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
+            "https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area",
+            "https://learn.microsoft.com/en-us/fabric/data-warehouse/get-started-lakehouse-sql-analytics-endpoint",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/materialized-lake-views/overview-materialized-lake-view",
+            "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-sql-data-warehouse?view=fabric",
+            "https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql",
+            "https://learn.microsoft.com/en-us/power-query/power-query-ui"
+          ]
+        },
+        {
+          "id": "dp600-exam-traps-domain-2-part-3",
+          "title": "Domain 2 - Part 3",
+          "order": 5,
+          "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-2-part-3.html",
+          "audioStandardVersion": "1.0",
+          "sourceDescription": "DP-600_Batch-05_data-transformation.md — D2.2.016–D2.2.048; 33 tình huống tự biên soạn, không phải đề thi thật.",
+          "sourceUrls": [
+            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
+            "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview",
+            "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables",
+            "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-fact-tables",
+            "https://learn.microsoft.com/en-us/fabric/data-warehouse/table-constraints",
+            "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+            "https://learn.microsoft.com/en-us/power-query/append-queries",
+            "https://learn.microsoft.com/en-us/power-query/merge-queries-overview",
+            "https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql",
+            "https://learn.microsoft.com/en-us/power-query/working-with-duplicates",
+            "https://learn.microsoft.com/en-us/power-query/dealing-with-errors",
+            "https://learn.microsoft.com/en-us/power-query/data-types",
+            "https://learn.microsoft.com/en-us/power-query/best-practices",
+            "https://learn.microsoft.com/en-us/power-query/power-query-folding",
+            "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security"
+          ]
+        },
+        {
+          "id": "dp600-exam-traps-domain-2-part-4",
+          "title": "Domain 2 - Part 4",
+          "order": 6,
+          "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-2-part-4.html",
+          "audioStandardVersion": "1.0",
+          "sourceDescription": "DP-600_Batch-06_query-and-analyze-data.md — D2.3.001–D2.3.032; 32 tình huống tự biên soạn, không phải đề thi thật.",
+          "sourceUrls": [
+            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
+            "https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor",
+            "https://learn.microsoft.com/en-us/fabric/data-warehouse/sql-query-editor",
+            "https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse",
+            "https://learn.microsoft.com/en-us/sql/t-sql/language-reference?view=fabric",
+            "https://learn.microsoft.com/en-us/kusto/query/?view=microsoft-fabric",
+            "https://learn.microsoft.com/en-us/kusto/query/best-practices?view=microsoft-fabric",
+            "https://learn.microsoft.com/en-us/kusto/query/join-operator?view=microsoft-fabric",
+            "https://learn.microsoft.com/en-us/kusto/query/make-series-operator?view=microsoft-fabric",
+            "https://learn.microsoft.com/en-us/dax/dax-queries",
+            "https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view",
+            "https://learn.microsoft.com/en-us/dax/table-manipulation-functions-dax"
+          ]
+        },
+        {
+          "id": "dp600-exam-traps-domain-3-part-1",
+          "title": "Domain 3 - Part 1",
+          "order": 7,
+          "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-3-part-1.html",
+          "audioStandardVersion": "1.0",
+          "sourceDescription": "DP-600_Batch-07_semantic-model-architecture.md — D3.1.001–D3.1.020; 20 tình huống tự biên soạn, không phải đề thi thật.",
+          "sourceUrls": [
+            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
+            "https://learn.microsoft.com/en-us/power-bi/connect-data/service-dataset-modes-understand",
+            "https://learn.microsoft.com/en-us/fabric/get-started/direct-lake-overview",
+            "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+            "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-date-tables",
+            "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
+            "https://learn.microsoft.com/en-us/power-bi/guidance/relationships-active-inactive",
+            "https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many",
+            "https://learn.microsoft.com/en-us/power-bi/guidance/composite-model-guidance",
+            "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models",
+            "https://learn.microsoft.com/en-us/power-bi/transform-model/aggregations-advanced"
+          ]
+        },
+        {
+          "id": "dp600-exam-traps-domain-3-part-2",
+          "title": "Domain 3 - Part 2",
+          "order": 8,
+          "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-3-part-2.html",
+          "audioStandardVersion": "1.0",
+          "sourceDescription": "DP-600_Batch-08_dax-and-advanced-semantic-models.md — D3.1.021–D3.1.045; 25 tình huống tự biên soạn, không phải đề thi thật.",
+          "sourceUrls": [
+            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
+            "https://learn.microsoft.com/en-us/dax/dax-overview",
+            "https://learn.microsoft.com/en-us/dax/calculate-function-dax",
+            "https://learn.microsoft.com/en-us/power-bi/guidance/dax-variables",
+            "https://learn.microsoft.com/en-us/power-bi/guidance/dax-avoid-avoid-filter-as-filter-argument",
+            "https://learn.microsoft.com/en-us/dax/information-functions-dax",
+            "https://learn.microsoft.com/en-us/dax/filter-functions-dax",
+            "https://learn.microsoft.com/dax/window-function-dax",
+            "https://learn.microsoft.com/en-us/dax/best-practices/dax-understand-orderby",
+            "https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups",
+            "https://learn.microsoft.com/en-us/analysis-services/tabular-models/calculation-groups",
+            "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-dynamic-format-strings",
+            "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters",
+            "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-large-models"
+          ]
+        },
+        {
+          "id": "dp600-exam-traps-domain-3-part-3",
+          "title": "Domain 3 - Part 3",
+          "order": 9,
+          "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-3-part-3.html",
+          "audioStandardVersion": "1.0",
+          "sourceDescription": "DP-600_Batch-09_optimize-enterprise-scale-semantic-models.md — D3.2.001–D3.2.020; 20 tình huống tự biên soạn, không phải đề thi thật.",
+          "sourceUrls": [
+            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
+            "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer",
+            "https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction",
+            "https://learn.microsoft.com/en-us/power-bi/guidance/directquery-model-guidance",
+            "https://learn.microsoft.com/en-us/power-bi/guidance/dax-variables",
+            "https://learn.microsoft.com/en-us/power-bi/guidance/dax-avoid-avoid-filter-as-filter-argument",
+            "https://learn.microsoft.com/en-us/power-bi/guidance/dax-divide-function-operator",
+            "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview",
+            "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works",
+            "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-manage",
+            "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview",
+            "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure",
+            "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-troubleshoot"
+          ]
+        },
+        {
           "id": "dp600-exam-traps-domain-1-part-1-summary",
           "title": "(Tóm tắt) - Domain 1 - Part 1",
-          "order": 2,
+          "order": 10,
           "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-1-part-1-summary.html",
           "audioStandardVersion": "1.0",
           "sourceDescription": "DP-600_Batch-01_security-and-governance.md — D1.1.001–D1.1.030; 30 tình huống tự biên soạn, không phải đề thi thật. Bản tóm tắt: 30 tình huống, mỗi tình huống một đoạn, theo thứ tự chương gốc.",
@@ -344,31 +518,9 @@
           "summaryOfChapterId": "dp600-exam-traps-domain-1-part-1"
         },
         {
-          "id": "dp600-exam-traps-domain-1-part-2",
-          "title": "Domain 1 - Part 2",
-          "order": 3,
-          "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-1-part-2.html",
-          "audioStandardVersion": "1.0",
-          "sourceDescription": "DP-600_Batch-02_analytics-development-lifecycle.md — D1.2.001–D1.2.030; 30 tình huống tự biên soạn, không phải đề thi thật.",
-          "sourceUrls": [
-            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
-            "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration",
-            "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-integration-process",
-            "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/conflict-resolution",
-            "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview",
-            "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report",
-            "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset",
-            "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/understand-the-deployment-process",
-            "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/create-rules",
-            "https://learn.microsoft.com/en-us/fabric/governance/lineage",
-            "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools",
-            "https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-report-lifecycle-datasets"
-          ]
-        },
-        {
           "id": "dp600-exam-traps-domain-1-part-2-summary",
           "title": "(Tóm tắt) - Domain 1 - Part 2",
-          "order": 4,
+          "order": 11,
           "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-1-part-2-summary.html",
           "audioStandardVersion": "1.0",
           "sourceDescription": "DP-600_Batch-02_analytics-development-lifecycle.md — D1.2.001–D1.2.030; 30 tình huống tự biên soạn, không phải đề thi thật. Bản tóm tắt: 30 tình huống, mỗi tình huống một đoạn, theo thứ tự chương gốc.",
@@ -389,29 +541,9 @@
           "summaryOfChapterId": "dp600-exam-traps-domain-1-part-2"
         },
         {
-          "id": "dp600-exam-traps-domain-2-part-1",
-          "title": "Domain 2 - Part 1",
-          "order": 5,
-          "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-2-part-1.html",
-          "audioStandardVersion": "1.0",
-          "sourceDescription": "DP-600_Batch-03_get-data.md — D2.1.001–D2.1.025; 25 tình huống tự biên soạn, không phải đề thi thật.",
-          "sourceUrls": [
-            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
-            "https://learn.microsoft.com/en-us/power-bi/connect-data/service-connect-cloud-data-sources",
-            "https://learn.microsoft.com/en-us/fabric/security/workspace-identity-authenticate",
-            "https://learn.microsoft.com/en-us/training/modules/discover-data-onelake/",
-            "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview",
-            "https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts",
-            "https://learn.microsoft.com/en-us/fabric/mirroring/overview",
-            "https://learn.microsoft.com/en-us/fabric/get-started/decision-guide-warehouse-lakehouse",
-            "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-house-onelake-availability",
-            "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/onelake-integration-overview"
-          ]
-        },
-        {
           "id": "dp600-exam-traps-domain-2-part-1-summary",
           "title": "(Tóm tắt) - Domain 2 - Part 1",
-          "order": 6,
+          "order": 12,
           "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-2-part-1-summary.html",
           "audioStandardVersion": "1.0",
           "sourceDescription": "DP-600_Batch-03_get-data.md — D2.1.001–D2.1.025; 25 tình huống tự biên soạn, không phải đề thi thật. Bản tóm tắt: 25 tình huống, mỗi tình huống một đoạn, theo thứ tự chương gốc.",
@@ -430,26 +562,9 @@
           "summaryOfChapterId": "dp600-exam-traps-domain-2-part-1"
         },
         {
-          "id": "dp600-exam-traps-domain-2-part-2",
-          "title": "Domain 2 - Part 2",
-          "order": 7,
-          "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-2-part-2.html",
-          "audioStandardVersion": "1.0",
-          "sourceDescription": "DP-600_Batch-04_create-data-objects.md — D2.2.001–D2.2.015; 15 tình huống tự biên soạn, không phải đề thi thật.",
-          "sourceUrls": [
-            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
-            "https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area",
-            "https://learn.microsoft.com/en-us/fabric/data-warehouse/get-started-lakehouse-sql-analytics-endpoint",
-            "https://learn.microsoft.com/en-us/fabric/data-engineering/materialized-lake-views/overview-materialized-lake-view",
-            "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-sql-data-warehouse?view=fabric",
-            "https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql",
-            "https://learn.microsoft.com/en-us/power-query/power-query-ui"
-          ]
-        },
-        {
           "id": "dp600-exam-traps-domain-2-part-2-summary",
           "title": "(Tóm tắt) - Domain 2 - Part 2",
-          "order": 8,
+          "order": 13,
           "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-2-part-2-summary.html",
           "audioStandardVersion": "1.0",
           "sourceDescription": "DP-600_Batch-04_create-data-objects.md — D2.2.001–D2.2.015; 15 tình huống tự biên soạn, không phải đề thi thật. Bản tóm tắt: 15 tình huống, mỗi tình huống một đoạn, theo thứ tự chương gốc.",
@@ -465,34 +580,9 @@
           "summaryOfChapterId": "dp600-exam-traps-domain-2-part-2"
         },
         {
-          "id": "dp600-exam-traps-domain-2-part-3",
-          "title": "Domain 2 - Part 3",
-          "order": 9,
-          "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-2-part-3.html",
-          "audioStandardVersion": "1.0",
-          "sourceDescription": "DP-600_Batch-05_data-transformation.md — D2.2.016–D2.2.048; 33 tình huống tự biên soạn, không phải đề thi thật.",
-          "sourceUrls": [
-            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
-            "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview",
-            "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables",
-            "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-fact-tables",
-            "https://learn.microsoft.com/en-us/fabric/data-warehouse/table-constraints",
-            "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
-            "https://learn.microsoft.com/en-us/power-query/append-queries",
-            "https://learn.microsoft.com/en-us/power-query/merge-queries-overview",
-            "https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql",
-            "https://learn.microsoft.com/en-us/power-query/working-with-duplicates",
-            "https://learn.microsoft.com/en-us/power-query/dealing-with-errors",
-            "https://learn.microsoft.com/en-us/power-query/data-types",
-            "https://learn.microsoft.com/en-us/power-query/best-practices",
-            "https://learn.microsoft.com/en-us/power-query/power-query-folding",
-            "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security"
-          ]
-        },
-        {
           "id": "dp600-exam-traps-domain-2-part-3-summary",
           "title": "(Tóm tắt) - Domain 2 - Part 3",
-          "order": 10,
+          "order": 14,
           "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-2-part-3-summary.html",
           "audioStandardVersion": "1.0",
           "sourceDescription": "DP-600_Batch-05_data-transformation.md — D2.2.016–D2.2.048; 33 tình huống tự biên soạn, không phải đề thi thật. Bản tóm tắt: 33 tình huống, mỗi tình huống một đoạn, theo thứ tự chương gốc.",
@@ -516,31 +606,9 @@
           "summaryOfChapterId": "dp600-exam-traps-domain-2-part-3"
         },
         {
-          "id": "dp600-exam-traps-domain-2-part-4",
-          "title": "Domain 2 - Part 4",
-          "order": 11,
-          "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-2-part-4.html",
-          "audioStandardVersion": "1.0",
-          "sourceDescription": "DP-600_Batch-06_query-and-analyze-data.md — D2.3.001–D2.3.032; 32 tình huống tự biên soạn, không phải đề thi thật.",
-          "sourceUrls": [
-            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
-            "https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor",
-            "https://learn.microsoft.com/en-us/fabric/data-warehouse/sql-query-editor",
-            "https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse",
-            "https://learn.microsoft.com/en-us/sql/t-sql/language-reference?view=fabric",
-            "https://learn.microsoft.com/en-us/kusto/query/?view=microsoft-fabric",
-            "https://learn.microsoft.com/en-us/kusto/query/best-practices?view=microsoft-fabric",
-            "https://learn.microsoft.com/en-us/kusto/query/join-operator?view=microsoft-fabric",
-            "https://learn.microsoft.com/en-us/kusto/query/make-series-operator?view=microsoft-fabric",
-            "https://learn.microsoft.com/en-us/dax/dax-queries",
-            "https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view",
-            "https://learn.microsoft.com/en-us/dax/table-manipulation-functions-dax"
-          ]
-        },
-        {
           "id": "dp600-exam-traps-domain-2-part-4-summary",
           "title": "(Tóm tắt) - Domain 2 - Part 4",
-          "order": 12,
+          "order": 15,
           "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-2-part-4-summary.html",
           "audioStandardVersion": "1.0",
           "sourceDescription": "DP-600_Batch-06_query-and-analyze-data.md — D2.3.001–D2.3.032; 32 tình huống tự biên soạn, không phải đề thi thật. Bản tóm tắt: 32 tình huống, mỗi tình huống một đoạn, theo thứ tự chương gốc.",
@@ -561,30 +629,9 @@
           "summaryOfChapterId": "dp600-exam-traps-domain-2-part-4"
         },
         {
-          "id": "dp600-exam-traps-domain-3-part-1",
-          "title": "Domain 3 - Part 1",
-          "order": 13,
-          "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-3-part-1.html",
-          "audioStandardVersion": "1.0",
-          "sourceDescription": "DP-600_Batch-07_semantic-model-architecture.md — D3.1.001–D3.1.020; 20 tình huống tự biên soạn, không phải đề thi thật.",
-          "sourceUrls": [
-            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
-            "https://learn.microsoft.com/en-us/power-bi/connect-data/service-dataset-modes-understand",
-            "https://learn.microsoft.com/en-us/fabric/get-started/direct-lake-overview",
-            "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
-            "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-date-tables",
-            "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
-            "https://learn.microsoft.com/en-us/power-bi/guidance/relationships-active-inactive",
-            "https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many",
-            "https://learn.microsoft.com/en-us/power-bi/guidance/composite-model-guidance",
-            "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models",
-            "https://learn.microsoft.com/en-us/power-bi/transform-model/aggregations-advanced"
-          ]
-        },
-        {
           "id": "dp600-exam-traps-domain-3-part-1-summary",
           "title": "(Tóm tắt) - Domain 3 - Part 1",
-          "order": 14,
+          "order": 16,
           "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-3-part-1-summary.html",
           "audioStandardVersion": "1.0",
           "sourceDescription": "DP-600_Batch-07_semantic-model-architecture.md — D3.1.001–D3.1.020; 20 tình huống tự biên soạn, không phải đề thi thật. Bản tóm tắt: 20 tình huống, mỗi tình huống một đoạn, theo thứ tự chương gốc.",
@@ -604,33 +651,9 @@
           "summaryOfChapterId": "dp600-exam-traps-domain-3-part-1"
         },
         {
-          "id": "dp600-exam-traps-domain-3-part-2",
-          "title": "Domain 3 - Part 2",
-          "order": 15,
-          "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-3-part-2.html",
-          "audioStandardVersion": "1.0",
-          "sourceDescription": "DP-600_Batch-08_dax-and-advanced-semantic-models.md — D3.1.021–D3.1.045; 25 tình huống tự biên soạn, không phải đề thi thật.",
-          "sourceUrls": [
-            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
-            "https://learn.microsoft.com/en-us/dax/dax-overview",
-            "https://learn.microsoft.com/en-us/dax/calculate-function-dax",
-            "https://learn.microsoft.com/en-us/power-bi/guidance/dax-variables",
-            "https://learn.microsoft.com/en-us/power-bi/guidance/dax-avoid-avoid-filter-as-filter-argument",
-            "https://learn.microsoft.com/en-us/dax/information-functions-dax",
-            "https://learn.microsoft.com/en-us/dax/filter-functions-dax",
-            "https://learn.microsoft.com/dax/window-function-dax",
-            "https://learn.microsoft.com/en-us/dax/best-practices/dax-understand-orderby",
-            "https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups",
-            "https://learn.microsoft.com/en-us/analysis-services/tabular-models/calculation-groups",
-            "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-dynamic-format-strings",
-            "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters",
-            "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-large-models"
-          ]
-        },
-        {
           "id": "dp600-exam-traps-domain-3-part-2-summary",
           "title": "(Tóm tắt) - Domain 3 - Part 2",
-          "order": 16,
+          "order": 17,
           "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-3-part-2-summary.html",
           "audioStandardVersion": "1.0",
           "sourceDescription": "DP-600_Batch-08_dax-and-advanced-semantic-models.md — D3.1.021–D3.1.045; 25 tình huống tự biên soạn, không phải đề thi thật. Bản tóm tắt: 25 tình huống, mỗi tình huống một đoạn, theo thứ tự chương gốc.",
@@ -651,29 +674,6 @@
             "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-large-models"
           ],
           "summaryOfChapterId": "dp600-exam-traps-domain-3-part-2"
-        },
-        {
-          "id": "dp600-exam-traps-domain-3-part-3",
-          "title": "Domain 3 - Part 3",
-          "order": 17,
-          "path": "books/dp-600-fabric-analytics-audio/volumes/learning-path-06-exam-review/dp600-exam-traps-domain-3-part-3.html",
-          "audioStandardVersion": "1.0",
-          "sourceDescription": "DP-600_Batch-09_optimize-enterprise-scale-semantic-models.md — D3.2.001–D3.2.020; 20 tình huống tự biên soạn, không phải đề thi thật.",
-          "sourceUrls": [
-            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
-            "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer",
-            "https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction",
-            "https://learn.microsoft.com/en-us/power-bi/guidance/directquery-model-guidance",
-            "https://learn.microsoft.com/en-us/power-bi/guidance/dax-variables",
-            "https://learn.microsoft.com/en-us/power-bi/guidance/dax-avoid-avoid-filter-as-filter-argument",
-            "https://learn.microsoft.com/en-us/power-bi/guidance/dax-divide-function-operator",
-            "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview",
-            "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works",
-            "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-manage",
-            "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview",
-            "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure",
-            "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-troubleshoot"
-          ]
         },
         {
           "id": "dp600-exam-traps-domain-3-part-3-summary",
