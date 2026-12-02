@@ -1,0 +1,443 @@
+<p>Khi thiết kế bảo mật và điều phối, cần xét quyền tối thiểu, danh tính thực thi, điều kiện phụ thuộc và hành vi khi chạy lại.</p>
+<p>Một công ty có bốn nhóm người dùng: quản trị Workspace, quản lý nội dung, phát triển dữ liệu và chỉ xem báo cáo. Bạn cần cấp quyền tối thiểu cho từng nhóm. Có thể sử dụng cùng một vai trò Contributor cho tất cả không?</p>
+<p>Bốn Workspace Roles không chỉ khác nhau về mức độ quản trị. Đặc biệt, Member và Contributor có sự khác biệt đáng kể về khả năng chia sẻ và quản lý thành viên.</p>
+<p>Admin: Toàn quyền quản lý Workspace, Item, thành viên và quyền truy cập. Có thể xóa Workspace, thêm hoặc xóa Admin khác. Member: Có thể tạo, sửa, chia sẻ nội dung và thêm thành viên có quyền thấp hơn. Không thể xóa Workspace hoặc thêm Admin khác. Contributor: Có thể tạo và sửa Item, ghi dữ liệu nhưng không có quyền chia sẻ nội dung hoặc quản lý thành viên như Member. Viewer: Có thể xem nội dung và đọc dữ liệu theo cơ chế quyền được cấp, không thể tạo hoặc chỉnh sửa Item.</p>
+<p>Workspace Role có phạm vi trong một Workspace, không tự động áp dụng sang Workspace khác hoặc toàn Tenant.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Quản lý Workspace và thành viên: Admin. Cho phép chia sẻ nội dung và thêm thành viên cấp thấp hơn: Member. Cho phép phát triển Notebook, Pipeline, Lakehouse nhưng không quản lý thành viên: Contributor. Chỉ xem dữ liệu: Viewer. Muốn người dùng tạo Item nhưng không được chia sẻ: Contributor. Muốn người dùng có quyền chia sẻ Item: Member hoặc Admin, tùy phạm vi quản trị cần thiết.</p>
+<p>User1 thuộc hai Security Groups. Group A được gán Contributor, Group B được gán Viewer trong cùng Workspace. User1 có quyền gì?</p>
+<p>Fabric không lấy quyền thấp nhất hoặc quyền được gán sau cùng. Quyền hiệu lực được tổng hợp từ các nhóm mà người dùng tham gia.</p>
+<p>Nếu một người thuộc nhiều nhóm được gán các Workspace Roles khác nhau, họ nhận quyền cao nhất trong số các vai trò được cấp.</p>
+<p>Ví dụ: Group A: Viewer. Group B: Contributor. Group C: Member.</p>
+<p>User1 thuộc cả ba nhóm thì quyền hiệu lực là Member.</p>
+<p>Điều này cũng có nghĩa một nhóm được thiết kế chỉ để giới hạn quyền không thể tự động hạ quyền của người dùng đã nhận quyền cao hơn qua nhóm khác.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Viewer + Contributor: hiệu lực Contributor. Contributor + Member: hiệu lực Member. Member + Admin: hiệu lực Admin. Muốn hạ quyền một người: phải kiểm tra toàn bộ nhóm và quyền trực tiếp, không chỉ sửa một nhóm. Muốn cấp quyền cho nhiều người: dùng Security Group giúp quản trị tập trung, nhưng cần kiểm soát Group nesting.</p>
+<p>User1 là Contributor và có quyền chỉnh sửa một Lakehouse. User1 muốn chia sẻ Lakehouse với User2 mà không thêm User2 vào Workspace. User1 có thể thực hiện không?</p>
+<p>Quyền sửa Item không đồng nghĩa với quyền chia sẻ Item. Contributor có thể tạo và chỉnh sửa nội dung nhưng không có quyền chia sẻ chung như Member.</p>
+<p>Member và Admin có quyền chia sẻ Item theo Workspace role.</p>
+<p>Contributor không có quyền Share theo vai trò mặc định.</p>
+<p>Ngoài Workspace Role, Item permissions cho phép chia sẻ riêng một Item mà không cần thêm người dùng vào Workspace.</p>
+<p>Khi chia sẻ Item, có thể cấp các quyền phù hợp như Read, ReadData, ReadAll, Write hoặc Share, tùy loại Item và khả năng hỗ trợ.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Chỉ muốn User2 xem một Item: chia sẻ Item với quyền Read phù hợp. Muốn User2 xem và truy vấn dữ liệu: phải xác định thêm quyền dữ liệu cần thiết. Muốn User2 chỉnh sửa Item: cấp Write hoặc Workspace role phù hợp. Muốn User2 quản lý quyền chia sẻ Item: cấp Share nếu loại Item hỗ trợ. Muốn User2 truy cập mọi Item trong Workspace: Workspace Role phù hợp hơn Item permission.</p>
+<p>Structured Query Language, viết tắt SQL. Structured là có cấu trúc, Query là truy vấn, Language là ngôn ngữ. SQL dùng để truy vấn và thao tác dữ liệu.</p>
+<p>Một người chỉ được chia sẻ Lakehouse, không có Workspace role, và cần truy vấn bằng SQL Analytics Endpoint. Read, ReadData và ReadAll không phải ba cấp đọc tăng dần đơn giản.</p>
+<p>Read cho phép kết nối và xem metadata nhưng không tự cấp quyền đọc dữ liệu. ReadData cho phép đọc SQL trong Delegated identity access mode. ReadAll liên quan đến quyền đọc OneLake qua DefaultReader theo điều kiện bảo mật tương ứng. Write là quyền ghi và quản lý nội dung; Share là quyền chia sẻ theo loại Item.</p>
+<p>Delegated identity access mode là mặc định của endpoint mới. Cần Read cùng quyền SQL phù hợp, chẳng hạn ReadData hoặc SELECT được cấp ở phạm vi cần thiết. Trong User's identity access mode, quyền đọc bảng đến từ OneLake security roles theo danh tính người dùng. Không coi ReadAll tương đương SELECT và không cấp cả Workspace khi chỉ cần truy cập một Item.</p>
+<p>User1 không phải thành viên Workspace nhưng được cấp quyền Read vào một Warehouse. User1 có thể nhìn thấy và truy cập toàn bộ các Item khác trong Workspace không?</p>
+<p>Item permission giới hạn phạm vi ở một Item. Nó không biến người dùng thành thành viên Workspace.</p>
+<p>Người dùng được chia sẻ trực tiếp một Item có thể truy cập Item đó mà không cần được thêm vào Workspace role.</p>
+<p>Ví dụ: User1 có Read vào Warehouse1. User1 không có Workspace role. User1 có thể truy cập Warehouse1 theo quyền được cấp. User1 không tự động có quyền truy cập Lakehouse1, Notebook1 hoặc Pipeline1 trong cùng Workspace.</p>
+<p>Ngược lại, nếu User1 được gán Viewer vào Workspace, họ có quyền xem toàn bộ nội dung Workspace theo khả năng hỗ trợ của từng Item.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Row-Level Security, viết tắt RLS. Row là dòng, Level là cấp, Security là bảo mật. RLS giới hạn những dòng được phép đọc.</p>
+<p>Column-Level Security, viết tắt CLS. Column là cột, Level là cấp, Security là bảo mật. CLS giới hạn quyền theo cột.</p>
+<p>Object-Level Security, viết tắt OLS. Object là đối tượng, Level là cấp, Security là bảo mật. OLS giới hạn quyền vào đối tượng như bảng.</p>
+<p>Chỉ chia sẻ một Item: Item permission. Chia sẻ toàn Workspace: Workspace Role. Muốn hạn chế dữ liệu trong một bảng: RLS, CLS hoặc OLS. Muốn chia sẻ một Item nhưng không cho người dùng xem danh sách Workspace: Item sharing.</p>
+<p>Giả sử User1 có Read vào Lakehouse nhưng chưa truy vấn được dữ liệu qua SQL Analytics Endpoint. Trước khi cấp ReadData, hãy xác định chế độ truy cập.</p>
+<p>Delegated identity access mode là mặc định của endpoint mới, dùng danh tính chủ Item để kết nối OneLake và thực thi quyền SQL. Kiểm tra Read để kết nối và ReadData hoặc GRANT SELECT ở phạm vi schema, table, view hay cột theo khả năng hỗ trợ. Có thể dùng REVOKE hoặc DENY theo ngữ nghĩa SQL để điều chỉnh quyền.</p>
+<p>User's identity access mode chuyển danh tính người truy vấn xuống OneLake và dùng OneLake security roles cho dữ liệu bảng. Cần Read và quyền OneLake thích hợp; không dùng ReadData hay GRANT SELECT thay cho chính sách OneLake. Bản ghi trước dùng Default mode như một chế độ riêng; tên chính thức cần nhớ là hai chế độ trên. Không cấp Contributor chỉ để sửa lỗi SELECT.</p>
+<p>Một Lakehouse chứa dữ liệu nhân viên. Công ty đặt ra bốn yêu cầu: Nhân viên chỉ được xem dữ liệu thuộc phòng ban của mình. Không được xem cột Salary. Không được truy cập bảng Payroll. Chỉ được đọc thư mục chứa tài liệu công khai.</p>
+<p>Bạn nên sử dụng cơ chế bảo mật nào cho từng yêu cầu?</p>
+<p>Cả bốn cơ chế đều giới hạn dữ liệu người dùng có thể truy cập, nhưng khác nhau về phạm vi bảo vệ. Nếu chọn nhầm, có thể vô tình để lộ dữ liệu hoặc chặn quá nhiều quyền.</p>
+<p>Row-Level Security (RLS): Giới hạn những dòng dữ liệu được phép đọc. Ví dụ nhân viên phòng Finance chỉ thấy các bản ghi có Department = 'Finance'. Column-Level Security (CLS): Giới hạn những cột được phép đọc. Ví dụ nhân viên không được xem cột Salary. Object-Level Security (OLS): Giới hạn quyền truy cập bảng, Schema hoặc các đối tượng dữ liệu. Folder/File-Level Security: Giới hạn quyền đọc tại một thư mục hoặc file cụ thể trong OneLake.</p>
+<p>Ví dụ: Lakehouse có Tables gồm Employees với EmployeeID, Department, Salary, và Payroll. Khu vực Files chứa Public và Confidential.</p>
+<p>Nếu người dùng chỉ được đọc dữ liệu phòng Finance, không xem Salary và không truy cập Payroll: RLS lọc Department. CLS loại bỏ Salary. OLS không cấp quyền vào Payroll. Folder security chỉ cấp quyền vào Files/Public.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn lọc bản ghi theo User hoặc Department: RLS. Muốn ẩn một cột nhạy cảm: CLS. Muốn ẩn cả bảng hoặc Schema: OLS. Muốn giới hạn file và thư mục: Folder/File-Level Security. Muốn vừa lọc dòng vừa ẩn cột: có thể kết hợp RLS và CLS trong cùng OneLake security role. Muốn hạn chế toàn bộ người dùng truy cập dữ liệu: cần kiểm soát quyền ở Workspace/Item, không chỉ tạo RLS.</p>
+<p>Đặc biệt, OneLake Security sử dụng mô hình cấp quyền (Grant), không phải mô hình Deny. Các quy tắc này không thể thu hồi quyền cao hơn mà người dùng đã nhận từ Workspace roles.</p>
+<p>Bạn cấu hình RLS trên OneLake cho một bảng Lakehouse. Người dùng truy cập bảng đó qua SQL Analytics Endpoint. Có thể mặc định rằng SQL Analytics Endpoint sẽ áp dụng cùng quy tắc RLS không?</p>
+<p>OneLake Security và SQL Security là hai cơ chế khác nhau. Cách xác thực danh tính của SQL Analytics Endpoint quyết định cơ chế bảo mật nào được áp dụng.</p>
+<p>OneLake Security quản lý quyền dữ liệu tại tầng OneLake. Các quyền có thể được áp dụng cho bảng, cột, dòng và thư mục.</p>
+<p>SQL Security quản lý quyền truy cập tại SQL engine, thông qua các cơ chế như: GRANT. REVOKE. DENY. SQL Database Roles. SQL RLS. SQL CLS. SQL OLS. Dynamic Data Masking.</p>
+<p>Đối với SQL Analytics Endpoint: User's identity access mode: Có thể thực thi OneLake Security theo danh tính người dùng. Delegated identity mode: Duy trì mô hình bảo mật SQL truyền thống. Cần cấu hình quyền và các chính sách bảo mật bằng SQL; OneLake Security của người dùng không tự động chuyển sang SQL engine.</p>
+<p>Ví dụ, bạn đã tạo OneLake RLS cho nhân viên phòng Finance. Nếu SQL Endpoint đang sử dụng Delegated identity mode, bạn cần thiết kế SQL security tương ứng thay vì mặc định OneLake RLS sẽ được áp dụng.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Transact-SQL, viết tắt T-SQL, là phần mở rộng ngôn ngữ SQL của Microsoft.</p>
+<p>Muốn cùng chính sách OneLake Security được áp dụng khi truy vấn bằng SQL: kiểm tra User's identity access mode. Muốn sử dụng các chính sách SQL truyền thống: Delegated identity mode. Muốn giới hạn quyền truy vấn trực tiếp bằng T-SQL: SQL Security. Muốn áp dụng bảo mật ở nhiều Fabric engine: OneLake Security. Không được giả định cấu hình bảo mật ở một engine tự động áp dụng cho tất cả engine.</p>
+<p>Bạn đã tạo OneLake security role để chỉ cho phép nhân viên phòng Finance xem dữ liệu Finance. User1 là Workspace Admin. Khi truy cập Lakehouse, User1 có bị giới hạn bởi RLS này không?</p>
+<p>OneLake Security có mô hình Grant. Nó không thể loại bỏ quyền truy cập cao hơn mà người dùng đã được cấp từ Workspace.</p>
+<p>Theo mô hình bảo mật OneLake hiện tại: Admin có quyền ghi và đọc dữ liệu. Member có quyền ghi và đọc dữ liệu. Contributor có quyền ghi và đọc dữ liệu. Viewer không mặc định có quyền đọc trực tiếp dữ liệu OneLake nếu chưa được cấp quyền thích hợp.</p>
+<p>Các vai trò Admin, Member và Contributor có quyền truy cập cao hơn thông qua Write permission. Vì vậy, OneLake RLS, CLS và OLS không giới hạn các vai trò này.</p>
+<p>Muốn kiểm soát dữ liệu chi tiết bằng OneLake Security, cần thiết kế nhóm người dùng phù hợp, thường là Viewer kết hợp với OneLake security roles.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn nhân viên chỉ xem dữ liệu thuộc phòng ban: Viewer + OneLake RLS. Muốn Admin cũng bị giới hạn dữ liệu: không thể dựa vào OneLake RLS để giới hạn Workspace Admin. Muốn người dùng chỉ xem một số bảng: OneLake OLS. Muốn người dùng chỉ xem một số file: Folder/File security. Muốn hạn chế người dùng truy vấn qua SQL: kiểm tra SQL Security và chế độ truy cập SQL Endpoint.</p>
+<p>Đây là một bẫy quan trọng: cấp Contributor cho người dùng rồi kỳ vọng OneLake RLS sẽ giới hạn dữ liệu của họ là một thiết kế sai.</p>
+<p>User1 thuộc hai OneLake security roles: Role A cho phép đọc bảng Employees. Role B không cấp quyền đọc bảng Employees.</p>
+<p>Bạn muốn Role B ghi đè Role A để cấm User1 đọc Employees. Có thể thực hiện không?</p>
+<p>OneLake Security không hỗ trợ Deny role. Không cấp quyền trong một Role không có nghĩa là thu hồi quyền đã được cấp bởi Role khác.</p>
+<p>OneLake Security sử dụng Grant model.</p>
+<p>Khi người dùng thuộc nhiều Role, quyền hiệu lực được tổng hợp theo nguyên tắc Union (hợp các quyền được cấp).</p>
+<p>Ví dụ: Role A cấp Table1. Role B cấp Table2. User1 thuộc cả hai Role.</p>
+<p>User1 có thể đọc cả Table1 và Table2.</p>
+<p>Đối với RLS, các điều kiện cho phép từ nhiều Role trên cùng một bảng được kết hợp theo OR.</p>
+<p>Human Resources, viết tắt HR. Human là con người, Resources là nguồn lực. HR là bộ phận nhân sự.</p>
+<p>Ví dụ: Role A cho phép Department = 'Finance'. Role B cho phép Department = 'HR'.</p>
+<p>User thuộc cả hai Role có thể xem dữ liệu Finance hoặc HR.</p>
+<p>Có một ngoại lệ đáng chú ý: CLS trên SQL Analytics Endpoint sử dụng cách xử lý nghiêm ngặt hơn, trong đó một cột bị ẩn bởi Role có thể bị chặn ngay cả khi Role khác cho phép.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Muốn cộng thêm phạm vi dữ liệu được đọc: thêm Grant Role. Muốn loại bỏ quyền đã cấp: phải sửa hoặc loại bỏ Role cấp quyền đó. Muốn hạn chế RLS theo nhiều phòng ban: kiểm tra phép OR giữa các Role. Muốn giữ RLS và CLS cùng áp dụng trên một bảng: đặt cả hai trong cùng Role. Không thiết kế OneLake Security theo tư duy Deny overrides Allow.</p>
+<p>User1 chỉ được phép đọc dữ liệu, nhưng cần giới hạn dòng và cột bằng RLS và CLS. Bạn có nên cấp ReadWrite rồi cấu hình thêm RLS/CLS không?</p>
+<p>ReadWrite không phải một phiên bản mở rộng của Read mà vẫn giữ nguyên toàn bộ các giới hạn bảo mật chi tiết.</p>
+<p>OneLake security roles hỗ trợ: Read: đọc dữ liệu và metadata được cấp. ReadWrite: đọc và ghi dữ liệu trong phạm vi hỗ trợ.</p>
+<p>RLS và CLS chỉ có thể cấu hình cho Role cấp Read. Khi chọn ReadWrite, các tùy chọn RLS và CLS không khả dụng.</p>
+<p>Ngoài ra, ReadWrite chỉ có tác dụng bổ sung cho người dùng vốn chỉ có quyền đọc, chẳng hạn Viewer. Nếu người dùng đã là Workspace Admin, Member hoặc Contributor, việc gán ReadWrite không làm thay đổi đáng kể quyền ghi vốn đã có.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Chỉ đọc một số bảng, dòng và cột: Read + OLS/RLS/CLS. Cho phép đọc và ghi file hoặc bảng: ReadWrite. Muốn Viewer ghi vào một folder cụ thể: ReadWrite trên folder đó. Muốn Contributor chỉ ghi vào một folder: OneLake ReadWrite không thể thu hồi quyền ghi rộng hơn đã có từ Workspace role. Không chọn ReadWrite nếu yêu cầu bắt buộc có RLS/CLS.</p>
+<p>Bạn tạo một OneLake security role chỉ cho phép User1 đọc thư mục Files/Public. Tuy nhiên, User1 vẫn đọc được các dữ liệu khác trong Lakehouse. Nguyên nhân có thể là gì?</p>
+<p>Một Role mới không tự động loại bỏ quyền truy cập từ DefaultReader.</p>
+<p>Fabric tự tạo một số Default Roles cho Item để cung cấp quyền truy cập cơ bản.</p>
+<p>Đối với Lakehouse, có Role tên DefaultReader.</p>
+<p>Role này cấp Read cho những người có Fabric ReadAll permission.</p>
+<p>Nếu User1 có ReadAll, họ có thể nhận quyền đọc dữ liệu thông qua DefaultReader, dù bạn đã tạo một Role khác giới hạn phạm vi.</p>
+<p>Để áp dụng đúng phạm vi hạn chế, cần kiểm tra: User1 có thuộc DefaultReader không? DefaultReader có cấp quyền quá rộng không? Có cần loại User1 khỏi DefaultReader không? Có cần chỉnh sửa hoặc xóa DefaultReader không?</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn kiểm soát phạm vi dữ liệu của một nhóm Viewer: kiểm tra DefaultReader trước khi tạo Role hạn chế. Muốn giới hạn quyền của người có ReadAll: không chỉ tạo thêm Role hẹp. Muốn User1 chỉ truy cập Files/Public: phải loại bỏ đường cấp quyền rộng hơn. Xóa DefaultReader: người dùng dựa vào Role này sẽ mất quyền đọc, kể cả khi vẫn còn ReadAll. Admin, Member và Contributor vẫn có quyền truy cập thông qua Write permission.</p>
+<p>Bạn cấp Read permission cho User1 trên thư mục Files/Public. Bên trong có các thư mục con Images, Documents và Archive. User1 có thể đọc các thư mục con này không?</p>
+<p>Quyền cấp tại Folder được kế thừa xuống các file và thư mục con, nhưng không tự động cấp quyền sang các thư mục ngang hàng.</p>
+<p>OneLake Folder Security hỗ trợ kế thừa theo cấu trúc cây.</p>
+<p>Ví dụ: Public được cấp Read và chứa Images, Documents, Archive. Confidential không được cấp quyền và chứa Salary, Contracts.</p>
+<p>User1 được phép đọc Public và các thành phần con.</p>
+<p>User1 không được đọc Confidential.</p>
+<p>Nếu User1 chỉ được cấp quyền trên một thư mục con, OneLake vẫn cho phép duyệt qua các thư mục cha cần thiết để tới dữ liệu đó, nhưng không cấp quyền đọc các file ngang hàng.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Comma-Separated Values, viết tắt CSV. Comma là dấu phẩy, Separated là phân tách, Values là giá trị. Đây là định dạng văn bản bảng.</p>
+<p>Cấp quyền cho folder cha: kế thừa xuống toàn bộ nội dung con. Cấp quyền cho folder con: không tự động cấp quyền cho sibling. Có quyền trên file con: có thể được phép traverse folder cha. Muốn giới hạn một nhóm file: sử dụng folder/file security. Muốn giới hạn từng dòng trong file CSV: OneLake RLS không áp dụng trực tiếp cho file phi cấu trúc.</p>
+<p>Một bảng OneLake có CLS, chỉ cho phép đọc các cột EmployeeID và Department. Khi chạy SELECT *, người dùng có chắc chắn nhận được kết quả chỉ chứa hai cột trên trong mọi Fabric Engine không?</p>
+<p>Cùng một chính sách CLS nhưng cách xử lý truy vấn có thể khác nhau giữa Spark, SQL Analytics Endpoint và Semantic Model.</p>
+<p>Với OneLake CLS: Spark Notebook: SELECT * có thể thành công và chỉ hiển thị các cột được phép. SQL Analytics Endpoint: truy vấn SELECT * có thể trả lỗi vì yêu cầu truy cập cả những cột bị hạn chế. Semantic Model: cũng có thể trả lỗi khi truy vấn yêu cầu những cột không được phép.</p>
+<p>Đối với RLS, chỉ những dòng thỏa mãn chính sách mới được trả về.</p>
+<p>Nếu RLS rule bị lỗi cú pháp hoặc tham chiếu tới cột không tồn tại, truy vấn có thể thất bại và không trả dữ liệu.</p>
+<p>OneLake RLS cũng không hỗ trợ dynamic và multitable queries theo mô hình được tài liệu hóa.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Spark SELECT * với CLS: có thể trả về những cột được phép. SQL SELECT * với CLS: không mặc định được tự động loại bỏ cột bị cấm. Muốn chỉ truy vấn các cột được phép: chủ động chọn đúng cột. Muốn lọc dòng: RLS. Muốn kiểm tra lỗi bảo mật: kiểm tra RLS expression, table schema và engine đang truy cập.</p>
+<p>Một Warehouse có cột CustomerPhone. Bạn cấu hình Dynamic Data Masking để hiển thị dạng 1234 cho người dùng thông thường. Dữ liệu trong Warehouse có bị thay đổi thành 1234 không?</p>
+<p>Dynamic Data Masking chỉ thay đổi cách dữ liệu hiển thị trong kết quả truy vấn, không thay đổi dữ liệu gốc.</p>
+<p>Dynamic Data Masking, viết tắt DDM. Dynamic là động, Data là dữ liệu, Masking là che giá trị. DDM che cách hiển thị dữ liệu.</p>
+<p>Dynamic Data Masking (DDM) là cơ chế che giấu dữ liệu nhạy cảm trong kết quả truy vấn đối với người dùng không có quyền xem đầy đủ.</p>
+<p>Các loại Masking thường gặp: Default masking: che toàn bộ giá trị theo kiểu dữ liệu. Partial masking: chỉ hiển thị một phần giá trị. Email masking: che một phần địa chỉ email. Random masking: trả về giá trị ngẫu nhiên trong phạm vi cấu hình đối với dữ liệu số.</p>
+<p>Ví dụ: Dữ liệu gốc:</p>
+<p>0987654321</p>
+<p>Kết quả hiển thị cho người dùng: XXXXXXX321</p>
+<p>Khi người dùng được cấp quyền UNMASK, họ có thể đọc giá trị gốc.</p>
+<p>DDM không mã hóa dữ liệu, không thay thế RLS hoặc CLS và không ngăn mọi phương pháp suy luận dữ liệu.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn che số điện thoại nhưng giữ dữ liệu gốc: DDM. Muốn người dùng không thể truy cập một số dòng: RLS. Muốn người dùng không thể đọc một cột: CLS. Muốn bảo vệ dữ liệu khi lưu trữ: Encryption. Muốn chỉ người được cấp quyền mới đọc giá trị thật: DDM kết hợp kiểm soát UNMASK và các quyền SQL khác.</p>
+<p>Bạn đã cấu hình DDM cho cột Salary. User1 có quyền Contributor trong Workspace nhưng không được cấp UNMASK. User1 có nhìn thấy dữ liệu thật không?</p>
+<p>Quyền UNMASK không phải điều kiện duy nhất quyết định người dùng có nhìn thấy dữ liệu thật hay không. Workspace Role cũng ảnh hưởng đến kết quả.</p>
+<p>Theo tài liệu Dynamic Data Masking của Fabric Data Warehouse, người dùng thuộc các Workspace roles sau có thể nhìn thấy dữ liệu không bị Mask:</p>
+<p>Admin. Member. Contributor.</p>
+<p>Ngoài ra, người dùng có quyền nâng cao trên Warehouse cũng có thể được phép đọc dữ liệu không Mask.</p>
+<p>Đối với người dùng thông thường, quyền UNMASK trên cột hoặc CONTROL trên Database có thể cho phép đọc dữ liệu gốc.</p>
+<p>Các quyền chính: ALTER ANY MASK: quản lý các Mask. ALTER: thay đổi cấu hình Mask trên bảng. SELECT: đọc dữ liệu nhưng có thể nhận giá trị Mask. UNMASK: đọc dữ liệu không bị Mask. CONTROL: bao gồm quyền quản trị rộng, trong đó có UNMASK.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn người dùng xem dữ liệu đã Mask: cấp SELECT, không cấp UNMASK. Muốn một nhóm được xem dữ liệu thật: cấp UNMASK phù hợp. Muốn quản trị Mask: ALTER ANY MASK. Muốn giới hạn Contributor không đọc dữ liệu thật: không dựa vào DDM để làm việc này vì Contributor có quyền rộng hơn. Muốn hạn chế dữ liệu của nhóm người dùng thông thường: kết hợp RLS, CLS và DDM.</p>
+<p>Bạn gắn nhãn Confidential cho Lakehouse chứa thông tin lương. Người dùng không có quyền đọc Lakehouse nhưng có thể nhìn thấy Item trong Workspace. Việc gắn nhãn Confidential có tự động ngăn người dùng truy cập Lakehouse không?</p>
+<p>Sensitivity Label là cơ chế phân loại và bảo vệ thông tin, không phải cơ chế cấp hoặc thu hồi Workspace permissions.</p>
+<p>Sensitivity Labels được quản lý bằng Microsoft Purview Information Protection.</p>
+<p>Các nhãn thường gặp: General. Confidential. Highly Confidential.</p>
+<p>Sensitivity Label giúp phân loại mức độ nhạy cảm của dữ liệu, áp dụng các chính sách bảo vệ và hỗ trợ quản trị thông tin xuyên suốt Fabric.</p>
+<p>Tuy nhiên, cần phân biệt: Workspace Role: ai được truy cập Workspace? Item Permission: ai được truy cập Item? RLS/CLS/OLS: người dùng được đọc phần dữ liệu nào? Sensitivity Label: dữ liệu được phân loại và bảo vệ ở mức nào?</p>
+<p>Một nhãn có Protection Policy phù hợp có thể áp dụng quyền bảo vệ cho nội dung trong các tình huống được hỗ trợ, nhưng không thay thế toàn bộ cơ chế Fabric Security.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn phân loại dữ liệu nhạy cảm: Sensitivity Label. Muốn hạn chế quyền đọc một bảng: OLS hoặc SQL permissions. Muốn ẩn cột Salary: CLS. Muốn mã hóa file xuất ra: Sensitivity Label có Protection Policy và đường xuất được hỗ trợ. Muốn gắn nhãn Confidential nhưng không làm thay đổi quyền truy cập Workspace: áp dụng nhãn mà không coi đó là Access Control.</p>
+<p>Lakehouse có nhãn Confidential. Bạn tạo một Notebook mới kết nối với Lakehouse đó. Notebook có tự động kế thừa nhãn Confidential không?</p>
+<p>Fabric hỗ trợ nhiều cơ chế kế thừa Label, nhưng không phải tất cả đều hoạt động giống nhau.</p>
+<p>Có ba tình huống quan trọng: Inheritance upon creation</p>
+<p>Khi tạo Item mới từ một Item đã có nhãn, Item mới có thể kế thừa nhãn của Item nguồn tại thời điểm tạo, tùy loại Item được hỗ trợ.</p>
+<p>Downstream inheritance: Khi thay đổi nhãn của một Item nguồn, nhãn có thể lan truyền tới những Item phụ thuộc ở phía downstream.</p>
+<p>Business Intelligence, viết tắt BI. Business là nghiệp vụ, Intelligence là khả năng phân tích và khai thác thông tin. Power BI là tên sản phẩm phân tích dữ liệu của Microsoft.</p>
+<p>Inheritance from data sources: Khi Item nhập dữ liệu từ nguồn có nhãn, nhãn nguồn có thể được kế thừa. Tuy nhiên, cơ chế này hiện được tài liệu giới hạn chủ yếu cho Power BI Semantic Models.</p>
+<p>Các nguyên tắc quan trọng: Nhãn nghiêm ngặt hơn được ưu tiên. Nhãn được người dùng gán thủ công không bị tự động ghi đè. Quyền của Item Owner đối với nhãn cũng ảnh hưởng đến quá trình kế thừa. Downstream inheritance có giới hạn số lượng Item được xử lý.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Tạo Report mới từ Semantic Model đã gắn nhãn: xem xét Inheritance upon creation. Thay đổi nhãn của Semantic Model và muốn lan truyền tới Report hiện có: Downstream inheritance. Nhập dữ liệu từ nguồn đã gắn nhãn: kiểm tra Inheritance from data sources. Muốn nhãn cũ bị thay thế bởi nhãn ít nghiêm ngặt hơn: không được mặc định điều này xảy ra. Không mặc định mọi Fabric Item đều có cùng mức hỗ trợ Label Inheritance.</p>
+<p>Công ty muốn bắt buộc mọi Fabric Item phải có Sensitivity Label trước khi lưu. Đồng thời, khi người dùng Export dữ liệu ra Excel, nhãn phải tự động đi theo file. Có thể áp dụng giống nhau cho mọi Fabric Item không?</p>
+<p>Sensitivity Label có mức hỗ trợ khác nhau tùy loại Item và đường xuất dữ liệu.</p>
+<p>Theo tài liệu Information Protection hiện tại: Representational State Transfer, viết tắt REST. Representational là biểu diễn tài nguyên, State là trạng thái, Transfer là truyền tải. REST tổ chức tương tác với tài nguyên.</p>
+<p>Manual labeling: hỗ trợ cho tất cả Fabric Item. Default labeling: hỗ trợ tất cả Fabric Item, có giới hạn. Mandatory labeling: hỗ trợ đầy đủ cho Power BI Item, một số Fabric Item khác có hỗ trợ với giới hạn. Programmatic labeling: hỗ trợ thông qua Power BI Admin REST APIs cho các Fabric Item theo tài liệu. Downstream inheritance: hỗ trợ cho các Fabric Item, có giới hạn. Export inheritance: hiện tập trung vào Power BI Item trong các đường xuất được hỗ trợ.</p>
+<p>Điều này có nghĩa một file xuất từ Power BI Report có thể kế thừa nhãn, nhưng không được mặc định rằng mọi file xuất từ Notebook hoặc Lakehouse đều mang theo Sensitivity Label.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Application Programming Interface, viết tắt API. Application là ứng dụng, Programming là lập trình, Interface là giao diện. API cho phép phần mềm tương tác với nhau.</p>
+<p>Portable Document Format, viết tắt PDF. Portable là có thể di chuyển, Document là tài liệu, Format là định dạng.</p>
+<p>Muốn người dùng tự gắn nhãn: Manual labeling. Muốn tự động gắn nhãn khi tạo Item: Default labeling. Muốn không cho lưu Item khi thiếu nhãn: Mandatory labeling, nhưng kiểm tra loại Item. Muốn nhãn được gắn bằng API: Programmatic labeling. Muốn nhãn đi theo file Excel/PDF: kiểm tra supported export paths. Không giả định Export từ mọi Fabric Item đều kế thừa nhãn.</p>
+<p>Premium Per User, viết tắt PPU. Premium là cao cấp, Per User là theo từng người dùng. Đây là loại license Power BI.</p>
+<p>Ngoài ra, tổ chức cần có license Microsoft Purview Information Protection phù hợp; việc áp dụng nhãn cho Power BI Item còn có yêu cầu Power BI Pro hoặc PPU đối với người thực hiện.</p>
+<p>Một Lakehouse được sử dụng làm nguồn dữ liệu chính thức cho toàn doanh nghiệp. Công ty muốn đánh dấu Item này là dữ liệu chuẩn, có nguồn đáng tin cậy và được phép tái sử dụng. Nên sử dụng Promoted, Certified hay Master Data?</p>
+<p>Ba loại Endorsement đều giúp người dùng nhận diện nội dung đáng tin cậy, nhưng mang ý nghĩa quản trị khác nhau.</p>
+<p>Promoted: Người tạo Item hoặc người có quyền ghi cho rằng nội dung đã sẵn sàng để chia sẻ và tái sử dụng.</p>
+<p>Promoted không chứng minh rằng nội dung đã được tổ chức kiểm định.</p>
+<p>Certified: Item đã được người hoặc nhóm được tổ chức ủy quyền đánh giá và xác nhận đáp ứng tiêu chuẩn chất lượng.</p>
+<p>Đây là mức xác nhận chính thức về độ tin cậy theo quy trình quản trị của tổ chức.</p>
+<p>Master Data: Đánh dấu Item chứa dữ liệu cốt lõi, được xem là nguồn dữ liệu chuẩn hoặc Single Source of Truth.</p>
+<p>Ví dụ: Danh mục khách hàng chuẩn. Danh mục sản phẩm chuẩn. Danh mục mã quốc gia chuẩn.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Người tạo muốn thông báo Item đã sẵn sàng tái sử dụng: Promoted. Tổ chức muốn xác nhận chất lượng và độ tin cậy: Certified. Muốn xác định nguồn dữ liệu chuẩn của doanh nghiệp: Master Data. Muốn người dùng tự cấp quyền truy cập: không sử dụng Endorsement. Muốn chứng minh dữ liệu đã được kiểm tra chất lượng: ưu tiên Certified, không chỉ Promoted.</p>
+<p>User1 là Contributor của Workspace và có quyền chỉnh sửa Lakehouse. User1 muốn gắn cả ba nhãn Promoted, Certified và Master Data. Có thể thực hiện không?</p>
+<p>Promoted, Certified và Master Data có các yêu cầu quyền khác nhau. Có quyền ghi Item không đồng nghĩa được quyền xác nhận hoặc đánh dấu Master Data.</p>
+<p>Promoted: người có quyền Write trên Item có thể thực hiện. Certified: người dùng có thể yêu cầu Certification, nhưng chỉ người được Fabric Admin chỉ định mới có thể xác nhận. Master Data: chỉ người được Fabric Admin chỉ định mới có thể gắn nhãn này.</p>
+<p>Fabric Admin phải bật các chức năng Certification và Master Data Endorsement cho tổ chức.</p>
+<p>Việc ủy quyền Certification còn có thể được thực hiện cho Domain Admin để mỗi Domain có người đánh giá riêng.</p>
+<p>Power BI Dashboards không thuộc phạm vi hỗ trợ Promoted và Certified theo tài liệu Endorsement hiện tại.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Contributor có quyền ghi Item: có thể Promoted. Contributor không thuộc danh sách reviewer: không được Certified. User không được chỉ định: không được gắn Master Data. Muốn yêu cầu tổ chức xác nhận chất lượng: Request certification. Muốn chỉ định reviewer theo Domain: sử dụng cơ chế delegated certification nếu được bật. Không nhầm Certification với quyền truy cập dữ liệu.</p>
+<p>Bạn muốn biết ai đã xóa một Lakehouse, ai thay đổi quyền truy cập Workspace và ai thực hiện một thao tác quản trị trên Fabric. Có nên sử dụng Monitoring Hub không?</p>
+<p>Monitoring Hub chủ yếu giám sát quá trình thực thi và trạng thái hoạt động. Audit Logs phục vụ truy vết hoạt động của người dùng và các thao tác quản trị.</p>
+<p>Microsoft Purview Audit Logs: Theo dõi các hoạt động của người dùng trên Fabric, bao gồm những thao tác được ghi nhận trong Audit Log.</p>
+<p>Ví dụ: Tạo hoặc xóa Item. Thay đổi quyền. Chia sẻ nội dung. Các thao tác quản trị được hỗ trợ.</p>
+<p>Monitoring Hub: Theo dõi trạng thái thực thi của Fabric Item: Pipeline runs. Notebook runs. Dataflow refresh. Trạng thái thực thi và lỗi.</p>
+<p>Capacity Metrics App: Theo dõi tài nguyên và mức tiêu thụ Capacity: Capacity Unit, viết tắt CU. Capacity là năng lực tài nguyên, Unit là đơn vị. CU đo năng lực tính toán.</p>
+<p>CU consumption. Throttling. Capacity usage. Các chỉ số liên quan đến tài nguyên.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Muốn biết ai đã xóa Item: Audit Logs. Muốn biết Pipeline thất bại ở Activity nào: Monitoring Hub. Muốn biết Capacity bị quá tải: Capacity Metrics App. Muốn phân tích truy vấn SQL: SQL DMVs hoặc công cụ giám sát SQL phù hợp. Muốn biết ai đã truy cập hoặc thay đổi dữ liệu: kiểm tra Audit Events được hỗ trợ, không chỉ xem Run History.</p>
+<p>User1 là Fabric Admin nhưng không thể tìm kiếm Audit Logs trong Microsoft Purview. Có chắc chắn User1 có quyền truy cập Audit Logs không?</p>
+<p>Fabric Admin và Audit Logs role là hai quyền quản trị khác nhau.</p>
+<p>Microsoft yêu cầu người dùng có vai trò Audit Logs trong Exchange Online để truy cập Audit Logs.</p>
+<p>Các nhóm vai trò mặc định có thể chứa quyền này gồm: Compliance Management. Organization Management.</p>
+<p>Việc người dùng là Fabric Admin không tự động chứng minh họ có quyền tìm kiếm Audit Logs trong Purview.</p>
+<p>Quá trình truy cập: Truy cập Microsoft Purview Portal. Mở Audit. Thiết lập khoảng thời gian. Lọc theo Activity hoặc User. Xem kết quả và xuất dữ liệu nếu cần.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Fabric Admin nhưng không có Audit Logs role: chưa đủ điều kiện. Muốn tìm hoạt động của một User cụ thể: lọc Users. Muốn tìm hoạt động trên một khoảng thời gian: lọc Date and Time. Muốn tìm các thao tác quản trị: lọc Activities. Không sử dụng Workspace Admin để thay thế Audit Logs role.</p>
+<p>Công ty muốn tự động thu thập hoạt động người dùng trên Fabric, lưu vào Azure SQL hoặc Blob Storage để tạo báo cáo Audit riêng. Có thể sử dụng Power BI Activity Events REST API không?</p>
+<p>Có hai hướng thu thập Audit: Microsoft Purview Audit. Power BI Activity Events REST API.</p>
+<p>Hai hướng này có phạm vi, cách truy xuất và giới hạn khác nhau.</p>
+<p>JavaScript Object Notation, viết tắt JSON. JavaScript là tên ngôn ngữ, Object là đối tượng, Notation là cách biểu diễn. Đây là định dạng dữ liệu có cấu trúc.</p>
+<p>Power BI Activity Events REST API cho phép ứng dụng quản trị truy xuất hoạt động Power BI/Fabric được hỗ trợ dưới dạng JSON.</p>
+<p>Có thể: Truy xuất hoạt động theo khoảng thời gian. Lọc theo User. Lọc theo Activity Type. Xuất dữ liệu sang Blob Storage hoặc SQL Database. Xây dựng báo cáo hoạt động tùy chỉnh.</p>
+<p>Tài liệu Power BI Activity Log nêu phạm vi lịch sử tối đa 4 tuần cho API tương ứng.</p>
+<p>Audit Events thường xuất hiện sau khoảng 30 phút và có thể mất đến 60 phút để truy xuất.</p>
+<p>Microsoft Purview Audit là hướng phù hợp để tìm kiếm Audit Events qua giao diện quản trị và các bộ lọc tuân thủ.</p>
+<p>Không được coi Activity Events API là nguồn thay thế toàn bộ lịch sử Audit của Purview.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn truy vấn hoạt động bằng giao diện quản trị: Purview Audit. Muốn tự động thu thập hoạt động Power BI: Activity Events REST API. Muốn lưu Audit vào SQL hoặc Blob: Activity Events API kết hợp ứng dụng quản trị. Muốn lấy dữ liệu lịch sử vượt giới hạn API: kiểm tra khả năng lưu trữ Audit của Purview và chính sách retention. Muốn giám sát trạng thái Pipeline: Monitoring Hub.</p>
+<p>Bạn muốn tạo OneLake security role để giới hạn truy cập bảng và thư mục. Có thể áp dụng OneLake Security giống nhau cho Lakehouse, Warehouse, Notebook và Data Pipeline không?</p>
+<p>OneLake Security không phải một hệ thống phân quyền áp dụng đồng nhất cho tất cả Fabric Item.</p>
+<p>Theo danh sách hỗ trợ trong tài liệu OneLake Security: Lakehouse: hỗ trợ Read và ReadWrite. Azure Databricks mirrored catalog: hỗ trợ Read. Mirrored databases: hỗ trợ Read. Mirrored catalogs: hỗ trợ Read.</p>
+<p>OneLake Security không được thiết kế để tạo Role trực tiếp cho mọi Item như Notebook, Pipeline hoặc Warehouse.</p>
+<p>Đối với Warehouse và SQL Analytics Endpoint, sử dụng SQL Security phù hợp.</p>
+<p>Đối với Semantic Model, sử dụng các cơ chế như RLS, OLS và CLS theo khả năng hỗ trợ của Semantic Model.</p>
+<p>Đối với Notebook và Pipeline, kiểm soát quyền truy cập Item và danh tính thực thi thông qua Workspace và Item permissions.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn giới hạn dữ liệu ở Lakehouse: OneLake Security. Muốn giới hạn dữ liệu trong Warehouse: SQL Security. Muốn lọc dữ liệu Power BI theo User: Semantic Model RLS. Muốn quản lý quyền chạy Pipeline: Workspace/Item permissions và Connection Identity. Không tạo OneLake security role cho Notebook với giả định nó hoạt động như Lakehouse role.</p>
+<p>Bạn cần xử lý dữ liệu từ nhiều nguồn, thực hiện Copy, kiểm tra dữ liệu, chuyển đổi bằng Spark, sau đó gửi thông báo cho người quản lý. Nên dùng Notebook hay Pipeline?</p>
+<p>Notebook và Pipeline đều có thể tham gia xử lý dữ liệu, nhưng không đảm nhận cùng một vai trò.</p>
+<p>Notebook: Là môi trường thực thi code, phù hợp với: PySpark. Spark SQL. Python. Scala. Phân tích và xử lý dữ liệu. Data transformation phức tạp.</p>
+<p>Notebook có thể đọc dữ liệu, xử lý, ghi dữ liệu và trả kết quả.</p>
+<p>Pipeline: Là công cụ điều phối một quy trình gồm nhiều Activity.</p>
+<p>Pipeline hỗ trợ: Copy Activity. Notebook Activity. Dataflow Activity. SQL Script Activity. Stored Procedure. ForEach. If Condition. Until. Wait. Notification và các Activity tích hợp khác.</p>
+<p>Pipeline có thể quyết định Activity nào chạy trước, Activity nào chạy sau, xử lý lỗi và gửi thông báo.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Chỉ cần xử lý dữ liệu bằng PySpark: Notebook. Cần thực thi nhiều bước theo thứ tự: Pipeline. Cần Copy dữ liệu rồi chạy Notebook: Pipeline. Cần điều kiện thành công/thất bại: Pipeline. Cần code xử lý phức tạp: Notebook được gọi từ Pipeline. Không dùng Notebook để thay thế hoàn toàn chức năng điều phối của Pipeline nếu bài toán có nhiều bước và nhánh xử lý.</p>
+<p>Một công ty muốn thu nạp dữ liệu từ SQL Server, loại bỏ dòng trùng lặp, đổi kiểu dữ liệu và nạp kết quả vào Lakehouse. Người thiết kế đang phân vân giữa Pipeline, Notebook và Dataflow Gen2. Công cụ nào phù hợp nhất?</p>
+<p>Extract, Transform và Load, viết tắt ETL. Extract là trích xuất, Transform là chuyển đổi, Load là nạp dữ liệu.</p>
+<p>Cả ba công cụ đều có thể tham gia một quy trình ETL, nhưng có cách phát triển và mục đích khác nhau.</p>
+<p>Dataflow Gen2: Sử dụng Power Query. Có giao diện trực quan. Phù hợp với Low-code/No-code. Hỗ trợ hàng trăm nguồn dữ liệu và nhiều phép biến đổi. Có thể nạp dữ liệu vào Lakehouse, Warehouse và những đích được hỗ trợ. Có thể chạy theo lịch hoặc được gọi trong Pipeline.</p>
+<p>Notebook: Phù hợp với PySpark, Python, Spark SQL. Thích hợp với dữ liệu lớn và biến đổi phức tạp. Có thể sử dụng thư viện xử lý chuyên biệt. Hỗ trợ logic lập trình linh hoạt.</p>
+<p>Pipeline: Điều phối nhiều bước. Quản lý thứ tự thực thi. Điều kiện, vòng lặp và xử lý lỗi. Có thể gọi Dataflow Gen2 hoặc Notebook.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn ETL bằng giao diện trực quan: Dataflow Gen2. Muốn xử lý dữ liệu bằng PySpark: Notebook. Muốn điều phối Copy, sau đó Dataflow, sau đó Notebook: Pipeline. Muốn chỉ di chuyển dữ liệu: Copy Activity hoặc Copy Job. Muốn tạo workflow có nhiều nhánh điều kiện: Pipeline.</p>
+<p>Lưu ý: Trong Exam Blueprint mới, mục tiêu chính thức của D1.4 là chọn giữa Pipeline và Notebook. Dataflow Gen2 vẫn là một lựa chọn quan trọng trong hệ sinh thái Fabric và có thể xuất hiện như phương án nhiễu hoặc thành phần trong scenario.</p>
+<p>Một Pipeline cần chạy trong ba trường hợp: Người dùng chủ động bấm Run. Tự động chạy lúc 08:00 mỗi ngày. Tự động chạy khi có file mới trong Lakehouse.</p>
+<p>Có thể sử dụng cùng một cơ chế Trigger cho cả ba trường hợp không?</p>
+<p>Cả ba đều khởi chạy Pipeline nhưng điều kiện kích hoạt khác nhau.</p>
+<p>On-demand run: Người dùng chủ động chọn Run. Phù hợp chạy thử, chạy thủ công hoặc xử lý khi cần. Pipeline cần Save các thay đổi trước khi chạy.</p>
+<p>Scheduled run: Chạy theo lịch. Cấu hình Start date, End date, Frequency và Time zone. Có thể tạo nhiều Schedule cho cùng một Pipeline.</p>
+<p>Event-based run: Khởi chạy khi sự kiện xảy ra. Ví dụ file mới xuất hiện hoặc bị xóa trong Storage. Có thể sử dụng file name và folder path từ Trigger Parameters.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Chạy ngay lập tức theo yêu cầu: On-demand. Chạy mỗi ngày lúc 08:00: Schedule. Chạy khi có file mới: Event-based Trigger. Chạy khi Pipeline khác hoàn thành: xem xét Run Conditions hoặc orchestration giữa các Pipeline. Không sử dụng Schedule cố định để thay thế Event-based Trigger khi yêu cầu là phản ứng theo sự kiện.</p>
+<p>Coordinated Universal Time, viết tắt UTC. Coordinated là phối hợp, Universal là toàn cầu, Time là thời gian. Đây là mốc giờ chuẩn.</p>
+<p>Một Pipeline được cấu hình chạy lúc 08:00 mỗi ngày theo giờ Việt Nam. Developer đặt Time Zone là UTC và cho rằng giờ chạy vẫn là 08:00 theo giờ Việt Nam. Điều này có đúng không?</p>
+<p>Schedule sử dụng Time Zone được cấu hình, không mặc định sử dụng giờ địa phương của người tạo Pipeline.</p>
+<p>Khi tạo Schedule, cần xác định: Schedule type. Frequency. Start date. End date. Start time. Time Zone.</p>
+<p>Việt Nam sử dụng UTC+7.</p>
+<p>Nếu muốn chạy lúc 08:00 Việt Nam, cần cấu hình Time Zone tương ứng với UTC+7, không phải UTC.</p>
+<p>Ngoài ra, Fabric yêu cầu cả Start date và End date. Không có tùy chọn End date vô thời hạn.</p>
+<p>Có thể đặt End date ở một thời điểm xa trong tương lai và chỉnh sửa hoặc dừng Schedule khi cần.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn chạy lúc 08:00 Việt Nam: chọn Time Zone UTC+7. Muốn chạy lúc 08:00 UTC: chọn UTC. Muốn chạy lâu dài: đặt End date xa trong tương lai. Muốn nhiều lịch chạy trên cùng Pipeline: có thể tạo tối đa 20 Schedule. Không nhầm giờ hiển thị của người dùng với Time Zone đã cấu hình.</p>
+<p>Một Pipeline cần chạy theo các khoảng thời gian cố định, không chồng lấn, đồng thời sử dụng Window Start Time và Window End Time để xử lý dữ liệu theo từng khoảng. Nên sử dụng Schedule nào?</p>
+<p>Fixed Schedule và Interval-based Schedule đều có thể chạy theo thời gian, nhưng cách xác định khoảng thời gian xử lý khác nhau.</p>
+<p>Fixed Schedule: Chạy theo lịch và tần suất được cấu hình, chẳng hạn mỗi ngày lúc 08:00.</p>
+<p>Interval-based Schedule: Cho phép thiết lập các khoảng thời gian cố định, không chồng lấn.</p>
+<p>Fabric cung cấp hai Trigger Parameters: Window start time. Window end time.</p>
+<p>Hai tham số này giúp Pipeline biết khoảng thời gian cần xử lý.</p>
+<p>Ví dụ: Window 00:00–01:00. Window 01:00–02:00. Window 02:00–03:00.</p>
+<p>Đây là cách tổ chức phù hợp với bài toán xử lý dữ liệu theo từng time window.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Chạy mỗi ngày lúc 08:00: Fixed Schedule. Xử lý theo các khoảng thời gian không chồng lấn: Interval-based Schedule. Muốn lấy mốc thời gian của từng khoảng: Window Start/End Time. Muốn thực hiện backfill các khoảng bị thiếu: không mặc định Interval-based Schedule hiện hỗ trợ backfill. Muốn sửa hoặc bật/tắt Interval-based Schedule đã tạo: hiện cần xóa và tạo lại, theo tài liệu đang đánh dấu Preview.</p>
+<p>Pipeline2 cần chạy khi Pipeline1 hoàn thành thành công và dữ liệu của ngày hôm đó đã sẵn sàng. Bạn có nên tạo Event-based Trigger khi Pipeline1 hoàn thành không?</p>
+<p>Event Trigger và Run Conditions giải quyết hai vấn đề khác nhau.</p>
+<p>Event Trigger khởi chạy Pipeline khi có sự kiện được hỗ trợ, chẳng hạn sự kiện file hoặc Job.</p>
+<p>Run Conditions kiểm soát điều kiện để một Pipeline Run được phép bắt đầu thực thi Activity.</p>
+<p>Ví dụ: Pipeline1 hoàn thành. Dữ liệu ngày hôm đó đã có. Pipeline2 chỉ được phép thực thi khi cả hai điều kiện đáp ứng.</p>
+<p>Run Conditions có thể được sử dụng để kiểm tra các điều kiện về Pipeline chạy trước, dữ liệu hoặc time window.</p>
+<p>Run Conditions là tính năng Preview theo tài liệu hiện tại.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Có file mới: Event Trigger. Có sự kiện Job hoàn thành: Event Trigger nếu sự kiện đó được hỗ trợ. Chờ Pipeline khác hoàn thành: Run Conditions hoặc Invoke Pipeline phù hợp. Chờ dữ liệu và time window: Run Conditions. Chỉ muốn chạy vào một giờ cố định: Schedule.</p>
+<p>Không nên xem Run Conditions là một loại Schedule hoặc Event Trigger thay thế hoàn toàn.</p>
+<p>Một Pipeline được kích hoạt khi file mới xuất hiện trong Storage. Bạn muốn lấy tên file và folder path để sử dụng làm Source Path cho Copy Activity. Có cần tạo một biến thủ công để lưu tên file không?</p>
+<p>Fabric đã cung cấp Trigger Parameters để lấy thông tin từ sự kiện. Không nhất thiết phải tạo thêm cơ chế truyền dữ liệu thủ công.</p>
+<p>Đối với Storage Event Trigger, Data Factory cung cấp thông tin từ sự kiện, bao gồm file name và folder path.</p>
+<p>Có thể tham chiếu bằng Dynamic Expression: Biểu thức @pipeline()?.TriggerEvent?.FileName lấy tên file từ sự kiện kích hoạt.</p>
+<p>Dấu ? hỗ trợ xử lý trường hợp giá trị Null.</p>
+<p>Ví dụ khi chạy thủ công, Trigger Parameters không có giá trị vì không có Storage Event thực sự.</p>
+<p>Khi chạy từ Event Trigger, các tham số sẽ được cung cấp từ sự kiện.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Identifier, viết tắt ID, nghĩa là mã định danh.</p>
+<p>Muốn lấy tên file từ Storage Event: Trigger Parameters. Muốn lấy thông tin từ Activity trước: @activity(). Muốn lấy giá trị do người gọi truyền vào: Pipeline Parameters. Muốn lấy ID lần chạy: @pipeline().RunId. Không giả định Trigger Parameters luôn có giá trị trong mọi kiểu chạy.</p>
+<p>Một Pipeline có Parameter environment. Bạn cấu hình Schedule để truyền giá trị Production nhưng Pipeline vẫn sử dụng giá trị mặc định. Nguyên nhân có thể là gì?</p>
+<p>Tên Parameter được khai báo trong Schedule phải trùng khớp chính xác với tên Parameter của Pipeline.</p>
+<p>Khi tạo Schedule cho Pipeline có Parameter, có thể truyền giá trị theo hai cách: Direct value: nhập giá trị trực tiếp. Variable Library: tham chiếu giá trị được quản lý tập trung.</p>
+<p>Ví dụ: Pipeline Parameter:</p>
+<p>Ví dụ tham số tên environment.</p>
+<p>Schedule Parameter: Giá trị từ Parameter Library có tên Environment.</p>
+<p>Hai tên không khớp vì khác chữ hoa/thường.</p>
+<p>Theo tài liệu, tên Parameter không khớp sẽ bị bỏ qua khi chạy.</p>
+<p>Variable Library giúp quản lý các giá trị cấu hình dùng chung và hỗ trợ quá trình promotion giữa các môi trường.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn truyền giá trị cố định vào Schedule: Direct value. Muốn dùng cấu hình tập trung: Variable Library. Muốn truyền dữ liệu cho mỗi lần chạy: Pipeline Parameters. Muốn thay đổi giá trị trong quá trình Pipeline thực thi: Pipeline Variables. Không nhầm Variable Library với Pipeline Variable.</p>
+<p>Một Pipeline xử lý 100 file. Trong mỗi vòng lặp, bạn cần thay đổi giá trị current_file để xử lý file tiếp theo. Nên sử dụng Parameter hay Variable?</p>
+<p>Parameter và Variable đều chứa giá trị, nhưng khác nhau về khả năng thay đổi trong quá trình chạy.</p>
+<p>Pipeline Parameter: Nhận giá trị từ bên ngoài. Có thể sử dụng giá trị mặc định. Có thể truyền giá trị khi Run hoặc Schedule. Giá trị không thay đổi trong suốt một lần Pipeline Run. Phù hợp để cấu hình nguồn dữ liệu, ngày xử lý, môi trường.</p>
+<p>Ví dụ: Tham số environment nhận Production và batch_date nhận ngày 2 tháng 12 năm 2026 khi bắt đầu chạy.</p>
+<p>Pipeline Variable: Được định nghĩa ở cấp Pipeline. Có thể thay đổi trong lúc thực thi. Có thể sử dụng Set Variable. Có thể lưu trạng thái hoặc kết quả xử lý.</p>
+<p>Ví dụ: Biến current_file nhận file_001.csv.</p>
+<p>Sau đó thay đổi thành: Sau đó biến có thể được đổi thành file_002.csv.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Giá trị đầu vào từ người gọi Pipeline: Parameter. Giá trị thay đổi trong lúc chạy: Variable. Giá trị mặc định theo môi trường: Parameter hoặc Variable Library tùy thiết kế. Muốn truyền cấu hình từ Parent Pipeline sang Child Pipeline: truyền qua Parameter. Muốn lưu kết quả tính toán trong một lần chạy: Variable.</p>
+<p>Đặc biệt, Pipeline Variables có phạm vi toàn Pipeline, không phải biến riêng cho từng vòng lặp ForEach.</p>
+<p>Bạn cần tạo giá trị: Sales_20261202.csv</p>
+<p>Trong đó 20261202 được lấy từ Parameter batch_date. Bạn nên sử dụng Expression nào?</p>
+<p>Cú pháp @expression và @{expression} có sự khác biệt về kiểu dữ liệu trả về.</p>
+<p>Có hai cách quan trọng: Expression</p>
+<p>@pipeline().parameters.batch_date lấy trực tiếp giá trị tham số ngày.</p>
+<p>Nếu Parameter là số, biểu thức có thể trả về số.</p>
+<p>String Interpolation: Chèn batch_date vào tên Sales và đuôi CSV bằng string interpolation.</p>
+<p>Khi đặt biểu thức bên trong chuỗi, kết quả luôn là String.</p>
+<p>Ví dụ: @pipeline().parameters.myNumber trả về giá trị theo kiểu gốc.</p>
+<p>Nếu myNumber = 42, kết quả có thể là số 42.</p>
+<p>Trong khi: Dạng @{pipeline().parameters.myNumber} trả về chuỗi.</p>
+<p>Kết quả là chuỗi "42".</p>
+<p>Ngoài ra: @concat() dùng để nối chuỗi. @string() chuyển giá trị thành String. @@ dùng để escape ký tự @ khi muốn hiển thị ký tự này theo nghĩa literal.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn trả về giá trị Parameter nguyên bản: @pipeline().parameters.name. Muốn ghép giá trị vào chuỗi: @{...}. Muốn nối nhiều chuỗi: @concat(). Muốn chuyển Number sang String: @string(). Muốn hiển thị ký tự @ literal: @@.</p>
+<p>Bạn cần ghi lại ID của lần chạy Pipeline hiện tại, tên Pipeline và thời điểm Trigger thực sự kích hoạt Pipeline. Có cần tạo ba Pipeline Parameters để lưu những thông tin này không?</p>
+<p>Fabric đã cung cấp System Variables cho những thông tin của Pipeline Run.</p>
+<p>Một số System Variables quan trọng: @pipeline().DataFactory: tên Workspace đang chứa Pipeline. @pipeline().Pipeline: tên Pipeline. @pipeline().RunId: ID của lần chạy hiện tại. @pipeline().TriggerId: ID Trigger. @pipeline().TriggerName: tên Trigger. @pipeline().TriggerTime: thời điểm Trigger thực sự kích hoạt. @pipeline().GroupId: ID nhóm tài nguyên liên quan.</p>
+<p>Ví dụ, khi ghi log: Lấy tên Pipeline bằng @pipeline().Pipeline, mã lần chạy bằng @pipeline().RunId và thời điểm trigger bằng @pipeline().TriggerTime.</p>
+<p>Lưu ý TriggerTime có thể khác một chút so với thời gian dự kiến trong Schedule do độ trễ thực tế khi kích hoạt.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn ID của lần chạy hiện tại: RunId. Muốn tên Pipeline: Pipeline. Muốn thời điểm thực sự được kích hoạt: TriggerTime. Muốn tên Trigger: TriggerName. Muốn giá trị do người dùng nhập: Parameter. Không cần tạo Parameter để lưu những giá trị hệ thống đã có sẵn.</p>
+<p>Pipeline có Lookup Activity trả về danh sách bảng cần xử lý. Bạn muốn lấy tên bảng đầu tiên từ kết quả Lookup để truyền cho Copy Activity. Có thể tham chiếu trực tiếp Pipeline Parameter không?</p>
+<p>Kết quả từ Activity trước không phải Pipeline Parameter. Cần sử dụng Activity Output.</p>
+<p>Các thành phần thường dùng: @activity('ActivityName'): tham chiếu Activity. .output: lấy kết quả đầu ra. .firstRow: lấy dòng đầu tiên trong một số cấu trúc Lookup. @item(): lấy phần tử hiện tại trong ForEach. @variables('name'): lấy Pipeline Variable. @pipeline().parameters.name: lấy Pipeline Parameter.</p>
+<p>Ví dụ: Lookup trả một dòng thì lấy TableName của Activity LookupTables từ output.firstRow.TableName.</p>
+<p>Nếu cần truy cập thuộc tính có tên động, có thể dùng cú pháp dấu ngoặc vuông.</p>
+<p>Ví dụ: Lookup trả nhiều dòng thì output.value là mảng; lấy TableName của phần tử chỉ số 0 nếu cần dòng đầu.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Giá trị từ Lookup: Activity Output. Giá trị từ ForEach item: @item(). Giá trị do người gọi truyền vào: Pipeline Parameter. Giá trị được thay đổi trong quá trình chạy: Variable. Muốn lấy thuộc tính động hoặc tên thuộc tính có ký tự đặc biệt: sử dụng [] khi phù hợp.</p>
+<p>Notebook có ba biến batch_id, source_path, target_path. Khi thêm Notebook vào Pipeline, bạn muốn các tham số tự động xuất hiện trong Base parameters. Chỉ cần tạo biến ở một cell Python bất kỳ có đủ không?</p>
+<p>Notebook Activity chỉ tự động nhận diện các biến được khai báo trong Parameter Cell.</p>
+<p>Ví dụ: Parameter Cell khai báo batch_id là B001, source_path là Files/Raw và target_path là Tables/Processed.</p>
+<p>Khi chọn Notebook trong Notebook Activity và mở Base parameters, Fabric có thể tự động nhận diện: Name. Type. Default value.</p>
+<p>Sau đó có thể ghi đè giá trị trong Pipeline.</p>
+<p>Tên Parameter phải: American Standard Code for Information Interchange, viết tắt ASCII. American Standard là tiêu chuẩn Hoa Kỳ, Code là mã, Information Interchange là trao đổi thông tin. Đây là chuẩn mã hóa ký tự.</p>
+<p>Bắt đầu bằng chữ ASCII hoặc _. Những ký tự còn lại chỉ sử dụng chữ ASCII, số và _. Không chứa khoảng trắng, dấu gạch ngang hoặc dấu chấm.</p>
+<p>Ví dụ hợp lệ: Tên batch_id, source_path và _run_date hợp lệ.</p>
+<p>Ví dụ không hợp lệ: Tên batch-id, source.path hay batch id không phải tên biến Python hợp lệ.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Muốn tự động phát hiện tham số: Parameter Cell. Muốn truyền giá trị khác từ Pipeline: Base parameters. Không có Parameter Cell: không tự động phát hiện các biến. Muốn thay đổi giá trị mặc định khi chạy: ghi đè Base parameter. Muốn cấu hình Spark session thông qua %%configure: Base parameter phải khớp với parameterName trong cấu hình.</p>
+<p>Notebook1 thuộc User1. Pipeline1 thuộc User2. User3 là người chỉnh sửa Pipeline1 gần nhất. Khi Pipeline chạy Notebook1, danh tính mặc định nào được sử dụng để truy cập dữ liệu?</p>
+<p>Không được mặc định Notebook chạy bằng danh tính Notebook Owner hoặc Pipeline Owner.</p>
+<p>Theo cơ chế thực thi Notebook Activity: Notebook chạy qua Pipeline: sử dụng danh tính người chỉnh sửa Pipeline gần nhất. Notebook chạy qua Scheduler: sử dụng danh tính người tạo hoặc cập nhật Schedule gần nhất. Interactive run: sử dụng danh tính người trực tiếp thực thi.</p>
+<p>Điều này ảnh hưởng đến: Quyền đọc Lakehouse. Quyền ghi Warehouse. Quyền truy cập nguồn dữ liệu. Quyền sử dụng API. Quyền trên các Workspace khác.</p>
+<p>Nếu User3 không có quyền trên Lakehouse, Notebook có thể thất bại dù User1 là Notebook Owner.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Pipeline Activity: kiểm tra Pipeline last modified user. Notebook Schedule: kiểm tra Schedule creator/last updater. Interactive: kiểm tra người chạy. Muốn chạy bằng danh tính ứng dụng: xem xét Service Principal hoặc Workspace Identity theo cơ chế được hỗ trợ. Không chỉ kiểm tra Notebook Owner khi xử lý lỗi Permission.</p>
+<p>Bạn muốn chạy Notebook từ Pipeline mà không phụ thuộc tài khoản cá nhân của Developer. Có thể sử dụng Workspace Identity không?</p>
+<p>Workspace Identity có thể hỗ trợ thực thi bằng danh tính ứng dụng, nhưng cần đáp ứng các điều kiện về Tenant, Workspace và quyền truy cập.</p>
+<p>Workspace Identity là danh tính được quản lý cho Workspace trong Fabric.</p>
+<p>Để sử dụng trong Notebook Activity, cần: Enable Workspace Identity trong Workspace. Tạo Workspace Identity. Bật Tenant setting Service principals can call Fabric public APIs khi cần theo kịch bản tài liệu. Cấp quyền Workspace Identity vào Workspace chứa Pipeline và các Workspace chứa tài nguyên cần truy cập. Chọn phương thức xác thực phù hợp trong Notebook Activity.</p>
+<p>Contributor thường là mức quyền đủ cho nhiều kịch bản thực thi Notebook, nhưng phải kiểm tra quyền cụ thể của Item và nguồn dữ liệu.</p>
+<p>Nếu Notebook nằm ở Workspace khác, Workspace Identity cần được cấp quyền thích hợp trên Workspace đó.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn tránh phụ thuộc tài khoản cá nhân: Workspace Identity. Muốn chạy theo danh tính người dùng: User connection. Muốn dùng Service Principal: kiểm tra Tenant setting và API support. Có Workspace Identity nhưng không cấp quyền Lakehouse: vẫn có thể bị Access Denied. Không mặc định Workspace Identity tự động có quyền truy cập mọi Workspace trong Tenant.</p>
+<p>Một Pipeline có Activity A thất bại. Bạn muốn Activity B ghi log lỗi, Activity C gửi thông báo và Activity D chạy cleanup dù Activity A thành công hay thất bại. Nên sử dụng dependency nào?</p>
+<p>Bốn loại dependency có điều kiện kích hoạt khác nhau. Đặc biệt, Upon Completion không có nghĩa là chỉ chạy khi thành công.</p>
+<p>Upon Success: Chạy khi Activity trước thành công. Upon Failure: Chạy khi Activity trước thất bại. Upon Completion: Chạy khi Activity trước hoàn thành, bất kể thành công hay thất bại. Upon Skip: Chạy khi Activity trước bị bỏ qua.</p>
+<p>Ví dụ: Activity A thành công thì chạy B, thất bại thì chạy C, còn D phụ thuộc Upon Completion nên phản ứng khi A hoàn tất theo điều kiện tương ứng.</p>
+<p>Một điểm cần lưu ý: Upon Completion không thể đồng thời tồn tại cùng Upon Success hoặc Upon Failure trên cùng một Activity theo quy tắc dependency được tài liệu hóa.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Chỉ xử lý khi thành công: Upon Success. Chỉ xử lý khi thất bại: Upon Failure. Luôn chạy cleanup sau khi Activity kết thúc: Upon Completion. Chỉ chạy khi Activity bị Skip: Upon Skip. Không dùng Upon Completion nếu muốn phân nhánh thành hai đường thành công và thất bại riêng biệt.</p>
+<p>Một Pipeline có Parameter environment với ba giá trị: Development. Test. Production.</p>
+<p>Bạn muốn thực thi ba nhóm Activity tương ứng. Nên sử dụng If Condition hay Switch?</p>
+<p>Cả hai đều hỗ trợ điều kiện phân nhánh nhưng có mục đích sử dụng khác nhau.</p>
+<p>If Condition: Phù hợp với điều kiện Boolean: Dùng equals để so sánh tham số environment với Production, rồi chọn nhánh theo kết quả đúng hoặc sai.</p>
+<p>Có hai nhánh: True. False.</p>
+<p>Switch: Phù hợp với nhiều trường hợp dựa trên một giá trị: Switch chọn nhánh theo giá trị environment.</p>
+<p>Các Case: Development. Test. Production.</p>
+<p>Có thể có Default Case khi giá trị không khớp các Case đã khai báo.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Chỉ kiểm tra đúng/sai: If Condition. Phân nhánh theo nhiều giá trị cố định: Switch. Muốn kiểm tra nhiều điều kiện kết hợp AND/OR: If Condition với Expression. Muốn xử lý giá trị không thuộc danh sách: Default Case. Không tạo nhiều If Condition lồng nhau nếu Switch giải quyết bài toán rõ ràng hơn.</p>
+<p>Một Pipeline có 100 bảng cần Copy vào Lakehouse. Bạn muốn xử lý đồng thời 10 bảng để rút ngắn thời gian. Nên cấu hình ForEach như thế nào?</p>
+<p>ForEach hỗ trợ xử lý tuần tự hoặc song song. Tuy nhiên, song song không có nghĩa mọi Activity bên trong đều chạy đồng thời không giới hạn.</p>
+<p>ForEach có các cấu hình: Items: danh sách phần tử cần lặp. Sequential: xử lý tuần tự hay song song. Batch count: giới hạn số lượng Item xử lý đồng thời. Activities: những Activity thực hiện cho mỗi Item.</p>
+<p>Ví dụ: Có một trăm bảng, tắt Sequential và đặt Batch count bằng mười để cho phép tối đa mười iteration đồng thời.</p>
+<p>Fabric có thể xử lý tối đa 10 Item cùng lúc theo giới hạn cấu hình và tài nguyên thực tế.</p>
+<p>Nếu mỗi Item có hai Activity: Trong mỗi vòng, Copy phải xong trước Validate nếu có dependency đó.</p>
+<p>Thì hai Activity của từng Item vẫn chạy tuần tự theo thứ tự đã thiết kế, trong khi các Item khác nhau có thể chạy song song.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn xử lý từng bảng lần lượt: Sequential = True. Muốn xử lý nhiều bảng cùng lúc: Sequential = False. Muốn giới hạn số Item chạy đồng thời: Batch count. Muốn sử dụng danh sách động: Items nhận Array hoặc Dynamic Expression. Muốn lấy phần tử hiện tại: @item(). Không đặt Batch count = 100 rồi mặc định 100 Activity sẽ chạy đồng thời.</p>
+<p>Một ForEach xử lý 10 bảng song song. Trong mỗi vòng lặp, bạn sử dụng Set Variable để cập nhật biến current_table. Sau đó dùng biến này để ghi log. Kết quả có đảm bảo mỗi vòng lặp nhận đúng tên bảng không?</p>
+<p>Pipeline Variables có phạm vi toàn Pipeline, không phải biến độc lập cho từng vòng lặp.</p>
+<p>Giả sử: Ba iteration ghi cùng biến current_table thành Customers, Products, Orders. Khi chạy song song, giá trị dùng chung có thể bị ghi đè.</p>
+<p>Ba vòng lặp chạy song song và cùng cập nhật một biến.</p>
+<p>Do đó, một vòng lặp có thể đọc giá trị đã bị vòng lặp khác ghi đè.</p>
+<p>Đây là vấn đề Race Condition.</p>
+<p>Các cách thiết kế an toàn hơn: Sử dụng @item() để lấy tên bảng hiện tại. Truyền giá trị vào Child Pipeline bằng Parameter. Chạy Sequential nếu cần cập nhật chung một biến. Sử dụng cấu trúc Output riêng theo từng lần thực thi. Dùng Append Variable cho bài toán thu thập kết quả vào Array khi phù hợp, nhưng vẫn phải kiểm tra tính an toàn của mô hình chạy song song.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn lấy tên bảng trong vòng lặp: @item(). Muốn truyền giá trị riêng cho từng Child Pipeline: Parameter. Muốn thay đổi trạng thái chung của Pipeline: Variable. Muốn chạy song song nhưng mỗi vòng lặp có trạng thái riêng: tránh dùng chung Set Variable. Không nhầm Variable scope với ForEach iteration scope.</p>
+<p>Bạn cần kiểm tra liên tục xem file đã xuất hiện trong Storage hay chưa. Khi file xuất hiện thì tiếp tục Pipeline. Nếu chưa có file thì đợi 1 phút rồi kiểm tra lại. Nên sử dụng ForEach, Until hay Wait?</p>
+<p>Wait chỉ trì hoãn thực thi. ForEach lặp qua danh sách. Until lặp cho đến khi điều kiện thỏa mãn.</p>
+<p>Until: Tương tự cấu trúc do-until trong lập trình.</p>
+<p>Ví dụ: Until kiểm tra file_exists, chạy Get Metadata và chờ sáu mươi giây giữa các lần kiểm tra cho tới khi điều kiện đúng.</p>
+<p>Pipeline tiếp tục lặp cho đến khi điều kiện trở thành True hoặc gặp giới hạn Timeout.</p>
+<p>Một điểm đáng chú ý: nếu Activity bên trong Until thất bại, Until không tự động dừng ngay chỉ vì lỗi đó; cần thiết kế logic xử lý lỗi phù hợp.</p>
+<p>ForEach: Lặp qua một tập hợp phần tử đã xác định.</p>
+<p>Ví dụ: ForEach duyệt danh sách bảng và copy từng bảng.</p>
+<p>Wait: Dừng một khoảng thời gian cố định trước khi tiếp tục.</p>
+<p>Ví dụ: Wait chỉ dừng sáu mươi giây rồi tiếp tục.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Lặp cho đến khi file xuất hiện: Until. Xử lý lần lượt hoặc song song một danh sách bảng: ForEach. Chờ đúng 60 giây: Wait. Muốn kiểm tra dữ liệu nhiều lần: Until kết hợp Get Metadata hoặc hoạt động kiểm tra phù hợp. Muốn giới hạn thời gian chờ: cấu hình Timeout của Until. Không dùng Wait đơn lẻ để thay thế cơ chế kiểm tra điều kiện.</p>
+<p>Copy Activity có cấu hình Retry = 3, Retry Interval = 30 giây và Timeout = 2 giờ. Activity gặp lỗi kết nối tạm thời ở lần chạy đầu tiên. Nó sẽ được xử lý thế nào?</p>
+<p>Retry và Timeout là hai thiết lập độc lập.</p>
+<p>Retry quy định số lần thử lại khi Activity thất bại.</p>
+<p>Nếu Retry = 3: Lần thực thi ban đầu. Retry lần 1. Retry lần 2. Retry lần 3.</p>
+<p>Tổng cộng tối đa 4 lần thử.</p>
+<p>Retry Interval quy định thời gian chờ giữa các lần thử.</p>
+<p>Timeout giới hạn thời gian thực thi của Activity theo cấu hình.</p>
+<p>Theo tài liệu Fabric Activity Overview: Timeout mặc định: 12 giờ. Timeout tối đa: 7 ngày. Retry mặc định: 1. Retry Interval mặc định: 30 giây.</p>
+<p>Hypertext Transfer Protocol, viết tắt HTTP. Hypertext là siêu văn bản, Transfer là truyền tải, Protocol là giao thức.</p>
+<p>Retry Conditions (Preview) cho phép chỉ định lỗi nào sẽ kích hoạt Retry, ví dụ lỗi HTTP 429.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Muốn thử lại lỗi tạm thời: Retry. Muốn giới hạn thời gian thực thi: Timeout. Muốn chỉ Retry khi gặp lỗi 429: Retry Conditions. Muốn chờ lâu hơn giữa hai lần thử: Retry Interval. Không tăng Retry vô hạn để xử lý lỗi cấu hình hoặc lỗi dữ liệu cố định.</p>
+<p>Một Pipeline truyền thông tin nhạy cảm vào Web Activity. Bạn không muốn các giá trị này xuất hiện trong Monitoring Logs. Có nên mã hóa dữ liệu trước khi truyền để giải quyết vấn đề này không?</p>
+<p>Secure Input và Secure Output kiểm soát việc hiển thị thông tin trong Activity Logs, không phải cơ chế mã hóa dữ liệu toàn diện.</p>
+<p>Trong Activity settings có: Secure Input. Secure Output.</p>
+<p>Khi bật Secure Input, dữ liệu đầu vào của Activity không hiển thị trong Monitoring Logs.</p>
+<p>Khi bật Secure Output, kết quả đầu ra không hiển thị trong Monitoring Logs.</p>
+<p>Điều này giúp tránh để lộ thông tin nhạy cảm như: Access Token. API Key. Thông tin kết nối. Các dữ liệu nhạy cảm được truyền qua Activity.</p>
+<p>Tuy nhiên, hai tùy chọn này không thay thế: Azure Key Vault. Connection credentials. Secret management. Mã hóa dữ liệu. Workspace và Item permissions.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Transport Layer Security, viết tắt TLS. Transport là truyền tải, Layer là tầng, Security là bảo mật. TLS bảo vệ kết nối.</p>
+<p>Muốn ẩn Input khỏi Log: Secure Input. Muốn ẩn Output khỏi Log: Secure Output. Muốn quản lý Secret: Key Vault hoặc Connection phù hợp. Muốn mã hóa dữ liệu khi truyền: sử dụng cơ chế Encryption/TLS tương ứng. Không coi Secure Input/Output là cơ chế bảo vệ mọi bản sao dữ liệu trong toàn hệ thống.</p>
+<p>Uniform Resource Locator, viết tắt URL. Uniform là thống nhất, Resource là tài nguyên, Locator là địa chỉ định vị.</p>
+<p>Pipeline gọi một hệ thống bên ngoài để yêu cầu xử lý dữ liệu. Hệ thống bên ngoài cần thời gian hoàn thành và sẽ gọi lại một Callback URL khi công việc kết thúc. Bạn nên sử dụng Web Activity hay Webhook Activity?</p>
+<p>Cả hai đều liên quan đến việc gọi hệ thống bên ngoài nhưng cơ chế chờ kết quả khác nhau.</p>
+<p>Web Activity: Dùng để gọi một REST endpoint.</p>
+<p>Phù hợp với: Gửi HTTP Request. Gọi API. Nhận HTTP Response. Thực hiện thao tác bên ngoài.</p>
+<p>Webhook Activity: Gọi một endpoint và truyền Callback URL cho hệ thống bên ngoài.</p>
+<p>Pipeline sẽ chờ hệ thống bên ngoài gọi Callback URL để tiếp tục.</p>
+<p>Ví dụ: Webhook Activity gửi yêu cầu tới hệ thống ngoài. Sau khi xử lý xong, hệ thống ngoài gọi Callback URL để Pipeline tiếp tục.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Chỉ cần gọi API và nhận Response: Web Activity. Cần đợi hệ thống bên ngoài xử lý xong rồi Callback: Webhook Activity. Muốn trì hoãn một khoảng thời gian cố định: Wait. Muốn yêu cầu người quản lý phê duyệt: Approval Activity. Không dùng Wait để Polling liên tục nếu hệ thống bên ngoài đã cung cấp Callback phù hợp.</p>

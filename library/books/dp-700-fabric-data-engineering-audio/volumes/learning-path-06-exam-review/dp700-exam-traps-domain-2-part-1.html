@@ -1,0 +1,333 @@
+<p>Thiết kế nạp dữ liệu không chỉ là copy từ nguồn tới đích. Cần chọn chiến lược đồng bộ, bảo toàn lịch sử mô hình chiều và xây dựng luồng streaming có khả năng phục hồi.</p>
+<p>Một bảng Customers có 10 triệu bản ghi. Mỗi ngày chỉ có khoảng 5.000 bản ghi mới hoặc thay đổi. Công ty muốn đồng bộ dữ liệu mỗi ngày và giảm tải cho hệ thống nguồn. Nên sử dụng Full Load hay Incremental Load?</p>
+<p>Full Load và Incremental Load đều có thể đưa dữ liệu từ nguồn sang đích. Khác biệt nằm ở lượng dữ liệu được xử lý mỗi lần chạy.</p>
+<p>Full Load: Mỗi lần chạy sẽ đọc toàn bộ dữ liệu nguồn và nạp vào đích.</p>
+<p>Ví dụ: Ngày 1: 10 triệu dòng. Ngày 2: 10 triệu dòng. Ngày 3: 10 triệu dòng.</p>
+<p>Ngay cả khi chỉ có 5.000 dòng thay đổi, hệ thống vẫn xử lý toàn bộ dữ liệu.</p>
+<p>Phù hợp khi: Bảng nhỏ. Dữ liệu cần đồng bộ hoàn toàn. Không có cột nhận diện thay đổi đáng tin cậy. Muốn xây dựng lại dữ liệu đích từ nguồn.</p>
+<p>Incremental Load: Chỉ lấy dữ liệu mới hoặc thay đổi kể từ lần đồng bộ trước.</p>
+<p>Ví dụ: Ngày 1: 10 triệu dòng. Ngày 2: 5.000 dòng thay đổi. Ngày 3: 3.000 dòng thay đổi.</p>
+<p>Phù hợp với bảng lớn, dữ liệu thay đổi thường xuyên và cần giảm chi phí xử lý.</p>
+<p>Có thể triển khai bằng: Change Data Capture, viết tắt CDC. Change là thay đổi, Data là dữ liệu, Capture là ghi nhận. CDC nhận biết dữ liệu thêm, sửa, xóa khi nguồn hỗ trợ.</p>
+<p>Watermark. Change Data Capture (CDC). Change Tracking hoặc cơ chế nhận diện thay đổi tương đương tùy nguồn. File modification timestamp.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Bảng nhỏ, không có cột nhận diện thay đổi: Full Load có thể đơn giản hơn. Bảng lớn, thay đổi ít: Incremental Load. Cần nhận diện cả Insert, Update và Delete: ưu tiên CDC nếu nguồn hỗ trợ. Chỉ cần Insert và Update: Watermark có thể phù hợp. Muốn đồng bộ toàn bộ dữ liệu định kỳ để sửa sai hoặc đối soát: có thể kết hợp Incremental Load hằng ngày và Full Reconciliation định kỳ.</p>
+<p>Structured Query Language, viết tắt SQL. Structured là có cấu trúc, Query là truy vấn, Language là ngôn ngữ. SQL dùng để truy vấn và thao tác dữ liệu.</p>
+<p>Pipeline có một Copy Activity dùng để chuyển dữ liệu từ SQL Server sang Lakehouse. Lần chạy đầu tiên thành công. Sau đó Developer bấm Rerun Pipeline. Copy Activity có chạy lại không? Nếu chạy lại, dữ liệu có bị trùng không?</p>
+<p>Rerun Pipeline và Incremental Load là hai vấn đề khác nhau. Pipeline không mặc định ghi nhớ rằng một Activity đã chạy thành công trong lần chạy trước để tự động bỏ qua nó khi bạn khởi chạy một lần chạy mới.</p>
+<p>Khi Rerun Pipeline: Pipeline thực hiện một lần chạy mới. Các Activity thuộc phạm vi thực thi của lần chạy mới sẽ được thực hiện lại theo dependency và điều kiện. Copy Activity không mặc định bỏ qua dữ liệu đã sao chép ở lần chạy trước. Khả năng dữ liệu bị trùng phụ thuộc vào phương thức ghi dữ liệu tại đích.</p>
+<p>Identifier, viết tắt ID, nghĩa là mã định danh.</p>
+<p>Ví dụ, nguồn có ba bản ghi: ID 1 tên A, ID 2 tên B, ID 3 tên C. Lần đầu Copy bằng Append tạo ba dòng tương ứng trong đích. Nếu chạy lại toàn bộ Pipeline với cùng dữ liệu và Append, đích có thể có sáu dòng, tức hai bản ghi cho mỗi ID. Trạng thái thành công lần trước không tự ngăn việc ghi trùng.</p>
+<p>Overwrite thay thế dữ liệu đích trong phạm vi được cấu hình rồi ghi lại dữ liệu, phù hợp với Full Load nếu kết quả phải phản ánh nguồn. Append thêm dữ liệu vào đích, phù hợp với nguồn chỉ có bản ghi mới và có cơ chế chống trùng. Merge hoặc Upsert cập nhật bản ghi đã có và thêm bản ghi mới theo khóa.</p>
+<p>Khi chọn chiến lược ghi, Full Load kết hợp Overwrite phù hợp cho thay thế toàn bộ. Incremental Load kết hợp Append phù hợp khi chỉ có dữ liệu mới đã kiểm soát trùng. Nếu có cả Insert và Update thì cân nhắc Incremental Load kết hợp Merge. Không dùng Append cho Full Load lặp lại nếu không có cơ chế chống trùng.</p>
+<p>Muốn chạy lại an toàn sau lỗi, thiết kế Idempotent Loading. Idempotency nghĩa là thực hiện lại cùng một thao tác không làm thay đổi kết quả cuối cùng ngoài ý muốn.</p>
+<p>Cần phân biệt ba cách chạy lại trong Fabric: Rerun entire pipeline chạy toàn bộ và có thể copy lại. Rerun from failed activity bắt đầu từ Activity thất bại; Rerun from selected activity bắt đầu từ Activity được chọn. Ví dụ Lookup và Copy thành công, Stored Procedure thất bại rồi tới Notification. Rerun from failed activity bắt đầu lại từ Stored Procedure, không mặc định chạy Copy. Dù chọn cách nào, cần thiết kế Write Strategy an toàn chống trùng.</p>
+<p>Một nguồn dữ liệu có ba trường hợp: Khách hàng mới được thêm. Khách hàng cũ thay đổi địa chỉ. Khách hàng bị xóa.</p>
+<p>Bạn cần đồng bộ dữ liệu đích sao cho luôn phản ánh đúng trạng thái hiện tại của nguồn. Có thể chỉ sử dụng Append không?</p>
+<p>Append chỉ thêm bản ghi, không tự động xử lý Update và Delete.</p>
+<p>Với Append, Insert là Có; Update là Không tự xử lý; Delete là Không. Với Overwrite, Insert là Nạp lại toàn bộ; Update là Có, thông qua thay thế; Delete là Có, thông qua thay thế. Với Merge/Upsert, Insert là Có; Update là Có; Delete là Cần xử lý riêng hoặc hỗ trợ CDC.</p>
+<p>Merge thường dựa trên một khóa đối chiếu: MERGE đối chiếu dbo.Source và dbo.Target theo CustomerID. Trùng khóa thì cập nhật CustomerName, chưa có thì thêm CustomerID và CustomerName. Chưa có nhánh xóa.</p>
+<p>Đây là ví dụ minh họa Merge cho Insert và Update. Nó chưa xử lý Delete.</p>
+<p>Nếu cần Delete, phải bổ sung logic xóa dựa trên thông tin CDC hoặc một quy tắc xác định bản ghi đã bị xóa.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Slowly Changing Dimension, viết tắt SCD. Slowly là chậm hoặc không liên tục, Changing là thay đổi, Dimension là bảng chiều. SCD quản lý thay đổi thuộc tính dimension và lịch sử.</p>
+<p>Chỉ thêm dữ liệu mới: Append. Thêm và cập nhật theo khóa: Merge. Thay toàn bộ dữ liệu: Overwrite. Muốn đồng bộ Delete: CDC hoặc cơ chế Delete detection. Muốn lưu lịch sử thay đổi thay vì ghi đè: SCD Type 2.</p>
+<p>Một bảng Orders có 20 triệu bản ghi. Mỗi bản ghi có OrderID, CreatedDate và ModifiedDate. Công ty muốn chỉ sao chép các bản ghi mới hoặc thay đổi từ lần chạy trước. Nên chọn cột nào làm Watermark?</p>
+<p>Không phải mọi cột có giá trị duy nhất hoặc tăng dần đều phù hợp làm Watermark.</p>
+<p>Watermark là một giá trị đánh dấu vị trí dữ liệu đã xử lý gần nhất.</p>
+<p>Giả sử lần chạy trước có: LastWatermark lần trước là 23 giờ 59 phút 59 giây ngày 1 tháng 12 năm 2026.</p>
+<p>Lần chạy tiếp theo lấy những bản ghi có: Lần tiếp theo lọc ModifiedDate lớn hơn LastWatermark.</p>
+<p>Nếu một Order cũ được sửa ngày 02/12/2026, ModifiedDate thay đổi và bản ghi đó được đưa vào Incremental Load.</p>
+<p>Trong tình huống này: CreatedDate chỉ thể hiện thời điểm tạo. ModifiedDate thể hiện thời điểm cập nhật gần nhất.</p>
+<p>Do đó, ModifiedDate phù hợp hơn để theo dõi cả Insert và Update.</p>
+<p>Watermark phải có các đặc tính: Giá trị có thể so sánh. Thay đổi khi bản ghi cần được phát hiện thay đổi. Không bị lùi về giá trị cũ. Có độ tin cậy và tính nhất quán phù hợp.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Chỉ theo dõi bản ghi mới: CreatedDate có thể đủ. Theo dõi Insert và Update: ModifiedDate. ID tự tăng nhưng không thay đổi khi Update: không đủ để theo dõi Update. Không có cột đáng tin cậy: cân nhắc CDC. Muốn theo dõi Delete: Watermark thông thường không đủ.</p>
+<p>Một hệ thống sử dụng ModifiedDate làm Watermark. Khách hàng bị xóa khỏi nguồn vào ngày 02/12/2026. Lần chạy tiếp theo có thể phát hiện bản ghi này đã bị xóa không?</p>
+<p>Watermark chỉ phát hiện được những thay đổi mà nó có thể quan sát qua cột Watermark. Khi bản ghi bị xóa vật lý, bản ghi không còn tồn tại để truy vấn.</p>
+<p>Ví dụ nguồn có: CustomerID là 1, Name là A, ModifiedDate là 01/12. CustomerID là 2, Name là B, ModifiedDate là 01/12. CustomerID là 3, Name là C, ModifiedDate là 01/12.</p>
+<p>Ngày 02/12, CustomerID = 2 bị xóa.</p>
+<p>Nếu sử dụng: Điều kiện ModifiedDate lớn hơn LastWatermark chỉ đọc được dòng còn tồn tại tại nguồn.</p>
+<p>thì truy vấn không thể tìm thấy CustomerID = 2 vì dòng đó đã bị xóa.</p>
+<p>Các cách xử lý: CDC: ghi nhận Insert, Update và Delete. Soft Delete: nguồn giữ bản ghi và thay đổi IsDeleted = 1. Periodic Reconciliation: so sánh toàn bộ nguồn và đích theo lịch. Tombstone: ghi lại thông tin bản ghi đã bị xóa.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Chỉ cần Insert/Update: Watermark. Cần Insert/Update/Delete: CDC. Nguồn có cột IsDeleted: có thể dùng Watermark kết hợp Soft Delete. Muốn phát hiện sai lệch toàn bộ dữ liệu: Reconciliation. Không chọn Watermark đơn thuần khi yêu cầu là đồng bộ Delete chính xác.</p>
+<p>Hai hệ thống có đặc điểm: Hệ thống A hỗ trợ CDC nhưng không có cột ModifiedDate đáng tin cậy. Hệ thống B không hỗ trợ CDC nhưng có cột ModifiedDate luôn cập nhật khi Insert hoặc Update.</p>
+<p>Bạn nên chọn phương thức nào?</p>
+<p>CDC và Watermark đều hỗ trợ Incremental Load nhưng dựa trên hai cơ chế phát hiện thay đổi khác nhau.</p>
+<p>Change Data Capture (CDC): CDC đọc Change Feed hoặc các thông tin thay đổi được ghi nhận từ nguồn.</p>
+<p>Có thể nhận diện: Insert. Update. Delete.</p>
+<p>Ưu điểm: Không cần tự thiết kế Watermark Column. Có thể phát hiện Delete. Giảm việc quét toàn bộ bảng nguồn. Phù hợp với nguồn có lượng thay đổi lớn.</p>
+<p>Watermark: So sánh giá trị của một cột giữa lần chạy hiện tại và lần chạy trước.</p>
+<p>Ưu điểm: Dễ triển khai. Không bắt buộc bật CDC ở nguồn. Phù hợp khi nguồn có cột ModifiedDate đáng tin cậy.</p>
+<p>Hạn chế: Không tự phát hiện Delete. Có thể bỏ sót dữ liệu nếu Watermark không đáng tin cậy. Phụ thuộc vào cách nguồn cập nhật cột theo dõi.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Nguồn hỗ trợ CDC, cần Delete: CDC. Không hỗ trợ CDC, có ModifiedDate đáng tin cậy: Watermark. Nguồn có nhiều thay đổi và muốn giảm quét: ưu tiên CDC. Nguồn chỉ cần Insert/Update: Watermark có thể đủ. Không có cột theo dõi thay đổi và không có CDC: phải thiết kế giải pháp khác, chẳng hạn Snapshot Comparison.</p>
+<p>Một Copy Job được cấu hình Incremental Copy. Developer cho rằng phải tự tạo bảng Watermark, Lookup Activity và Stored Procedure để lưu giá trị Watermark như khi triển khai Pipeline Copy Activity. Nhận định này có đúng không?</p>
+<p>Copy Job và Copy Activity trong Pipeline có cách quản lý Incremental State khác nhau.</p>
+<p>Copy Job: Fabric tự quản lý trạng thái của lần chạy thành công gần nhất.</p>
+<p>Với Incremental Copy: Lần đầu thực hiện Full Copy. Những lần tiếp theo lấy dữ liệu mới hoặc thay đổi. Tự lưu trạng thái Watermark hoặc CDC. Khi thất bại, trạng thái không được cập nhật vượt qua lần chạy thành công cuối cùng. Có thể Reset Incremental Copy về Full Copy.</p>
+<p>Pipeline Copy Activity: Khi tự thiết kế Watermark Pattern, bạn thường phải quản lý: Bảng lưu Last Watermark. Lookup lấy Watermark cũ. Lookup lấy Watermark mới. Copy Activity. Cập nhật Watermark sau khi Copy thành công.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Dùng Copy Job Incremental: không cần tự xây dựng toàn bộ Watermark framework. Dùng Pipeline Copy Activity với custom Watermark: cần thiết kế và lưu trạng thái. Muốn tự kiểm soát nhiều bước nghiệp vụ: Pipeline. Muốn cấu hình Incremental Copy đơn giản, được quản lý tự động: Copy Job. Không nhầm Copy Job với Copy Activity.</p>
+<p>Một bảng Orders sử dụng ModifiedDate làm Watermark. Nhiều bản ghi có cùng ModifiedDate. Một bản ghi mới được thêm sau lần chạy trước nhưng có cùng timestamp với giá trị Watermark cuối cùng. Pipeline có chắc chắn lấy được bản ghi này không?</p>
+<p>Watermark cần tăng theo thay đổi. Nếu chỉ sử dụng điều kiện lớn hơn (&gt;), những bản ghi mới có giá trị bằng Watermark cuối cùng có thể bị bỏ sót.</p>
+<p>Giả sử lần chạy trước đã xử lý: OrderID là 100, ModifiedDate là 10:00:00. OrderID là 101, ModifiedDate là 10:00:00. OrderID là 102, ModifiedDate là 10:00:05.</p>
+<p>Watermark cuối cùng là 10:00:05.</p>
+<p>Lần chạy tiếp theo sử dụng: Nếu lọc ModifiedDate lớn hơn 10 giờ 00 phút 05 giây thì dòng có đúng timestamp này sẽ bị bỏ qua.</p>
+<p>Nếu một bản ghi mới được ghi nhận với ModifiedDate = 10:00:05, nó sẽ không được lấy.</p>
+<p>Có một số cách thiết kế: Sử dụng cột ROWVERSION hoặc một giá trị tăng dần đáng tin cậy nếu nguồn hỗ trợ. Sử dụng tổ hợp Watermark gồm timestamp và khóa duy nhất khi tự thiết kế Pipeline. Sử dụng Overlap Window: đọc lùi một khoảng thời gian và loại trùng bằng Business Key. Sử dụng CDC nếu nguồn hỗ trợ.</p>
+<p>Lưu ý: Copy Job có danh sách kiểu dữ liệu Watermark được hỗ trợ. Không phải mọi cột đều có thể chọn làm Watermark.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Timestamp có thể trùng: không mặc định an toàn nếu chỉ dùng &gt;. ID tự tăng nhưng không đổi khi Update: không đủ để phát hiện Update. Muốn phát hiện thay đổi chính xác hơn: CDC. Muốn xử lý dữ liệu đến muộn: cần thiết kế Overlap hoặc Late-arriving Data Handling. Không dùng MAX(ModifiedDate) một cách máy móc nếu độ chính xác timestamp của nguồn không đủ.</p>
+<p>Một bảng Customers có cột ModifiedDate, nhưng một số bản ghi có giá trị NULL. Copy Job sử dụng Watermark-based Incremental Copy. Những bản ghi NULL có được tự động lấy trong các lần chạy tiếp theo không?</p>
+<p>NULL không thể tham gia phép so sánh Watermark thông thường.</p>
+<p>Giả sử Watermark hiện tại: LastWatermark là ngày 1 tháng 12 năm 2026.</p>
+<p>Điều kiện Incremental Load: Điều kiện ModifiedDate lớn hơn ngày này không lấy được dòng NULL.</p>
+<p>Một bản ghi có ModifiedDate = NULL không thỏa mãn điều kiện.</p>
+<p>Theo tài liệu Copy Job: Trong Initial Full Load, có thể cấu hình cách xử lý NULL ở mục Null handling for incremental column. Có thể chọn Skip null rows. Hoặc Include null rows (full loads only). Trong các lần Incremental Load tiếp theo, bản ghi có Watermark NULL bị loại khỏi quá trình so sánh.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>NULL trong Initial Load: có thể cấu hình Include hoặc Skip. NULL trong Subsequent Load: không được tự động lấy. Muốn theo dõi những bản ghi không có ModifiedDate: cần bổ sung logic xử lý hoặc thay đổi thiết kế Watermark. Không mặc định NULL được xem là ngày nhỏ nhất hoặc tự động chuyển thành giá trị hiện tại.</p>
+<p>Pipeline có các bước: Lookup Watermark cũ. Lookup Watermark mới. Copy dữ liệu. Update Watermark.</p>
+<p>Developer muốn tối ưu bằng cách cập nhật Watermark mới ngay sau bước 2, trước khi Copy dữ liệu. Đây có phải thiết kế tốt không?</p>
+<p>Nếu Copy thất bại nhưng Watermark đã được cập nhật, lần chạy tiếp theo có thể bỏ qua những bản ghi chưa được sao chép.</p>
+<p>Ví dụ: Mốc cũ là 100, mốc mới là 200.</p>
+<p>Pipeline cập nhật LastWatermark thành 200 trước khi Copy.</p>
+<p>Sau đó Copy thất bại ở bản ghi 150.</p>
+<p>Lần chạy tiếp theo sử dụng: Nếu mốc đã đổi, lần sau chỉ đọc ID lớn hơn 200.</p>
+<p>Các bản ghi 101–200 có thể bị bỏ sót vĩnh viễn.</p>
+<p>Quy trình an toàn hơn: Trình tự an toàn là lấy mốc cũ, lấy mốc mới, copy dữ liệu, rồi chỉ cập nhật mốc khi copy thành công.</p>
+<p>Nếu Copy thất bại, giữ nguyên Watermark cũ để có thể xử lý lại.</p>
+<p>Đây là lý do Watermark phải được quản lý theo trạng thái hoàn thành của quá trình nạp dữ liệu, không phải chỉ theo thời điểm bắt đầu.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Extract, Transform và Load, viết tắt ETL. Extract là trích xuất, Transform là chuyển đổi, Load là nạp. Đây là quy trình lấy, xử lý rồi nạp dữ liệu.</p>
+<p>Cập nhật Watermark trước Copy: nguy cơ mất dữ liệu. Cập nhật sau Copy thành công: đúng trình tự. Copy thất bại: không cập nhật trạng thái thành công. Muốn tránh dữ liệu trùng khi Rerun: cần Idempotent Write. Muốn theo dõi từng lần ETL: ghi Run ID, Start/End Time, Status và Row Counts.</p>
+<p>Một nhân viên chuyển từ phòng Sales sang phòng Finance. Công ty có hai yêu cầu: Báo cáo chỉ cần biết phòng ban hiện tại. Báo cáo phải biết nhân viên thuộc phòng ban nào tại thời điểm từng giao dịch trong quá khứ.</p>
+<p>Có thể sử dụng cùng một cách cập nhật Dimension cho cả hai trường hợp không?</p>
+<p>SCD Type 1 và Type 2 khác nhau ở việc có bảo toàn lịch sử thay đổi hay không.</p>
+<p>SCD Type 1 – Overwrite</p>
+<p>Ghi đè giá trị cũ bằng giá trị mới.</p>
+<p>Trước: EmployeeID là E001, Department là Sales.</p>
+<p>Sau: EmployeeID là E001, Department là Finance.</p>
+<p>Không còn lịch sử Sales trong Dimension.</p>
+<p>Dùng khi: Chỉ cần trạng thái hiện tại. Sửa lỗi dữ liệu. Không cần phân tích lịch sử thay đổi.</p>
+<p>SCD Type 2 – Historical Tracking</p>
+<p>Không ghi đè bản ghi cũ. Thay vào đó: Đánh dấu phiên bản cũ hết hiệu lực. Thêm một bản ghi mới. Cấp Surrogate Key mới. Lưu thời gian hiệu lực. Đánh dấu phiên bản hiện tại.</p>
+<p>Ví dụ: Surrogate Key, viết tắt SK. Surrogate là thay thế, Key là khóa. Đây là khóa thay thế cho bản ghi dimension.</p>
+<p>SK là 101, EmployeeID là E001, Department là Sales, IsCurrent là 0. SK là 205, EmployeeID là E001, Department là Finance, IsCurrent là 1.</p>
+<p>Cả hai phiên bản đều được giữ lại.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Chỉ cần thông tin mới nhất: Type 1. Cần lịch sử theo thời gian: Type 2. Sửa lỗi chính tả tên khách hàng: Type 1 thường phù hợp. Cần biết doanh thu lịch sử theo vùng bán hàng cũ: Type 2. Không chọn Type 1 nếu yêu cầu bắt buộc bảo toàn lịch sử.</p>
+<p>CustomerID = C001 đổi địa chỉ từ Hà Nội sang TP.HCM. Dimension sử dụng SCD Type 2. Fact Sales có các giao dịch trước và sau thời điểm đổi địa chỉ. Các giao dịch này nên tham chiếu cùng một Customer Key hay hai Customer Key?</p>
+<p>Business Key không thay đổi nhưng Surrogate Key phải thay đổi theo từng phiên bản Dimension.</p>
+<p>Giả sử: Customer_SK là 100, CustomerID là C001, City là Hà Nội, ValidFrom là 01/01, ValidTo là 30/06, IsCurrent là 0. Customer_SK là 200, CustomerID là C001, City là TP.HCM, ValidFrom là 01/07, ValidTo là NULL, IsCurrent là 1.</p>
+<p>Các giao dịch: OrderID là O001, OrderDate là 15/03, Customer_SK là 100. OrderID là O002, OrderDate là 15/08, Customer_SK là 200.</p>
+<p>Nhờ đó, báo cáo có thể phân tích: Giao dịch trước 01/07 theo Hà Nội. Giao dịch sau 01/07 theo TP.HCM.</p>
+<p>Khi nạp Fact, cần tìm phiên bản Dimension có khoảng thời gian hiệu lực phù hợp với thời điểm giao dịch.</p>
+<p>Đây là lý do SCD Type 2 cần Surrogate Key. Nếu chỉ sử dụng CustomerID làm khóa duy nhất thì không thể phân biệt hai phiên bản.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Natural Key: C001, giữ nguyên giữa các phiên bản. Surrogate Key: 100 và 200, khác nhau. SCD Type 2: tạo phiên bản mới. Fact lịch sử: liên kết với phiên bản Dimension tương ứng thời điểm nghiệp vụ. Fact mới: sử dụng phiên bản hiện hành khi giao dịch diễn ra trong thời gian hiện hành. Không lấy phiên bản hiện tại cho toàn bộ Fact lịch sử nếu muốn bảo toàn ngữ cảnh lịch sử.</p>
+<p>Công ty chỉ muốn lưu phòng ban hiện tại và phòng ban ngay trước đó của mỗi nhân viên. Không cần lưu toàn bộ lịch sử chuyển phòng ban. Nên sử dụng SCD Type 1, Type 2 hay Type 3?</p>
+<p>Type 3 vẫn lưu một phần lịch sử, nhưng không tạo một bản ghi mới cho mỗi lần thay đổi như Type 2.</p>
+<p>Ví dụ: EmployeeID là E001, CurrentDepartment là Finance, PreviousDepartment là Sales.</p>
+<p>Human Resources, viết tắt HR. Human là con người, Resources là nguồn lực. HR là bộ phận nhân sự.</p>
+<p>Khi E001 chuyển từ Finance sang HR: EmployeeID là E001, CurrentDepartment là HR, PreviousDepartment là Finance.</p>
+<p>Type 3 chỉ lưu một lượng lịch sử giới hạn thông qua các cột bổ sung.</p>
+<p>So sánh: Type 1: chỉ lưu hiện tại. Type 2: lưu toàn bộ phiên bản theo thời gian. Type 3: lưu một phần lịch sử, ví dụ giá trị trước đó.</p>
+<p>Type 3 ít phổ biến hơn trong các giải pháp phân tích hiện đại vì khó mở rộng và mô hình hóa trong Semantic Model.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Không cần lịch sử: Type 1. Cần toàn bộ lịch sử: Type 2. Chỉ cần giá trị hiện tại và giá trị trước đó: Type 3. Không nên chọn Type 3 nếu cần phân tích theo nhiều giai đoạn lịch sử.</p>
+<p>Một Customer đã bị xóa khỏi hệ thống nguồn. Warehouse có nhiều Fact Sales tham chiếu Customer này. Bạn có nên xóa luôn bản ghi Customer trong Dimension không?</p>
+<p>Xóa Dimension có thể làm mất khả năng giải thích các giao dịch lịch sử.</p>
+<p>Giả sử: DimCustomer có CustomerID C001 và Customer_SK bằng 100.</p>
+<p>Fact Sales: FactSales tham chiếu Customer_SK 100, doanh thu 5 triệu.</p>
+<p>Nếu xóa Customer_SK = 100, các Fact cũ không còn Dimension tương ứng.</p>
+<p>Cách xử lý phù hợp thường là Soft Delete: Có thể đánh dấu IsDeleted của C001 là TRUE thay vì xóa vật lý.</p>
+<p>Bản ghi vẫn được giữ lại, nhưng được đánh dấu không còn hoạt động.</p>
+<p>Semantic Model hoặc truy vấn báo cáo có thể lọc những bản ghi Soft Delete khi cần.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Nguồn xóa khách hàng: Soft Delete. Dimension được tạo nhầm và chưa có Fact liên quan: có thể xem xét xóa vật lý. Muốn bảo toàn lịch sử giao dịch: không xóa Dimension đang được tham chiếu. Muốn ẩn khách hàng đã xóa khỏi danh sách hiện hành: lọc IsDeleted. Không đồng bộ Delete từ nguồn thành DELETE vật lý một cách máy móc.</p>
+<p>Customer Relationship Management, viết tắt CRM. Customer là khách hàng, Relationship là quan hệ, Management là quản lý. CRM quản lý khách hàng và tương tác.</p>
+<p>Công ty hợp nhất dữ liệu khách hàng từ hai hệ thống CRM. Cả hai hệ thống đều có CustomerID = 1001, nhưng thực tế đây là hai khách hàng khác nhau. Có nên dùng CustomerID làm Primary Key của Dimension không?</p>
+<p>Natural Key chỉ có ý nghĩa trong phạm vi nguồn dữ liệu hoặc nghiệp vụ xác định. Khi hợp nhất nhiều nguồn, giá trị Natural Key có thể bị trùng.</p>
+<p>Natural Key / Business Key: Là khóa có ý nghĩa trong hệ thống nguồn.</p>
+<p>Ví dụ: Hai hệ thống CRM_A và CRM_B có cùng CustomerID 1001, nên cần xác định cả hệ thống nguồn.</p>
+<p>Hai giá trị giống nhau nhưng không cùng một khách hàng.</p>
+<p>Surrogate Key: Là khóa do Data Warehouse tạo ra để định danh duy nhất từng thành viên Dimension.</p>
+<p>Ví dụ: Customer_SK là 1, SourceSystem là CRM_A, CustomerID là 1001. Customer_SK là 2, SourceSystem là CRM_B, CustomerID là 1001.</p>
+<p>Surrogate Key giúp: Tránh xung đột khóa giữa nhiều nguồn. Hỗ trợ SCD Type 2. Tách biệt cấu trúc Warehouse khỏi khóa của hệ thống nguồn. Giảm độ rộng khóa trong Fact.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Khóa định danh trong nguồn: Natural Key. Khóa định danh trong Warehouse: Surrogate Key. Hợp nhất nhiều nguồn: ưu tiên Surrogate Key. Theo dõi lịch sử: Surrogate Key kết hợp SCD Type 2. Không mặc định CustomerID từ nhiều hệ thống là duy nhất toàn doanh nghiệp.</p>
+<p>Một Dimension có 5 triệu bản ghi và sử dụng Surrogate Key tự tăng. Developer muốn đơn giản hóa ETL bằng cách TRUNCATE TABLE rồi nạp lại toàn bộ dữ liệu mỗi ngày. Đây có phải phương pháp an toàn không?</p>
+<p>Truncate làm mất các Surrogate Key hiện có. Khi tạo lại Dimension, các Fact đã tham chiếu những khóa cũ có thể không còn liên kết đúng.</p>
+<p>Ví dụ trước khi Truncate: Customer_SK là 100, CustomerID là C001. Customer_SK là 200, CustomerID là C002.</p>
+<p>Fact: OrderID là O001, Customer_SK là 100. OrderID là O002, Customer_SK là 200.</p>
+<p>Sau khi Truncate và Reload: Customer_SK là 100, CustomerID là C003. Customer_SK là 200, CustomerID là C001.</p>
+<p>Fact O001 giờ tham chiếu nhầm Customer C003.</p>
+<p>Đây là vấn đề nghiêm trọng về Referential Integrity.</p>
+<p>Đặc biệt, với SCD Type 2, việc Truncate còn có thể khiến bạn mất lịch sử phiên bản và không thể tái tạo đầy đủ lịch sử nếu nguồn không cung cấp dữ liệu quá khứ.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Dimension có Surrogate Key được Fact tham chiếu: tránh Truncate/Reload. Dimension nhỏ, không có quan hệ lịch sử: có thể đánh giá Full Reload tùy thiết kế. Dimension lớn: ưu tiên Incremental Upsert. Dimension Type 2: giữ các phiên bản lịch sử. Muốn sửa dữ liệu sai: xử lý Update hoặc quy trình tái đồng bộ có kiểm soát.</p>
+<p>Một Pipeline thực hiện ba bước: Load dữ liệu vào Staging. Load Fact Sales. Load Dimension Customer và Product.</p>
+<p>Thứ tự này có phù hợp không?</p>
+<p>Fact thường tham chiếu Surrogate Key của Dimension. Nếu Dimension chưa được xử lý, quá trình Lookup khóa có thể thất bại hoặc phải sử dụng Unknown Member.</p>
+<p>Thứ tự ETL thông thường: Luồng xử lý từ Source vào Staging, xử lý Dimensions rồi Facts, Post-processing và refresh Semantic Model.</p>
+<p>Giải thích: Staging: chuẩn bị dữ liệu nguồn. Dimensions: đồng bộ các thành viên mới và cập nhật thay đổi. Facts: lấy Surrogate Key tương ứng từ Dimension rồi nạp dữ liệu nghiệp vụ. Post-processing: ghi Audit, thông báo và Refresh Semantic Model.</p>
+<p>Nếu các Dimension phụ thuộc lẫn nhau, cần xử lý theo thứ tự dependency.</p>
+<p>Ví dụ: Nếu DimCustomer phụ thuộc DimGeography thì nạp DimGeography trước, rồi DimCustomer, cuối cùng FactSales.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Business Intelligence, viết tắt BI. Business là nghiệp vụ, Intelligence là khả năng phân tích và khai thác thông tin. Power BI là tên sản phẩm phân tích dữ liệu của Microsoft.</p>
+<p>Dimension chưa có thành viên mới: Fact Lookup có thể thất bại. Dimension có quan hệ phụ thuộc: nạp theo thứ tự dependency. Fact chỉ được nạp khi Dimension đã sẵn sàng. Muốn Refresh Power BI: thực hiện sau khi các bảng liên quan hoàn tất. Không refresh Semantic Model trước khi dữ liệu đích đã được cập nhật.</p>
+<p>Công ty muốn phân tích doanh thu theo sản phẩm, khách hàng, ngày và từng dòng đơn hàng. Developer tạo Fact Sales với một dòng cho mỗi Order thay vì mỗi Order Line. Có chắc chắn đáp ứng được yêu cầu không?</p>
+<p>Grain quyết định mức độ chi tiết của mỗi bản ghi Fact. Nếu chọn Grain quá cao, không thể tự động khôi phục các chi tiết đã bị gộp.</p>
+<p>Grain trả lời câu hỏi: Một dòng trong Fact đại diện cho điều gì?</p>
+<p>Ví dụ: Một dòng cho mỗi Order. Một dòng cho mỗi Order Line. Một dòng cho mỗi sản phẩm mỗi ngày. Một dòng cho mỗi khách hàng mỗi tháng.</p>
+<p>Nếu chọn Order Grain, bạn có thể biết tổng giá trị đơn hàng nhưng không nhất thiết biết chính xác từng sản phẩm trong đơn.</p>
+<p>Nếu chọn Order Line Grain: OrderID là O001, ProductID là P001, Quantity là 2, Revenue là 200. OrderID là O001, ProductID là P002, Quantity là 1, Revenue là 300. OrderID là O002, ProductID là P001, Quantity là 5, Revenue là 500.</p>
+<p>Có thể tổng hợp lên cấp Order, Product, Customer hoặc Date.</p>
+<p>Ngược lại, nếu chỉ lưu tổng giá trị Order thì không thể phân bổ chính xác doanh thu xuống từng Product nếu không có dữ liệu nguồn bổ sung.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn phân tích chi tiết giao dịch: Transaction Grain. Muốn báo cáo số dư cuối ngày: Periodic Snapshot. Muốn theo dõi tiến độ của một quy trình: Accumulating Snapshot. Muốn Drill Down từ tháng xuống ngày: cần lưu dữ liệu ở Grain đủ chi tiết. Không chọn Grain chỉ dựa trên dung lượng dữ liệu mà bỏ qua nhu cầu phân tích.</p>
+<p>Có ba yêu cầu: Lưu từng giao dịch bán hàng. Lưu số dư tồn kho cuối mỗi ngày. Theo dõi một đơn hàng qua các giai đoạn Created, Approved, Shipped và Delivered.</p>
+<p>Bạn nên chọn loại Fact Table nào?</p>
+<p>Cả ba đều lưu dữ liệu nghiệp vụ, nhưng cách ghi nhận và cập nhật dữ liệu khác nhau.</p>
+<p>Transaction Fact Table: Mỗi dòng đại diện cho một giao dịch hoặc sự kiện.</p>
+<p>Ví dụ: Transaction fact ghi OrderID, ProductID, Quantity và Revenue.</p>
+<p>Đặc điểm: Grain chi tiết. Thường Insert một lần. Dữ liệu được xem là hoàn chỉnh khi nạp. Các Measure thường Additive.</p>
+<p>Periodic Snapshot Fact Table: Lưu trạng thái tại các thời điểm hoặc khoảng thời gian xác định.</p>
+<p>Ví dụ: Periodic snapshot ghi ngày, ProductID và StockBalance.</p>
+<p>Mỗi ngày lưu một bản ghi số dư tồn kho.</p>
+<p>Đặc điểm: Phục vụ phân tích xu hướng. Có thể tổng hợp theo sản phẩm hoặc thời gian. Measure thường Semi-additive.</p>
+<p>Accumulating Snapshot Fact Table: Theo dõi tiến độ của một quy trình có các mốc xác định.</p>
+<p>Ví dụ: Accumulating snapshot ghi OrderID cùng các mốc CreatedDate, ApprovedDate, ShippedDate, DeliveredDate.</p>
+<p>Một dòng được tạo khi quy trình bắt đầu và cập nhật khi đạt các mốc tiếp theo.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Giao dịch bán hàng: Transaction. Tồn kho cuối ngày: Periodic Snapshot. Quy trình phê duyệt đơn hàng: Accumulating Snapshot. Muốn đo thời gian giữa các mốc: Accumulating Snapshot. Muốn theo dõi biến động số dư theo ngày: Periodic Snapshot.</p>
+<p>Một Fact Sales cần được nạp ngay, nhưng Customer tương ứng chưa tồn tại trong Dimension Customer. Bạn có nên bỏ qua giao dịch đó cho đến khi Customer được đồng bộ không?</p>
+<p>Không phải lúc nào thiếu Dimension Member cũng đồng nghĩa phải bỏ Fact. Data Warehouse cần có cách xử lý dữ liệu chưa xác định để không làm mất giao dịch.</p>
+<p>Có thể tạo những Special Dimension Members: 0: Missing – Không có dữ liệu. -1: Unknown – Không xác định được thành viên. -2: N/A – Không áp dụng. -3: Error – Lỗi dữ liệu.</p>
+<p>Ví dụ: Fact Sales có CustomerID = C999 nhưng Dimension chưa tìm thấy C999.</p>
+<p>Thay vì bỏ giao dịch, Fact có thể được nạp với: Ví dụ dùng Customer_SK bằng âm một cho Unknown Dimension Member.</p>
+<p>Khi Dimension được đồng bộ sau đó, quy trình xử lý có thể cập nhật Fact để thay thế khóa Unknown bằng khóa thực tế.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Thiếu thông tin Dimension nhưng Fact hợp lệ: sử dụng Unknown Member. Không có Dimension áp dụng: N/A. Không có dữ liệu nguồn: Missing. Dữ liệu không hợp lệ: Error. Muốn bảo toàn Fact: không tự động loại bỏ giao dịch chỉ vì Dimension Lookup thất bại.</p>
+<p>Một giao dịch bán hàng xuất hiện trước khi thông tin đầy đủ của khách hàng được gửi đến Data Warehouse. Tuy nhiên, CustomerID đã tồn tại và hợp lệ. Bạn muốn nạp Fact ngay, sau đó bổ sung thông tin khách hàng khi có dữ liệu. Nên tạo Unknown Member hay Inferred Member?</p>
+<p>Unknown Member và Inferred Member đều giải quyết tình huống thiếu dữ liệu Dimension, nhưng bản chất khác nhau.</p>
+<p>Unknown Member: Dùng khi không xác định được Dimension Member tương ứng.</p>
+<p>Ví dụ: Unknown member dùng Customer_SK âm một và CustomerID NULL.</p>
+<p>Inferred Member: Dùng khi đã biết Natural Key hợp lệ nhưng chưa có đầy đủ thuộc tính Dimension.</p>
+<p>Ví dụ: Inferred member của C999 có khóa riêng bằng 100, tên và thành phố tạm Unknown, IsInferredMember bằng TRUE.</p>
+<p>Khi thông tin đầy đủ đến: Customer_SK là 100, CustomerID là C999, CustomerName là Nguyễn Văn A, City là Hà Nội, IsInferredMember là FALSE.</p>
+<p>Không tạo một Customer mới với Surrogate Key khác. Cần cập nhật bản ghi Inferred Member hiện có và chuyển IsInferredMember thành FALSE.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Không biết Customer là ai: Unknown Member. Biết CustomerID nhưng chưa có thông tin chi tiết: Inferred Member. Fact đến trước Dimension: có thể tạo Inferred Member. Dimension details đến sau: cập nhật Inferred Member. Không xử lý Late-arriving Dimension bằng cách tạo bản ghi trùng lặp không kiểm soát.</p>
+<p>Một Order đã được nạp vào Fact Sales. Sau đó hệ thống nguồn thay đổi trạng thái Order từ Open sang Canceled. Bạn có nên xóa dòng Fact tương ứng không?</p>
+<p>Hủy giao dịch nghiệp vụ không nhất thiết đồng nghĩa với xóa sự kiện đã xảy ra.</p>
+<p>Ví dụ: Trước:</p>
+<p>OrderID là O001, Quantity là 10, Status là Open.</p>
+<p>Sau: OrderID là O001, Quantity là 10, Status là Canceled.</p>
+<p>Nếu xóa Fact O001, báo cáo có thể mất thông tin rằng đơn hàng đã từng được tạo và sau đó bị hủy.</p>
+<p>Có thể xử lý bằng: Update Status. Soft Delete nếu nghiệp vụ yêu cầu loại bỏ bản ghi khỏi kết quả hiện hành. Lưu thêm thời điểm hủy. Duy trì Audit History nếu cần phân tích lịch sử.</p>
+<p>Tương tự, nếu số lượng đơn hàng thay đổi từ 10 xuống 8, có thể cần cập nhật Measure tương ứng thay vì xóa rồi tạo lại toàn bộ bảng.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Order chuyển Open, sau đó Canceled: thường Update trạng thái. Order bị sửa Quantity: Update Measure. Muốn giữ lịch sử giao dịch: Soft Delete hoặc mô hình lịch sử phù hợp. Muốn xác định bản ghi Fact cần sửa: lưu các Business Attributes như OrderID và OrderLineNo. Không xóa Fact vật lý chỉ vì trạng thái nghiệp vụ thay đổi.</p>
+<p>Internet of Things, viết tắt IoT. Internet là mạng kết nối, Things là thiết bị hoặc vật thể. IoT kết nối thiết bị tạo dữ liệu sự kiện.</p>
+<p>Một nhà máy có 5.000 cảm biến IoT liên tục gửi nhiệt độ, áp suất và trạng thái máy móc. Công ty muốn nhận dữ liệu gần thời gian thực, lọc dữ liệu bất thường và ghi kết quả vào Fabric. Nên sử dụng Eventstream hay Spark Structured Streaming?</p>
+<p>Cả hai đều xử lý Streaming Data nhưng mức độ lập trình, kiến trúc và khả năng biến đổi khác nhau.</p>
+<p>Eventstream: Phù hợp khi cần xây dựng luồng dữ liệu trực quan, ít code.</p>
+<p>Quy trình: IoT Hub đưa dữ liệu tới Eventstream để lọc, tổng hợp hoặc biến đổi, rồi ghi vào Eventhouse hoặc Lakehouse.</p>
+<p>Đặc điểm: Có giao diện kéo thả. Hỗ trợ nhiều Source Connector. Có thể lọc, đổi tên trường, tổng hợp dữ liệu. Có thể chia luồng ra nhiều Destination. Có thể kết nối với Activator để phát hiện điều kiện và kích hoạt hành động.</p>
+<p>Spark Structured Streaming: Phù hợp khi cần xử lý dữ liệu bằng code.</p>
+<p>Ví dụ: PySpark. Complex transformations. Stateful aggregation. Deduplication. Stream-stream joins. Xử lý dữ liệu theo logic tùy chỉnh.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn Low-code ingestion và routing: Eventstream. Muốn xử lý phức tạp bằng PySpark: Structured Streaming. Muốn lọc và tổng hợp đơn giản trên giao diện: Eventstream. Muốn xử lý Stateful Streaming: Structured Streaming. Muốn đưa sự kiện vào Eventhouse: Eventstream hoặc các cơ chế ingestion khác phù hợp. Không chọn Spark chỉ vì dữ liệu có tốc độ cao; phải xét độ phức tạp xử lý và độ trễ yêu cầu.</p>
+<p>Một Eventstream nhận dữ liệu từ Azure Event Hubs và đã xử lý thành công các sự kiện. Bạn muốn giữ dữ liệu này trong 3 năm để phục vụ phân tích lịch sử. Chỉ cần tạo Eventstream là đủ không?</p>
+<p>Eventstream có nhiệm vụ tiếp nhận, xử lý và định tuyến sự kiện. Không nên nhầm nó với hệ thống lưu trữ dữ liệu lâu dài.</p>
+<p>Eventstream không phải nơi lưu trữ dữ liệu lâu dài. Nó chuyển dữ liệu đến Destination được cấu hình.</p>
+<p>Hai lựa chọn quan trọng: Eventhouse</p>
+<p>Phù hợp với: Kusto Query Language, viết tắt KQL. Kusto là tên công nghệ, Query là truy vấn, Language là ngôn ngữ. KQL dùng truy vấn sự kiện trong Eventhouse.</p>
+<p>Dữ liệu thời gian thực. Truy vấn KQL. Phân tích chuỗi thời gian. Dữ liệu telemetry. Phân tích sự kiện với độ trễ thấp.</p>
+<p>Lakehouse: Phù hợp với: Lưu trữ Delta Tables. Phân tích lịch sử. Kết hợp dữ liệu Batch và Streaming. Xử lý bằng Spark và SQL Analytics Endpoint.</p>
+<p>Có thể thiết kế: Azure Event Hubs đưa dữ liệu vào Eventstream. Nhánh Eventhouse phục vụ truy vấn KQL và dashboard thời gian thực; nhánh Lakehouse phục vụ Spark, SQL và phân tích lịch sử bằng Power BI.</p>
+<p>Một Eventstream có thể định tuyến đến nhiều Destination cùng lúc.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn lưu dữ liệu phân tích lâu dài: Lakehouse hoặc Eventhouse. Muốn truy vấn KQL: Eventhouse. Muốn lưu Delta Table: Lakehouse. Muốn xử lý và định tuyến sự kiện: Eventstream. Không xem Eventstream như một Data Lake thay thế OneLake.</p>
+<p>Một ứng dụng xử lý dữ liệu IoT có hai yêu cầu: Hệ thống A chấp nhận độ trễ vài giây và cần xử lý lượng dữ liệu lớn. Hệ thống B yêu cầu xử lý với độ trễ cực thấp.</p>
+<p>Bạn nên sử dụng Micro-batch hay Real-time Mode trong Spark Structured Streaming?</p>
+<p>Spark Structured Streaming có nhiều Execution Models. Không phải lúc nào Real-time Mode cũng tốt hơn Micro-batch.</p>
+<p>Micro-batch Mode: Spark chia dữ liệu đến thành các Batch nhỏ.</p>
+<p>Ví dụ: Micro-batch xử lý rồi commit từng batch, lần lượt batch một, hai và ba.</p>
+<p>Ưu điểm: Phù hợp với nhiều kịch bản Streaming phổ biến. Hỗ trợ Aggregation. Hỗ trợ ghi Delta. Có cơ chế khôi phục qua Checkpoint. Phù hợp với throughput và độ tin cậy.</p>
+<p>Real-time Mode: Xử lý các bản ghi bằng những Streaming Tasks chạy liên tục, hướng đến độ trễ cực thấp.</p>
+<p>Phù hợp khi: Độ trễ là yếu tố quan trọng nhất. Cần phản ứng nhanh với sự kiện. Workload đáp ứng các điều kiện Runtime được hỗ trợ.</p>
+<p>Real-time Mode yêu cầu Fabric Runtime 2.0 trở lên.</p>
+<p>Microsoft khuyến nghị bắt đầu với Micro-batch mặc định nếu workload không có yêu cầu độ trễ nghiêm ngặt.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Chấp nhận độ trễ vài giây: Micro-batch. Cần độ trễ cực thấp: Real-time Mode. Muốn xử lý ổn định và ghi Delta: Micro-batch là lựa chọn mặc định tốt. Không chọn Real-time Mode chỉ vì tên gọi có vẻ nhanh hơn. Phải kiểm tra Runtime và các giới hạn tương thích trước khi sử dụng.</p>
+<p>Một Spark Structured Streaming Job đang đọc dữ liệu từ Kafka và ghi vào Delta Lake. Job bị dừng đột ngột rồi khởi động lại. Bạn muốn tiếp tục xử lý từ vị trí đã hoàn thành mà không phải đọc lại toàn bộ dữ liệu. Nên sử dụng cơ chế nào?</p>
+<p>Checkpoint không chỉ là nơi lưu trạng thái tạm. Nó lưu tiến độ xử lý và thông tin cần thiết để khôi phục Streaming Query.</p>
+<p>Checkpoint lưu: Query progress. Source offsets. Metadata. Stateful operation information. Aggregation state.</p>
+<p>Ví dụ: Structured Streaming ghi streaming_df theo định dạng Delta, chế độ Append vào bronze_orders, dùng checkpointLocation Files/checkpoints/orders; awaitTermination chờ tiến trình streaming.</p>
+<p>Khi Job khởi động lại với cùng Checkpoint tương thích, Spark có thể tiếp tục từ tiến độ đã Commit thay vì bắt đầu lại từ đầu.</p>
+<p>Exactly-once Processing: Không phải mọi Streaming Sink đều bảo đảm Exactly-once.</p>
+<p>Theo tài liệu Microsoft: Delta: Exactly-once. File: Exactly-once. Kafka: At-least-once. foreach: At-least-once.</p>
+<p>Điều kiện quan trọng: Source phải có khả năng Replay. Checkpoint phải được lưu ở nơi bền vững. Sink phải hỗ trợ Transactional hoặc Idempotent Writes. Logic xử lý phải tương thích với cơ chế Recovery.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn khôi phục tiến độ sau khi Job dừng: Checkpoint. Muốn tránh xử lý trùng với Delta: Checkpoint + Delta Sink. Muốn ghi vào Kafka: phải thiết kế Idempotent Consumer/Producer phù hợp vì có thể nhận lại dữ liệu. Mỗi Streaming Query: sử dụng Checkpoint riêng. Không dùng chung Checkpoint cho các Query Definition khác nhau. Không lưu Checkpoint trên ổ đĩa tạm của Driver nếu cần khôi phục sau khi Spark Application kết thúc.</p>
+<p>Một Pipeline cần xử lý các file mới trong Lakehouse mỗi 30 phút. Bạn muốn giữ nguyên logic Spark Structured Streaming, nhưng không muốn duy trì Spark Job chạy liên tục. Có phải phải chuyển sang Batch Processing hoàn toàn không?</p>
+<p>Structured Streaming không chỉ dành cho các ứng dụng chạy liên tục. Nó còn hỗ trợ Scheduled Incremental Processing.</p>
+<p>Có hai cách vận hành quan trọng: Always-on Streaming</p>
+<p>Query chạy liên tục và xử lý dữ liệu khi dữ liệu đến.</p>
+<p>Phù hợp: Event processing. Continuous ingestion. Operational alerts. Low-latency workloads.</p>
+<p>Scheduled Incremental Processing: Sử dụng availableNow=True.</p>
+<p>Query xử lý toàn bộ dữ liệu hiện có tại thời điểm khởi chạy, lưu tiến độ vào Checkpoint rồi kết thúc.</p>
+<p>Lần chạy tiếp theo sử dụng cùng Checkpoint tương thích để tiếp tục lấy dữ liệu mới.</p>
+<p>Ví dụ: Structured Streaming ghi Delta vào bronze_orders với checkpointLocation Files/checkpoints/orders và trigger availableNow=True. Job xử lý hết dữ liệu đang sẵn có rồi dừng; awaitTermination chờ kết thúc.</p>
+<p>Có thể đặt Notebook Schedule hoặc gọi Notebook từ Pipeline theo chu kỳ 30 phút.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn xử lý liên tục: Always-on Streaming. Muốn chạy định kỳ nhưng giữ tiến độ Incremental: AvailableNow. Muốn mỗi lần chạy đọc lại từ đầu: Batch Full Load, không phải AvailableNow. Muốn chạy định kỳ và không xử lý trùng: giữ Checkpoint phù hợp. Không nhầm AvailableNow với processingTime cố định.</p>
+<p>Một Pipeline lấy dữ liệu từ nhiều hệ thống, đưa vào Staging Tables rồi mới xử lý để nạp vào Fact và Dimension. Người dùng Power BI muốn truy vấn trực tiếp Staging Tables để tạo báo cáo. Đây có phải thiết kế phù hợp không?</p>
+<p>Staging là khu vực phục vụ ETL, không phải lớp dữ liệu được thiết kế để phục vụ người dùng nghiệp vụ.</p>
+<p>Staging Table thường: Có cấu trúc gần giống dữ liệu nguồn. Lưu dữ liệu trung gian để xử lý. Hỗ trợ kiểm tra, làm sạch và chuyển đổi. Cho phép khởi động lại ETL mà không cần đọc lại toàn bộ nguồn. Có thể được làm sạch trước mỗi lần ETL.</p>
+<p>Quy trình: Nguồn vào Staging Tables, qua transform, làm sạch và kiểm tra, rồi nạp Dimension Tables, Fact Tables và Semantic Model.</p>
+<p>Staging Tables không nên được cung cấp cho Business Users.</p>
+<p>Nếu dữ liệu đã nằm trong Lakehouse theo Medallion Architecture, có thể sử dụng Bronze, Silver hoặc Gold làm nguồn xử lý thay vì tạo thêm một lớp Staging trùng lặp không cần thiết.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn lưu dữ liệu trung gian: Staging. Muốn khôi phục ETL mà không tải lại nguồn: Staging. Muốn dữ liệu sạch, chuẩn hóa theo nghiệp vụ: Silver hoặc lớp chuẩn bị tương ứng. Muốn phục vụ báo cáo: Dimensional Model/Gold. Không đưa dữ liệu Staging trực tiếp cho người dùng nghiệp vụ.</p>
+<p>Một Dimension Product có các thuộc tính Product, Subcategory và Category. Developer muốn tách thành ba bảng để tránh lặp dữ liệu. Đây có luôn là lựa chọn tốt nhất cho Dimensional Model không?</p>
+<p>Trong Dimensional Modeling, mục tiêu không chỉ là giảm dữ liệu trùng lặp mà còn phải tối ưu trải nghiệm truy vấn và phân tích.</p>
+<p>Denormalized Dimension: Gộp các thuộc tính liên quan vào một bảng.</p>
+<p>Ví dụ: Product là Laptop A, Subcategory là Laptop, Category là Electronics. Product là Laptop B, Subcategory là Laptop, Category là Electronics. Product là Phone A, Subcategory là Phone, Category là Electronics.</p>
+<p>Ưu điểm: Dễ truy vấn. Ít JOIN. Thuận tiện cho Power BI. Hỗ trợ lọc và phân nhóm.</p>
+<p>Snowflake Dimension: Tách Dimension thành nhiều bảng có quan hệ.</p>
+<p>Product tham chiếu Subcategory, Subcategory tham chiếu Category.</p>
+<p>Phù hợp khi: Dimension rất lớn. Chi phí lưu trữ là vấn đề đáng cân nhắc. Cần các mức Grain khác nhau. Cần theo dõi lịch sử ở những cấp phân cấp cao hơn.</p>
+<p>Microsoft khuyến nghị Dimension thường nên Denormalize. Snowflake là trường hợp ngoại lệ khi có lý do thiết kế rõ ràng.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Muốn mô hình dễ sử dụng trong Power BI: Denormalized Dimension. Muốn giảm lặp dữ liệu trong Dimension rất lớn: cân nhắc Snowflake. Muốn giảm JOIN khi truy vấn: Denormalized. Muốn sử dụng Snowflake trong Semantic Model: có thể cần View để đưa kết quả về cấu trúc Denormalized. Không chọn Normalization chỉ vì muốn loại bỏ mọi dữ liệu trùng lặp.</p>
+<p>Một Fact Table chứa ba Measure: Sales Revenue. Inventory Balance. Temperature.</p>
+<p>Bạn muốn tổng hợp cả ba bằng SUM theo tháng. Có thể thực hiện không?</p>
+<p>Không phải mọi Measure dạng số đều có thể cộng một cách có ý nghĩa.</p>
+<p>Additive Measures: Có thể cộng theo mọi Dimension phù hợp.</p>
+<p>Ví dụ: Sales Revenue. Order Quantity.</p>
+<p>Có thể SUM doanh thu theo sản phẩm, khách hàng và thời gian, với điều kiện doanh thu được ghi nhận trong cùng loại tiền tệ.</p>
+<p>Semi-additive Measures: Chỉ có thể cộng theo một số Dimension, không thể cộng theo tất cả.</p>
+<p>Ví dụ: Inventory Balance.</p>
+<p>Có thể cộng tồn kho của nhiều sản phẩm tại một thời điểm, nhưng không nên cộng tồn kho cuối ngày của cùng sản phẩm qua nhiều ngày.</p>
+<p>Non-additive Measures: Không thể cộng trực tiếp theo bất kỳ Dimension nào.</p>
+<p>Ví dụ: Temperature. Unit Price. Percentage. Ratio.</p>
+<p>Có thể cần tính Average, Min, Max hoặc tính lại tỷ lệ từ các Measure thành phần.</p>
+<p>Ví dụ: Discount Rate bằng Discount Amount chia Sales Revenue; không cộng các tỷ lệ riêng lẻ.</p>
+<p>Thay vì cộng trực tiếp các tỷ lệ giảm giá.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Doanh thu: Additive. Số lượng bán: Additive. Số dư tồn kho cuối ngày: Semi-additive. Nhiệt độ: Non-additive. Đơn giá: Non-additive. Tỷ lệ phần trăm: thường cần tính lại từ các giá trị thành phần.</p>
+<p>Một Fact Sales có OrderDate và ShipDate. Công ty muốn phân tích doanh thu theo ngày đặt hàng và ngày giao hàng. Có cần tạo hai Date Dimension riêng biệt không?</p>
+<p>Một Dimension vật lý có thể được sử dụng nhiều lần trong cùng một Fact Table với các vai trò khác nhau.</p>
+<p>Đây là mô hình Role-playing Dimension.</p>
+<p>Ví dụ: FactSales tham chiếu DimDate qua hai vai trò OrderDate và ShipDate.</p>
+<p>Fact Sales có hai khóa: Hai khóa ngoại có thể là OrderDate_Date_FK và ShipDate_Date_FK.</p>
+<p>Cả hai cùng tham chiếu một Date Dimension vật lý, nhưng mang ý nghĩa nghiệp vụ khác nhau.</p>
+<p>Date Dimension thường có một dòng cho mỗi ngày, chứa: Year. Quarter. Month. Day. Fiscal Year. Fiscal Quarter. Các thuộc tính hỗ trợ phân tích thời gian.</p>
+<p>Nếu cần phân tích giờ, phút, giây, nên xem xét thêm Time Dimension riêng.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Phân tích ngày đặt hàng và ngày giao hàng: Role-playing Date Dimension. Muốn phân tích giờ trong ngày: thêm Time Dimension. Muốn phân tích theo Fiscal Year: bổ sung thuộc tính Fiscal Year. Không tạo nhiều Date Dimension vật lý trùng lặp nếu có thể sử dụng một Dimension với nhiều vai trò.</p>

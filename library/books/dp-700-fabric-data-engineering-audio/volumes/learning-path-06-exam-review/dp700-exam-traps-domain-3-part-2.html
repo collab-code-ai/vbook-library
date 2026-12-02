@@ -1,0 +1,496 @@
+<p>Structured Query Language, viết tắt SQL. Structured là có cấu trúc, Query là truy vấn, Language là ngôn ngữ. SQL dùng để truy vấn và thao tác dữ liệu.</p>
+<p>Transact-SQL, viết tắt T-SQL, là phần mở rộng SQL của Microsoft.</p>
+<p>Khi xử lý lỗi, cần tìm đúng lớp gây ra triệu chứng: Pipeline, Dataflow, Spark, Eventhouse, Eventstream, T-SQL hoặc Shortcut. Không retry hay tăng tài nguyên một cách máy móc.</p>
+<p>Một Pipeline có ba Activity: Pipeline lần lượt chạy Lookup, Copy Data và Stored Procedure.</p>
+<p>Lần chạy đầu tiên: Lookup: Succeeded. Copy Data: Succeeded. Stored Procedure: Failed.</p>
+<p>Administrator chọn Rerun Pipeline. Copy Data có chạy lại không?</p>
+<p>Phải phân biệt giữa chạy lại toàn bộ Pipeline và chạy lại từ một Activity thất bại.</p>
+<p>Khi sử dụng Rerun thông thường, Pipeline thực hiện lại từ đầu. Copy Data sẽ được thực thi lại, mặc dù lần trước đã thành công.</p>
+<p>Tuy nhiên, Fabric có cơ chế Rerun từ Activity thất bại để tránh thực thi lại các Activity đã hoàn thành.</p>
+<p>Có hai tình huống: Rerun toàn bộ Pipeline.</p>
+<p>Rerun toàn bộ chạy lại cả ba.</p>
+<p>Rerun from failed activity.</p>
+<p>Rerun from failed activity có thể dùng kết quả Lookup và Copy thành công rồi chạy lại Stored Procedure.</p>
+<p>Đối với trường hợp thứ hai, Fabric có thể sử dụng kết quả của các Activity đã thành công trong lần chạy trước.</p>
+<p>Điều này đặc biệt hữu ích với Pipeline có nhiều bước Copy dữ liệu lớn.</p>
+<p>Gigabyte, viết tắt GB, là đơn vị dung lượng dữ liệu.</p>
+<p>Ví dụ: Ví dụ Copy 100 GB và Notebook đã thành công, Stored Procedure thất bại.</p>
+<p>Nếu chạy lại toàn bộ, bạn có thể phải Copy lại 100 GB.</p>
+<p>Nếu chọn Rerun from failed activity, có thể tiếp tục từ Stored Procedure.</p>
+<p>Nhưng có một điều kiện quan trọng: Không phải mọi loại Activity hoặc mọi tình huống thay đổi Pipeline đều có thể sử dụng lại kết quả cũ. Nếu cấu hình, tham số hoặc Dependency thay đổi, cần kiểm tra khả năng tái sử dụng kết quả.</p>
+<p>Ngoài ra, Rerun không đồng nghĩa với Rollback. Nếu Copy Activity đã ghi dữ liệu thành công, chạy lại có thể tạo dữ liệu trùng nếu thiết kế Load không có tính Idempotent.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn chạy lại tất cả từ đầu: Rerun. Muốn tiếp tục từ Activity thất bại: Rerun from failed activity. Muốn tránh Copy lại dữ liệu lớn: Rerun from failed activity khi được hỗ trợ. Muốn tránh dữ liệu trùng: thiết kế Idempotent Load, kiểm soát khóa và chiến lược ghi. Không giả định Pipeline Rerun tự động Rollback dữ liệu đã ghi.</p>
+<p>Một Pipeline thực hiện Copy dữ liệu từ Azure SQL Database sang Lakehouse. Thỉnh thoảng nguồn bị lỗi kết nối trong vài giây, khiến Copy Activity thất bại.</p>
+<p>Doanh nghiệp muốn hệ thống tự động thử lại mà không cần Administrator vào Monitoring Hub để bấm Rerun.</p>
+<p>Nên sử dụng Retry hay Rerun?</p>
+<p>Retry là cơ chế thử lại tự động bên trong quá trình thực thi Activity. Rerun là hành động khởi chạy lại một Pipeline hoặc Activity Run đã có.</p>
+<p>Trong Copy Activity, mở: Bật Enable retries trong Copy Activity để tự thử lại.</p>
+<p>Các cấu hình: Retry: số lần thử lại. Retry interval: thời gian chờ giữa các lần thử. Retry interval type: Fixed hoặc Increasing Delay. Retry conditions: điều kiện lỗi nào được phép Retry (Preview).</p>
+<p>Ví dụ: Ví dụ Retry là 3 và Retry interval ba mươi giây; lần đầu lỗi, chờ ba mươi giây, lần tiếp theo lỗi và lần thứ ba thành công.</p>
+<p>Có hai kiểu Retry Interval: Fixed</p>
+<p>Mỗi lần Retry chờ cùng một khoảng thời gian.</p>
+<p>Increasing Delay: Thời gian chờ tăng theo Exponential Backoff, phù hợp với dịch vụ đang bị quá tải hoặc gián đoạn lâu hơn.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Hypertext Transfer Protocol, viết tắt HTTP. Hypertext là siêu văn bản, Transfer là truyền tải, Protocol là giao thức. HTTP truyền yêu cầu và phản hồi.</p>
+<p>Application Programming Interface, viết tắt API. Application là ứng dụng, Programming là lập trình, Interface là giao diện. API cho phép phần mềm tương tác.</p>
+<p>Lỗi mạng tạm thời: Retry. API trả về HTTP 429: Retry có điều kiện theo Error Code. Credentials sai cố định: sửa Credentials, không Retry vô hạn. Schema không tương thích: sửa Schema, không Retry. Muốn người quản trị chạy lại một Pipeline đã Failed: Rerun. Muốn tự động thử lại Activity: Enable retries. Không nhầm Retry Count với số lần Pipeline được Rerun.</p>
+<p>Một Copy Activity có các lỗi: HTTP 429 – Too Many Requests. HTTP 503 – Service Unavailable. Invalid Column Name. Authentication Failed. Data Type Conversion Error.</p>
+<p>Doanh nghiệp chỉ muốn Retry đối với lỗi tạm thời, không muốn lãng phí thời gian với lỗi cấu hình hoặc dữ liệu.</p>
+<p>Nên cấu hình thế nào?</p>
+<p>Mặc định, nếu không cấu hình Retry Conditions, Activity có thể Retry đối với mọi lỗi. Nhưng không phải lỗi nào Retry cũng giúp khắc phục.</p>
+<p>Có thể sử dụng Conditional Retry (Preview).</p>
+<p>Ví dụ: Ví dụ Retry Conditions là error code chứa 429 hoặc 503.</p>
+<p>Khi đó: Với HTTP 429, Có nên Retry? là Có; Lý do là API đang giới hạn tốc độ. Với HTTP 503, Có nên Retry? là Có; Lý do là Dịch vụ tạm thời không khả dụng. Với HTTP 504, Có nên Retry? là Thường có; Lý do là Gateway Timeout, nếu lỗi tạm thời. Với Invalid Column, Có nên Retry? là Không; Lý do là Cấu hình hoặc Schema sai. Với Authentication Failed, Có nên Retry? là Không; Lý do là Cần sửa thông tin xác thực. Với Data Type Conversion, Có nên Retry? là Không; Lý do là Cần sửa dữ liệu hoặc kiểu dữ liệu.</p>
+<p>Một bẫy quan trọng trong tài liệu Microsoft: Retry Interval được áp dụng trước khi đánh giá Retry Condition.</p>
+<p>Ví dụ: Ví dụ Retry Interval một giờ, chỉ retry mã 429; vẫn có thể phải chờ trước khi kiểm tra điều kiện.</p>
+<p>Nếu Activity thất bại vì lỗi không phải 429, hệ thống vẫn phải chờ khoảng Retry Interval trước khi đánh giá điều kiện và tiếp tục xử lý.</p>
+<p>Vì vậy, không nên đặt Retry Interval quá dài nếu Conditional Retry có thể loại bỏ nhiều lỗi không cần thử lại.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn Retry mọi lỗi: bật Retry nhưng không đặt điều kiện. Chỉ muốn Retry HTTP 429: Conditional Retry. Muốn xử lý lỗi Schema: sửa cấu hình. Muốn xử lý lỗi Authentication: sửa Connection. Muốn giảm áp lực cho API: Increasing Delay. Không nghĩ Conditional Retry sẽ bỏ qua hoàn toàn thời gian chờ Retry Interval.</p>
+<p>Một Copy Activity chuyển 100.000 dòng từ SQL Server sang Lakehouse. Pipeline báo Succeeded nhưng khi kiểm tra đích chỉ có 95.000 dòng.</p>
+<p>Administrator cho rằng Copy Activity thành công nên dữ liệu chắc chắn đầy đủ.</p>
+<p>Có nên kết luận như vậy không?</p>
+<p>Trạng thái Succeeded chỉ phản ánh hoạt động hoàn thành theo cấu hình thực thi. Nó không tự động chứng minh dữ liệu đích thỏa mãn mọi quy tắc nghiệp vụ.</p>
+<p>Mở: Xem Output của Copy Activity trong run để kiểm tra số liệu.</p>
+<p>Kiểm tra: Rows Read. Rows Written. Files Read/Written. Bytes Read/Written. Throughput. Data Consistency Validation nếu được hỗ trợ và cấu hình.</p>
+<p>Ví dụ: Ví dụ đọc một trăm nghìn dòng nhưng ghi chín mươi lăm nghìn.</p>
+<p>Cần điều tra: Có cấu hình Skip Error Rows không? Có Filter ở Source không? Có Mapping thiếu cột không? Có Destination Write Behavior không phù hợp không? Có dữ liệu bị loại do điều kiện chuyển đổi không? Có kiểm tra Data Consistency hay chưa?</p>
+<p>Một giải pháp tốt là xây dựng Data Validation sau Copy: Sau Copy chạy Validation, đối chiếu số dòng nguồn và đích; nếu không khớp thì Fail Pipeline theo quy tắc nghiệp vụ.</p>
+<p>Có thể sử dụng Lookup hoặc Stored Procedure để kiểm tra số dòng và ghi nhận kết quả.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Muốn biết số dòng đã đọc/ghi: Copy Activity Output. Muốn biết Activity có lỗi kỹ thuật: Activity Error. Muốn xác nhận dữ liệu đầy đủ: Data Validation. Muốn phát hiện thiếu dòng: Compare Source và Destination. Muốn phát hiện sai nội dung dù số dòng bằng nhau: kiểm tra Hash, Business Key hoặc Data Quality Rules. Không dùng Pipeline Status thay cho Data Quality Validation.</p>
+<p>Comma-Separated Values, viết tắt CSV. Comma là dấu phẩy, Separated là phân tách, Values là giá trị. CSV là định dạng văn bản dạng bảng.</p>
+<p>Một Pipeline Copy Activity đọc toàn bộ file CSV trong thư mục: Ví dụ source/orders với wildcard sao chấm csv dùng chọn nhiều file nguồn.</p>
+<p>Sau đó ghi sang thư mục đích. Developer muốn dùng: Không áp dụng wildcard tương tự vào destination/orders để ghi đầu ra.</p>
+<p>để xác định các file đầu ra.</p>
+<p>Tại sao Copy Activity có thể báo lỗi?</p>
+<p>Wildcard không được hỗ trợ giống nhau giữa Source và Sink. Một số cấu hình Source cho phép sử dụng Wildcard để chọn nhiều file, nhưng Sink Dataset không hỗ trợ Wildcard Path theo cách này.</p>
+<p>Ví dụ: Đọc mẫu CSV ở landing/orders và ghi vào processed/orders với đường dẫn đích hợp lệ.</p>
+<p>Source có thể sử dụng Wildcard để tìm các file đầu vào phù hợp.</p>
+<p>Destination phải được cấu hình bằng đường dẫn hợp lệ và các thiết lập ghi file tương ứng.</p>
+<p>Nếu cần chia dữ liệu thành nhiều file: Dùng Partition Options khi được hỗ trợ. Cấu hình File Name hoặc Folder Path đúng. Sử dụng Dynamic Content để tạo tên file. Không đưa Wildcard vào Sink Dataset Path.</p>
+<p>Một Error Code liên quan: Mã lỗi 20020 cho biết wildcard trong sink dataset path không được hỗ trợ.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn đọc nhiều file theo mẫu: Wildcard ở Source. Muốn ghi file vào thư mục đích: cấu hình Sink Path. Muốn tạo tên file động: Dynamic Content. Muốn phân chia đầu ra: Partitioning nếu Connector hỗ trợ. Không giả định Source Wildcard và Sink Wildcard có cùng khả năng.</p>
+<p>Một Dataflow Gen2 chạy Preview thành công trong Power Query Editor. Nhưng khi Publish hoặc Refresh, hệ thống báo: Mã lỗi DestinationQueryChallenge.</p>
+<p>Developer cho rằng M Code bị sai và bắt đầu viết lại toàn bộ Query.</p>
+<p>Có nên làm như vậy không?</p>
+<p>Tên lỗi có chữ Query nhưng nguyên nhân thường liên quan đến Authentication hoặc Authorization của Data Destination.</p>
+<p>Khi Dataflow Gen2 ghi dữ liệu vào Lakehouse hoặc Warehouse, cần có: Connection hợp lệ. Credentials còn hiệu lực. Quyền ghi vào Destination. Destination tồn tại và truy cập được.</p>
+<p>Ví dụ: Preview thành công nhưng Publish hoặc Refresh báo DestinationQueryChallenge vì quyền ghi đích là lớp khác.</p>
+<p>Preview thành công không chứng minh tài khoản có quyền ghi dữ liệu vào đích.</p>
+<p>Cách kiểm tra: Mở Dataflow Gen2. Kiểm tra Data Destination. Mở Manage Connections and Gateways. Kiểm tra Credentials. Xác nhận quyền ghi trên Lakehouse/Warehouse. Reauthenticate Connection nếu cần. Publish và Refresh lại.</p>
+<p>Nếu sử dụng Service Principal, cần kiểm tra Client Secret hoặc Certificate có còn hiệu lực không.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>DestinationQueryChallenge: kiểm tra Authentication/Authorization. DestinationQueryException: kiểm tra lỗi thực thi Destination và trạng thái dịch vụ. Preview thành công nhưng Refresh thất bại: không mặc định M Code sai. Credentials hết hạn: Reauthenticate. Không có quyền ghi: cấp quyền phù hợp. Không xóa và tạo lại toàn bộ Dataflow trước khi xác định lỗi Connection.</p>
+<p>Continuous Integration và Continuous Delivery hoặc Deployment, viết tắt CI/CD. Continuous là liên tục, Integration là tích hợp, Delivery là chuyển giao, Deployment là triển khai. Đây là quy trình tích hợp và triển khai thay đổi.</p>
+<p>Một Dataflow Gen2 trước đây chạy bình thường. Sau khi chỉnh sửa và triển khai qua CI/CD, Refresh báo: Mã lỗi DestinationQueryNotFound.</p>
+<p>Developer kiểm tra Source Table và thấy dữ liệu vẫn còn đầy đủ.</p>
+<p>Nguyên nhân có thể nằm ở đâu?</p>
+<p>Lỗi này liên quan đến cấu trúc nội bộ của Data Destination Query, không nhất thiết liên quan đến Source Data.</p>
+<p>Dataflow Gen2 sử dụng các cấu hình nội bộ để xác định Query nào ghi vào Destination nào.</p>
+<p>Một số nguyên nhân: Destination Query bị xóa. Internal Navigation Steps bị thiếu. Thay đổi Dataflow Definition không đồng bộ. Deployment hoặc chỉnh sửa trực tiếp Definition làm mất Destination Configuration.</p>
+<p>Cách khắc phục theo Microsoft: Loại bỏ cấu hình Data Destination cũ, thêm đích lại rồi Publish và Refresh.</p>
+<p>Cần phân biệt hai lỗi: DestinationQueryNotFound: không tìm thấy Destination Query. DestinationTransformQueryNotFound: không tìm thấy Destination Transform Query được yêu cầu.</p>
+<p>Đây là hai lỗi khác nhau, nhưng có cách khắc phục tương tự.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Destination Query bị mất: Remove và Add lại Destination. Destination Transform Query bị mất: cấu hình lại Destination. Destination Authentication thất bại: sửa Connection, không phải tạo lại Query. Destination Table không tồn tại: kiểm tra Table/Path. Không sửa Source Query nếu nguyên nhân nằm trong Destination Definition.</p>
+<p>Một Dataflow Gen2 sử dụng Advanced Edit để chỉnh sửa Destination Query. Sau đó Publish thất bại với: Mã lỗi DestinationQueryHasUnsupportedScript.</p>
+<p>Developer cho rằng toàn bộ M Code có lỗi Syntax.</p>
+<p>Có đúng không?</p>
+<p>M Code có thể hợp lệ về cú pháp nhưng Destination Query vẫn không đáp ứng hợp đồng đầu ra mà Dataflow Gen2 yêu cầu.</p>
+<p>Destination Query phải trả về kiểu dữ liệu hợp lệ: Table. Binary. Null.</p>
+<p>Không thể trả về tùy ý: Function. List. Các kiểu dữ liệu không được hỗ trợ khác.</p>
+<p>Ngoài ra, cần chú ý: Destination Query phải tham chiếu đúng nguồn dữ liệu. Không được tham chiếu nhiều nguồn dữ liệu không tương thích. Không được sử dụng Resource Kind không hợp lệ. Không được trộn nhiều loại Resource trong một Destination Query theo cách không được hỗ trợ.</p>
+<p>Ví dụ: Một Destination Query của Warehouse sử dụng Parameter lấy giá trị từ Lakehouse để lọc dữ liệu có thể vi phạm giới hạn về Resource Kind.</p>
+<p>Cách xử lý: Kiểm tra Advanced Editor. Xác định kiểu dữ liệu trả về. Kiểm tra các Source References. Tránh trộn Resource Kind. Tách Query thành nhiều Query nếu cần. Publish lại.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>M Code Syntax Error: kiểm tra cú pháp M. DestinationQueryHasUnsupportedScript: kiểm tra Return Type và Source References. Muốn Destination nhận dữ liệu dạng Table: trả về Table. Muốn xử lý nhiều nguồn khác loại: tách Query hoặc chuyển bước xử lý sang thành phần phù hợp. Không kết luận lỗi này chỉ là thiếu dấu phẩy hoặc sai tên cột.</p>
+<p>Một Dataflow Gen2 Refresh thất bại với thông báo: Thông báo cho biết Dataflow refresh thất bại do không đủ quyền truy cập staging artifacts.</p>
+<p>Người chạy Refresh là Workspace Admin và có quyền truy cập Lakehouse. Tại sao vẫn lỗi?</p>
+<p>Staging Artifacts có thể phụ thuộc vào người dùng đã tạo Dataflow đầu tiên trong Workspace, không chỉ người đang chạy Refresh.</p>
+<p>Theo tài liệu Microsoft, tình huống này có thể xảy ra khi: Người tạo Dataflow đầu tiên trong Workspace không đăng nhập Fabric trong hơn 90 ngày. Người đó đã rời khỏi tổ chức.</p>
+<p>Cách khắc phục: Nếu người tạo vẫn thuộc tổ chức: yêu cầu họ đăng nhập lại Fabric. Nếu người tạo đã rời tổ chức: cần mở Support Case với Microsoft.</p>
+<p>Điểm quan trọng là không nên mặc định cấp thêm Workspace Permission cho người đang chạy Refresh sẽ giải quyết được vấn đề.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Người chạy Refresh thiếu quyền: kiểm tra Workspace và Connection Permissions. Lỗi Staging Artifacts: kiểm tra người tạo Dataflow đầu tiên. Người tạo không hoạt động hơn 90 ngày: yêu cầu đăng nhập lại. Người tạo đã rời tổ chức: liên hệ Microsoft Support. Không nhầm Staging Artifact Permission với quyền ghi vào Lakehouse Destination.</p>
+<p>Một Dataflow Gen2 sử dụng Incremental Refresh trên bảng Orders có 100 triệu dòng. Developer cấu hình lọc dữ liệu theo OrderDate, nhưng khi Publish hoặc Refresh lại xuất hiện lỗi Query Folding.</p>
+<p>Có phải Incremental Refresh không hỗ trợ nguồn dữ liệu lớn?</p>
+<p>Incremental Refresh không chỉ yêu cầu có DateTime Column. Nó còn phụ thuộc khả năng Query Folding để đẩy điều kiện lọc về Source.</p>
+<p>Giả sử Source có bảng: Orders có OrderID, CustomerID, OrderDate và Amount.</p>
+<p>Bạn muốn chỉ đọc dữ liệu mới trong khoảng thời gian xác định.</p>
+<p>Điều kiện lọc cần được thực hiện tại Source thay vì kéo toàn bộ dữ liệu về Dataflow rồi mới lọc.</p>
+<p>Đây là Query Folding: Query Folding đẩy lọc OrderDate tới database nguồn để chỉ trả về dòng cần.</p>
+<p>Ví dụ, khi Source là SQL Server: Ví dụ SQL chọn Orders với OrderDate lớn hơn hoặc bằng StartDate và nhỏ hơn EndDate.</p>
+<p>Nếu Query Folding bị phá vỡ, Dataflow có thể phải đọc lượng dữ liệu lớn hơn dự kiến.</p>
+<p>Một số nguyên nhân: Sử dụng Transformation không được Connector hỗ trợ Folding. Thực hiện các phép biến đổi trước bước lọc. Sử dụng Custom Function không thể chuyển đổi thành truy vấn Source. Kết hợp nhiều nguồn làm thay đổi khả năng Folding.</p>
+<p>Có thể kiểm tra bằng Query Folding Indicators trong Power Query Editor.</p>
+<p>Một điểm quan trọng: Incremental Refresh yêu cầu Date/DateTime Column và Destination hỗ trợ Incremental Refresh. Các Destination được hỗ trợ trực tiếp gồm:</p>
+<p>Fabric Lakehouse. Fabric Warehouse. Azure SQL Database.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn Incremental Refresh hiệu quả: Query Folding. Muốn lọc trước khi tải dữ liệu: Filter được đẩy về Source. Muốn kiểm tra Folding: Query Folding Indicators. Muốn sử dụng Incremental Refresh: cần Date/DateTime Column. Query Folding không hoạt động: xem lại Transformation và Connector. Không nghĩ chỉ cần cấu hình DateTime Column là Incremental Refresh chắc chắn hoạt động.</p>
+<p>Một Dataflow Gen2 có Scheduled Refresh 2 lần mỗi ngày. Sau nhiều ngày, Refresh không còn chạy theo lịch nữa. Administrator kiểm tra thấy Schedule đã bị Pause.</p>
+<p>Có phải do Dataflow Gen2 chỉ cho phép Refresh một số lần cố định trong tháng?</p>
+<p>Có hai cơ chế khác nhau: Giới hạn số lần Refresh. Tự động Pause Scheduled Refresh khi thất bại liên tiếp.</p>
+<p>Theo tài liệu Microsoft hiện tại: Giới hạn Refresh</p>
+<p>Mỗi Dataflow có thể có tối đa 300 Refresh trong cửa sổ 24 giờ liên tục. Dataflow Gen2 không sử dụng CI/CD có giới hạn 150 Refresh trong 24 giờ. Hệ thống vẫn có thể áp dụng Throttling nếu gửi quá nhiều yêu cầu trong thời gian ngắn.</p>
+<p>Tự động Pause khi thất bại liên tiếp</p>
+<p>Có hai trường hợp: 72 giờ: Tỷ lệ thất bại 100%, tối thiểu 6 lần Refresh. 168 giờ: Tỷ lệ thất bại 100%, tối thiểu 5 lần Refresh.</p>
+<p>Ví dụ: Lịch refresh hai lần mỗi ngày. Nếu cả sáu lần trong ba ngày thất bại thì xét điều kiện 72 giờ và sáu lần lỗi để tự pause.</p>
+<p>Khi Schedule bị Pause: Kiểm tra Refresh History. Xác định lỗi thực tế. Sửa Connection, Credentials hoặc Query. Kiểm tra lại Destination. Bật lại Scheduled Refresh.</p>
+<p>Một số giới hạn khác: Một lần đánh giá Query tối đa 8 giờ. Tổng thời gian một Refresh tối đa 24 giờ. Tối đa 50 Staged Queries hoặc Queries có Output Destination, tính tổng các loại.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Quá nhiều Refresh trong 24 giờ: kiểm tra Refresh Limit/Throttling. Thất bại liên tiếp: kiểm tra Automatic Schedule Pause. Muốn biết nguyên nhân Refresh thất bại: Refresh History. Muốn khôi phục: sửa lỗi và bật lại Schedule. Không nhầm Refresh Limit với Automatic Pause.</p>
+<p>Một Dataflow Gen2 có ba Query ghi dữ liệu vào ba Destination Tables: Query A ghi Table A, Query B ghi Table B, Query C ghi Table C.</p>
+<p>Refresh đang chạy thì Administrator bấm Cancel. Liệu toàn bộ dữ liệu đã ghi trong lần Refresh này có được Rollback không?</p>
+<p>Không nên giả định toàn bộ Dataflow Gen2 Refresh hoạt động như một Database Transaction duy nhất.</p>
+<p>Kết quả phụ thuộc vào Query đang xử lý và loại Destination.</p>
+<p>Microsoft phân biệt hai trường hợp: Query đang ghi vào Staging.</p>
+<p>Nếu Refresh bị hủy, dữ liệu từ lần Refresh thành công gần nhất vẫn có thể được sử dụng.</p>
+<p>Query đang ghi trực tiếp vào Data Destination.</p>
+<p>Dữ liệu đã ghi trước thời điểm Cancel có thể vẫn tồn tại.</p>
+<p>Ví dụ: Nếu hủy khi A đã hoàn tất, B mới ghi khoảng 50 phần trăm và C chưa chạy, phải kiểm tra dữ liệu từng đích.</p>
+<p>Có thể xảy ra: Table A đã được cập nhật. Table B chứa một phần dữ liệu đã ghi. Table C chưa bị thay đổi.</p>
+<p>Do đó, không thể mặc định cả ba bảng đều trở về trạng thái trước Refresh.</p>
+<p>Một điểm quan trọng khác: Các Query có thể được xử lý song song hoặc theo Dependency, không nhất thiết chạy tuần tự như thứ tự hiển thị trong Editor.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Muốn dừng Refresh: Cancel. Muốn giữ dữ liệu Staging từ lần Refresh thành công trước: kiểm tra Staging. Muốn biết dữ liệu nào đã được ghi: kiểm tra từng Destination. Muốn bảo đảm tính nhất quán nhiều bảng: thiết kế quy trình Staging và Publish/Commit riêng. Không coi Cancel là Rollback.</p>
+<p>Một người dùng có Workspace Contributor. Họ mở được Notebook và Lakehouse nhưng khi chạy Spark: Thông báo 403 Forbidden cho biết người dùng thiếu quyền, trong ví dụ cần ít nhất ReadAll trên artifact.</p>
+<p>Có phải chỉ cần cấp thêm Workspace Contributor hoặc Member là giải quyết được không?</p>
+<p>Fabric có nhiều lớp quyền. Workspace Role không đồng nghĩa với mọi quyền truy cập dữ liệu bên trong Item.</p>
+<p>Đặc biệt, cần phân biệt quyền truy cập bằng SQL và Spark.</p>
+<p>Có hai quyền dữ liệu quan trọng: ReadData: Read all data using SQL. ReadAll: Read all data using Apache Spark.</p>
+<p>Ví dụ: Mở Notebook: Notebook access. Truy vấn dữ liệu bằng Spark: ReadAll. Truy vấn dữ liệu bằng SQL: ReadData. Đọc Metadata: Read. Ghi dữ liệu: Quyền ghi phù hợp.</p>
+<p>Tình huống: Contributor mở Notebook được nhưng Spark đọc Lakehouse báo 403, nên kiểm tra quyền đọc dữ liệu.</p>
+<p>Ngoài ra, còn phải kiểm tra: Azure Data Lake Storage, viết tắt ADLS. Azure là nền tảng, Data Lake là hồ dữ liệu, Storage là lưu trữ. Đây là dịch vụ lưu trữ dữ liệu của Azure.</p>
+<p>Item-level Permissions. OneLake Security. Storage Permissions nếu sử dụng ADLS. Access Token có hết hạn hay không. Service Principal có đúng quyền và Scope không.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Identity and Access Management, viết tắt IAM. Identity là danh tính, Access là truy cập, Management là quản lý. Đây là quản lý danh tính và quyền.</p>
+<p>SQL đọc được nhưng Spark không đọc được: kiểm tra ReadAll. Spark đọc được nhưng SQL không đọc được: kiểm tra ReadData. Workspace Contributor nhưng vẫn 403: kiểm tra Item-level Permissions. External Storage Access Denied: kiểm tra Storage IAM và Credentials. Không cấp quyền Admin toàn Workspace chỉ để xử lý một quyền truy cập dữ liệu.</p>
+<p>Một Notebook không thể khởi chạy và trả về: HTTP 430, Too many requests for capacity, trong tình huống này là giới hạn tiếp nhận tài nguyên capacity.</p>
+<p>Representational State Transfer, viết tắt REST. Representational là biểu diễn tài nguyên, State là trạng thái, Transfer là truyền tải. REST tổ chức tương tác với tài nguyên.</p>
+<p>Một ứng dụng khác gọi Fabric REST API và nhận: HTTP 429, Too Many Requests, là mã giới hạn tần suất yêu cầu.</p>
+<p>Cả hai đều báo quá nhiều yêu cầu. Có thể xử lý giống nhau bằng cách tăng Retry không?</p>
+<p>Hai lỗi liên quan đến hai loại giới hạn khác nhau.</p>
+<p>HTTP 430 – Spark Capacity Exceeded</p>
+<p>Có thể xảy ra khi: Nhiều Spark Sessions chạy đồng thời. Capacity không đủ tài nguyên. Nhiều Notebook cùng chiếm Spark VCores. Có Spark Sessions bị treo. Spark workload vượt khả năng Capacity hiện có.</p>
+<p>Cách xử lý: Kiểm tra Spark Job Concurrency. Kiểm tra các Job đang Running hoặc Queued. Hủy các Session không cần thiết. Điều chỉnh lịch chạy. Tối ưu workload. Cân nhắc tăng Capacity nếu nhu cầu thực sự vượt khả năng hiện tại.</p>
+<p>HTTP 429 – API Rate Limit Exceeded</p>
+<p>Xảy ra khi ứng dụng gửi quá nhiều API Requests trong một khoảng thời gian.</p>
+<p>Cách xử lý: Giảm số API Calls. Batch Requests nếu có thể. Cache kết quả. Implement Exponential Backoff. Tôn trọng Retry-After Header nếu có. Giới hạn số lần Retry.</p>
+<p>Một chi tiết rất đáng nhớ về Fabric Spark: Khi bật Queueing:</p>
+<p>Job từ Pipeline có thể được Queue và Retry tự động. Job từ Scheduler có thể được Queue. Spark Job Definitions có thể được Queue. Interactive Notebook Jobs không được Queue theo cơ chế này. Notebook Jobs gửi qua Notebook Public API cũng không được Queue. Job trong Queue hết hạn sau 24 giờ nếu chưa được xử lý.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Notebook bị từ chối vì Spark Capacity: HTTP 430. REST API bị giới hạn số Request: HTTP 429. Muốn giảm Spark Concurrency: điều chỉnh lịch và Job Queue. Muốn xử lý API Throttling: Exponential Backoff. Muốn Job từ Pipeline chờ Capacity: Queueing. Không nghĩ tăng Retry Count sẽ giải quyết được tình trạng Capacity liên tục bị quá tải.</p>
+<p>Một Notebook xử lý dữ liệu lớn và thất bại với thông báo: Container killed on request, Exit code 137 hoặc Spark_Ambiguous_Executor_MaxExecutorFailures là dấu hiệu tiến trình bị kết thúc, cần điều tra.</p>
+<p>Developer cho rằng lỗi nằm ở cú pháp PySpark và bắt đầu viết lại toàn bộ Notebook.</p>
+<p>Có nên làm vậy không?</p>
+<p>Exit Code 137 thường liên quan đến việc tiến trình bị hệ điều hành kết thúc vì vượt giới hạn Memory. Đây không phải bằng chứng rằng Python Syntax sai.</p>
+<p>Spark có Driver và Executors.</p>
+<p>Spark Driver điều phối nhiều executor, ví dụ bốn executor. Cần xác định tiến trình gặp vấn đề.</p>
+<p>Operating System, viết tắt OS. Operating là vận hành, System là hệ thống. Đây là hệ điều hành.</p>
+<p>Khi Executor vượt giới hạn bộ nhớ, Container có thể bị OS Kill.</p>
+<p>Một số Exit Code quan trọng: Java Virtual Machine, viết tắt JVM. Java là tên ngôn ngữ, Virtual là ảo, Machine là máy. Đây là môi trường thực thi Java.</p>
+<p>Với 137, Ý nghĩa thường gặp là SIGKILL – thường là Out of Memory. Với 143, Ý nghĩa thường gặp là SIGTERM – Timeout, Preemption hoặc Node Decommission. Với 134, Ý nghĩa thường gặp là SIGABRT – JVM Crash hoặc Native Memory Corruption. Với 1, Ý nghĩa thường gặp là Lỗi chung, có thể do User Code hoặc Dependency. Với -100, Ý nghĩa thường gặp là Container bị mất hoặc Preempted.</p>
+<p>Out Of Memory, viết tắt OOM. Out Of là hết hoặc vượt quá, Memory là bộ nhớ. Đây là lỗi không đủ bộ nhớ.</p>
+<p>Cần phân biệt hai loại OOM: Driver OOM</p>
+<p>Ví dụ: collect, toPandas và display trên DataFrame lớn có thể gây áp lực bộ nhớ.</p>
+<p>Nếu DataFrame quá lớn, toàn bộ dữ liệu có thể được kéo về Driver Memory.</p>
+<p>Cách xử lý: Dùng limit() khi chỉ cần kiểm tra dữ liệu mẫu. Filter và Aggregate trước khi Collect. Ghi dữ liệu xuống Lakehouse thay vì kéo toàn bộ về Driver. Tránh toPandas() với Dataset lớn.</p>
+<p>Executor OOM: Nguyên nhân thường gặp: User Defined Function, viết tắt UDF. User là người dùng, Defined là được định nghĩa, Function là hàm. Đây là hàm do người dùng định nghĩa.</p>
+<p>Data Skew. Partition quá lớn. Excessive Caching. Broadcast Join với bảng quá lớn. Shuffle Spill. PySpark UDF tiêu tốn nhiều Memory.</p>
+<p>Cách xử lý: Adaptive Query Execution, viết tắt AQE. Adaptive là thích ứng, Query là truy vấn, Execution là thực thi. Spark điều chỉnh kế hoạch theo số liệu runtime.</p>
+<p>Repartition dữ liệu. Kiểm tra Data Skew. Sử dụng AQE. Giảm Cache không cần thiết. Điều chỉnh Executor Memory nếu phù hợp.</p>
+<p>Ví dụ: repartition thành 200 phần là ví dụ phân bố lại DataFrame; số thích hợp phụ thuộc workload.</p>
+<p>User Interface, viết tắt UI. User là người dùng, Interface là giao diện. Đây là giao diện tương tác.</p>
+<p>Đây là cách phân chia lại dữ liệu thành nhiều Partition để giảm tải trên từng Partition. Tuy nhiên, không phải cứ tăng số Partition là luôn tốt; cần kiểm tra kích thước dữ liệu và Spark UI.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Exit 137: kiểm tra Memory. Exit 143: kiểm tra Timeout hoặc Preemption. Exit 1: đọc Stack Trace để xác định lỗi thực tế. Driver OOM: kiểm tra collect(), toPandas() và display(). Executor OOM: kiểm tra Skew, Partition và Executor Memory. Muốn xem Executor nào bị lỗi: Spark UI, sau đó Executors. Muốn tìm Task bị chậm bất thường: Spark UI, sau đó Stages. Không mặc định tăng Driver Memory nếu lỗi thực tế nằm ở Executor.</p>
+<p>Một Notebook vừa được khởi chạy đã thất bại trước khi thực thi bất kỳ Cell Python nào: Spark_Ambiguous_ApplicationMaster_SparkContextInitializationTimedOut xảy ra khi khởi tạo Spark Context.</p>
+<p>Developer cho rằng cần tối ưu câu SQL trong Notebook.</p>
+<p>Có đúng không?</p>
+<p>Spark Context chưa khởi tạo thành công. Vì vậy, lỗi có thể xảy ra trước khi Code của người dùng được thực thi.</p>
+<p>Spark cần khởi tạo các thành phần: Notebook yêu cầu session, cấp cluster, khởi tạo driver và Spark Context rồi mới thực thi cell.</p>
+<p>Nếu thất bại ở giai đoạn khởi tạo, cần kiểm tra: Capacity có đủ tài nguyên không? Có quá nhiều Spark Jobs đang chạy không? Spark Pool có cấu hình phù hợp không? Custom Libraries có quá lớn không? Có lỗi Network hoặc Private Endpoint không? Spark Configuration có giá trị không hợp lệ không?</p>
+<p>Ví dụ, Notebook cài nhiều thư viện tùy chỉnh khi khởi tạo Environment. Quá trình cài đặt kéo dài khiến Spark Context không kịp khởi tạo.</p>
+<p>Cách xử lý: Kiểm tra Spark Application Logs. Kiểm tra Capacity và các Job đang chạy. Thử loại bỏ Custom Libraries mới thêm. Kiểm tra Spark Configuration. Thử lại sau khi tài nguyên được giải phóng.</p>
+<p>Một số lỗi liên quan: SparkContextInitializationTimedOut: Driver/Spark Context khởi tạo quá thời gian. SparkSubmitProcessTimedOut: Spark Submit khởi chạy quá lâu. SparkSubmitProcessFailedExitCode1: Spark Submit thất bại, cần đọc Driver Logs. PersonalizationFailed: Cấu hình Environment/Library thất bại. ConfigPersonalizationFailed: Spark Configuration không áp dụng được.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Lỗi trước khi chạy Cell: kiểm tra Session Initialization. Lỗi khi cài thư viện: kiểm tra Environment. Lỗi do Spark Configuration: kiểm tra giá trị và cấu hình Read-only. Lỗi do Capacity: kiểm tra Spark Concurrency. Không tối ưu SQL Query nếu Spark Context còn chưa được tạo.</p>
+<p>Một Notebook được mở trong trình duyệt. Người dùng không thao tác trong 20 phút. Khi quay lại, giao diện báo: Your session timed out after inactivity nghĩa là session hết hạn vì không hoạt động.</p>
+<p>Người dùng cho rằng toàn bộ Notebook đã bị xóa hoặc dữ liệu đã mất.</p>
+<p>Có đúng không?</p>
+<p>Cần phân biệt Notebook, Spark Session và dữ liệu đã ghi xuống Storage.</p>
+<p>Notebook là Artifact chứa Code và cấu hình.</p>
+<p>Spark Session là môi trường thực thi.</p>
+<p>Khi Session bị Timeout: Spark Session bị đóng. Các biến Python trong Memory không còn. DataFrame chưa được ghi xuống Storage có thể mất. Notebook Code vẫn tồn tại nếu đã được lưu. Dữ liệu đã ghi thành công vào Lakehouse vẫn tồn tại.</p>
+<p>Theo tài liệu Microsoft, Session Timeout mặc định do không hoạt động là 20 phút.</p>
+<p>Có thể điều chỉnh tại hai cấp: Notebook level</p>
+<p>Notebook kết nối tạo session sẵn sàng; session có thể hết hạn nếu idle.</p>
+<p>Workspace level: Session Timeout được quản lý trong Spark Settings cấp Workspace.</p>
+<p>Ví dụ: Code đã lưu và dữ liệu Lakehouse vẫn tồn tại, nhưng session hết hạn và các biến Python bị mất.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Session Timeout: khởi động Session mới. Notebook Code bị mất: kiểm tra Save/Version History. Dữ liệu đã ghi vào Delta Table: không bị xóa chỉ vì Session Timeout. Muốn Session tồn tại lâu hơn: điều chỉnh Session Timeout. Muốn chạy một Job dài mà không phụ thuộc người dùng mở trình duyệt: sử dụng Pipeline hoặc Spark Job Definition phù hợp. Không nhầm Session Timeout với Pipeline Activity Timeout.</p>
+<p>Một Eventhouse nhận dữ liệu từ nhiều nguồn. Một số lần Ingestion thành công, một số lần thất bại. Administrator muốn biết:</p>
+<p>Nguồn nào gây lỗi. Bảng đích nào bị ảnh hưởng. Thời gian Ingestion. Error Code. Nguyên nhân thất bại.</p>
+<p>Kusto Query Language, viết tắt KQL. Kusto là tên công nghệ, Query là truy vấn, Language là ngôn ngữ. KQL dùng truy vấn sự kiện trong Eventhouse.</p>
+<p>Có nên mở KQL Queryset và kiểm tra dữ liệu trong bảng đích không?</p>
+<p>KQL Queryset dùng để truy vấn dữ liệu đã có. Muốn điều tra quá trình Ingestion, cần xem Ingestion Results Logs hoặc Ingestion Failures.</p>
+<p>Có hai cơ chế chẩn đoán cần phân biệt.</p>
+<p>EventhouseIngestionResultsLogs.</p>
+<p>Đây là bảng ghi nhận kết quả các hoạt động Queued Ingestion khi Workspace Monitoring được cấu hình phù hợp.</p>
+<p>Một số cột quan trọng: DatabaseName: KQL Database. TableName: Bảng đích. IngestionSourcePath: Đường dẫn nguồn. IngestionErrorDetails: Chi tiết lỗi. IngestionFailureStatus: Phân loại thất bại. IngestionResultDetails: Chi tiết kết quả. ShouldRetry: Có nên thử lại. DurationMs: Thời gian thực hiện. CorrelationId: Định danh liên kết hoạt động.</p>
+<p>Ví dụ: Truy vấn EventhouseIngestionResultsLogs, lọc Status Failed, chọn Timestamp, DatabaseName, TableName, IngestionSourcePath, IngestionErrorDetails và ShouldRetry; sắp xếp Timestamp giảm dần.</p>
+<p>.show ingestion failures.</p>
+<p>Là KQL Management Command để xem các Ingestion Failures được ghi nhận từ các Data Ingestion Management Commands.</p>
+<p>Lệnh .show ingestion failures với FailedOn lớn hơn ago(1d) xem lỗi một ngày gần nhất.</p>
+<p>Có thể kiểm tra: FailureKind. ErrorCode. Details. Table. IngestionSourcePath. OriginatesFromUpdatePolicy.</p>
+<p>Lưu ý: .show ingestion failures không bao gồm mọi lỗi của tất cả các giai đoạn Ingestion. Thời gian lưu lịch sử của lệnh này là 14 ngày.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn xem kết quả Queued Ingestion: Ingestion Results Logs. Muốn xem Management Command Ingestion Failures: .show ingestion failures. Muốn xem dữ liệu đã được ghi vào bảng: KQL Queryset. Muốn điều tra nguồn gây lỗi: IngestionSourcePath. Muốn liên kết hoạt động: CorrelationId/OperationId. Không coi dữ liệu bảng đích là nguồn chẩn đoán đầy đủ cho những lần Ingestion thất bại.</p>
+<p>Một ứng dụng liên tục gửi dữ liệu vào Eventhouse. Một số lần Ingestion thất bại với lỗi mạng, một số lần thất bại vì dữ liệu CSV không đúng định dạng.</p>
+<p>Developer muốn giải quyết tất cả bằng cách Retry 5 lần.</p>
+<p>Đây có phải cách xử lý đúng không?</p>
+<p>Không phải mọi Ingestion Failure đều có thể khắc phục bằng Retry. Phải phân biệt Permanent Failure và Transient Failure.</p>
+<p>Transient Failure: Lỗi tạm thời, có thể tự phục hồi.</p>
+<p>Ví dụ: Network Interruption. Temporary Service Unavailable. Một số lỗi tài nguyên hoặc kết nối tạm thời.</p>
+<p>Có thể Retry với Backoff.</p>
+<p>Permanent Failure: Lỗi cần sửa nguyên nhân trước khi thử lại.</p>
+<p>Ví dụ: Malformed CSV. Mapping không tồn tại. Data Type không tương thích. Source File không đúng cấu trúc. Không đủ quyền truy cập.</p>
+<p>Ví dụ: FailureKind Permanent và ErrorCode Stream_ClosingQuoteMissing là ví dụ lỗi định dạng.</p>
+<p>Không nên Retry liên tục vì nội dung CSV vẫn sai.</p>
+<p>Đối với Queued Ingestion, cần chú ý: Permanent: lỗi không thể khắc phục chỉ bằng Retry. RetryAttemptsExceeded: đã vượt quá số lần hoặc thời gian Retry cho phép sau lỗi tạm thời. ShouldRetry: thông tin cho biết hoạt động có nên Retry theo kết quả ghi nhận hay không.</p>
+<p>Ví dụ: Lỗi mạng tạm thời có thể retry với backoff.</p>
+<p>Trong khi: CSV sai định dạng là lỗi permanent; sửa file rồi ingest lại.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Network lỗi tạm thời: Retry. CSV sai cấu trúc: sửa file. Mapping sai: sửa Mapping. Credentials sai: sửa Authentication. RetryAttemptsExceeded: điều tra lỗi gốc và giới hạn Retry. Không Retry vô hạn với Permanent Failure.</p>
+<p>JavaScript Object Notation, viết tắt JSON. JavaScript là tên ngôn ngữ, Object là đối tượng, Notation là cách biểu diễn. JSON biểu diễn dữ liệu có cấu trúc.</p>
+<p>Một Eventhouse nhận dữ liệu JSON từ Azure Event Hubs. Ingestion thất bại: Mã lỗi BadRequest_MissingMappingFailure chỉ ra thiếu mapping cần thiết.</p>
+<p>Developer cho rằng phải xóa bảng đích rồi tạo lại.</p>
+<p>Có đúng không?</p>
+<p>Ingestion Mapping xác định cách ánh xạ dữ liệu đầu vào sang các cột của KQL Table. Lỗi có thể nằm ở Mapping Reference chứ không phải bản thân Table.</p>
+<p>Giả sử JSON đầu vào: JSON nguồn có deviceId D001, temperature 85, humidity 60.</p>
+<p>KQL Table: Bảng DeviceEvents có DeviceId kiểu string, Temperature và Humidity kiểu real.</p>
+<p>Nếu sử dụng Mapping, cần bảo đảm Mapping được tạo đúng: Tạo ingestion JSON mapping DeviceEventMapping cho bảng.</p>
+<p>Mapping có thể được khai báo để ánh xạ các JSON Paths: Mapping nối DeviceId tới $.deviceId, Temperature tới $.temperature, Humidity tới $.humidity.</p>
+<p>Khi Ingestion, cần tham chiếu đúng: Khi ingest DeviceEvents, chỉ định format JSON và ingestionMappingReference DeviceEventMapping.</p>
+<p>Các loại Mapping được hỗ trợ: Optimized Row Columnar, viết tắt ORC. Optimized là tối ưu, Row là dòng, Columnar là theo cột. Đây là định dạng lưu trữ cột.</p>
+<p>CSV: CSV Mapping. JSON: JSON Mapping. Avro: Avro Mapping. Parquet: Parquet Mapping. ORC: ORC Mapping. W3CLOGFILE: W3CLOGFILE Mapping.</p>
+<p>Nếu không chỉ định Mapping, Kusto có thể sử dụng Identity Mapping dựa trên Schema của Table: Với JSON, ánh xạ theo tên trường. Với CSV, ánh xạ theo thứ tự cột.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>BadRequest_MissingMappingFailure: kiểm tra Mapping Reference. JSON Field Name không khớp: kiểm tra JSON Path. CSV sai thứ tự cột: kiểm tra CSV Mapping hoặc Identity Mapping. Mapping chưa tồn tại: tạo Mapping. Schema sai kiểu dữ liệu: sửa Mapping hoặc Table Schema. Không xóa Table chỉ vì Ingestion Mapping bị lỗi.</p>
+<p>Một Eventhouse có: RawEvents qua Update Policy để ghi ProcessedEvents.</p>
+<p>Dữ liệu đã được Ingest thành công vào RawEvents, nhưng ProcessedEvents không có dữ liệu mới.</p>
+<p>Administrator cho rằng Ingestion phải thất bại vì Update Policy đã lỗi.</p>
+<p>Có đúng không?</p>
+<p>Kết quả phụ thuộc vào IsTransactional của Update Policy.</p>
+<p>Có hai chế độ: IsTransactional = false</p>
+<p>Đây là giá trị mặc định.</p>
+<p>Nếu policy không transactional, RawEvents có thể ingest thành công nhưng ProcessedEvents chưa cập nhật.</p>
+<p>Source vẫn có thể được Ingest thành công dù Update Policy thất bại.</p>
+<p>IsTransactional = true</p>
+<p>Nếu policy transactional, lỗi Update Policy có thể làm toàn bộ ingestion thất bại.</p>
+<p>Source và Target được bảo đảm tính nhất quán theo cơ chế Transactional của Update Policy.</p>
+<p>Một nguyên nhân lỗi phổ biến: Query Output Schema không khớp Target Table. Sai kiểu dữ liệu. Sai thứ tự cột. Query trong Update Policy gặp lỗi.</p>
+<p>Ví dụ: Output nguồn có DeviceId string và Temperature real.</p>
+<p>Nhưng Target: Đích lại dùng Temperature string nên output không khớp schema.</p>
+<p>Kiểu dữ liệu không khớp sẽ gây lỗi.</p>
+<p>Có thể kiểm tra: Dùng .show ingestion failures, lọc OriginatesFromUpdatePolicy true và FailedOn trong một ngày.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Source có dữ liệu nhưng Target không có: kiểm tra Update Policy. Muốn Source vẫn nhận dữ liệu khi Target lỗi: IsTransactional = false. Muốn Source và Target cùng thành công hoặc cùng thất bại: IsTransactional = true. Muốn kiểm tra lỗi Update Policy: .show ingestion failures. Muốn kiểm tra Schema: so sánh Column Names, Data Types và Column Order. Không nhầm Update Policy với Pipeline có Transaction giữa hai bước.</p>
+<p>Một Eventhouse đang nhận dữ liệu liên tục từ hàng nghìn thiết bị. Administrator muốn đổi tên cột DeviceId thành DeviceCode, đồng thời thêm một cột mới.</p>
+<p>Có thể thực hiện Schema Change ngay khi Streaming Ingestion đang chạy mà không cần quan tâm đến quá trình Ingestion không?</p>
+<p>Eventhouse có cơ chế Schema Cache để tăng tốc Streaming Ingestion. Khi Schema thay đổi, các Node cần thời gian cập nhật Cache.</p>
+<p>Nếu Ingestion tiếp tục trong lúc Schema Cache chưa đồng bộ, có thể phát sinh lỗi hoặc dữ liệu bị sai lệch.</p>
+<p>Ví dụ: Schema cũ có DeviceId và Temperature; schema mới đổi DeviceCode, Temperature và thêm Humidity.</p>
+<p>Một Node vẫn đang sử dụng Schema cũ trong khi nguồn đã gửi dữ liệu theo Schema mới.</p>
+<p>Kết quả có thể là: Schema-related Ingestion Errors. Dữ liệu không được ánh xạ đúng. Một số dữ liệu bị thiếu hoặc sai lệch.</p>
+<p>Quy trình an toàn theo Microsoft: Tạm ngừng Streaming Ingestion, chờ request đang chạy hoàn tất, đổi schema, xóa cache schema, xác nhận các node thành công rồi tiếp tục ingestion.</p>
+<p>Management Command liên quan: Lệnh .clear cache streaming ingestion schema làm mới cache schema.</p>
+<p>Có thể cần thực hiện lại lệnh cho đến khi các Node trả về trạng thái thành công.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn thêm cột khi Streaming đang chạy: phải xét Schema Cache. Muốn đổi kiểu dữ liệu: cần phối hợp Schema Change với Ingestion. Muốn tránh lỗi do Cache cũ: Suspend, sau đó Change Schema, sau đó Clear Cache, sau đó Resume. Muốn sửa Mapping: kiểm tra Mapping Reference và Schema. Không chỉ cập nhật Schema trên Table rồi giả định mọi Node đã nhận cấu hình mới ngay lập tức.</p>
+<p>Một Eventstream nhận JSON từ Azure Event Hubs và chuyển đến Eventhouse. Dữ liệu không được xử lý đầy đủ.</p>
+<p>Trong Data Insights, bạn thấy: Ví dụ Deserialization Errors lớn hơn 0 nhưng Data Conversion Errors bằng 0.</p>
+<p>Nên kiểm tra Source Schema hay Destination Data Type?</p>
+<p>Hai loại lỗi xuất hiện ở hai giai đoạn khác nhau.</p>
+<p>Deserialization Error: Xảy ra khi Eventstream không thể đọc hoặc giải mã dữ liệu đầu vào.</p>
+<p>Ví dụ: JSON có DeviceId D001 và Temperature số 85 là ví dụ dữ liệu có thể parse đúng.</p>
+<p>Nhưng Eventstream kỳ vọng một cấu trúc JSON khác.</p>
+<p>Nguyên nhân: Input Format không đúng. JSON không hợp lệ. Schema không khớp. Event có cấu trúc không đồng nhất. Dữ liệu không thể được giải mã theo cấu hình Source.</p>
+<p>Cần kiểm tra Source và Input Schema.</p>
+<p>Data Conversion Error: Xảy ra khi dữ liệu đã được đọc nhưng không thể chuyển sang kiểu dữ liệu mong đợi ở đầu ra.</p>
+<p>Ví dụ: Nếu Temperature là chuỗi Very Hot thì có thể parse JSON nhưng không đổi được sang số.</p>
+<p>Trong khi Output Schema quy định: Đích Temperature kiểu Integer.</p>
+<p>Dữ liệu có thể được giải mã thành công nhưng thất bại khi chuyển String sang Integer.</p>
+<p>Cần kiểm tra: Manage Fields. Cast Data Type. Transformation. Output Schema. Destination Mapping.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Không đọc được JSON đầu vào: Deserialization Error. Đọc được JSON nhưng không đổi được kiểu dữ liệu: Data Conversion Error. Muốn kiểm tra dữ liệu đang vào: Input Events. Muốn kiểm tra dữ liệu đã ra: Output Events. Không sửa Destination Data Type khi lỗi thực tế xảy ra ở bước Deserialization.</p>
+<p>Một Eventstream nhận dữ liệu từ Azure Event Hubs. Administrator quan sát: Incoming Messages tăng nhưng Outgoing Messages bằng 0.</p>
+<p>Điều này có nghĩa là Azure Event Hubs không gửi dữ liệu hay Eventstream đang gặp vấn đề?</p>
+<p>Incoming và Outgoing đo dữ liệu tại hai vị trí khác nhau. Nếu Incoming tăng nhưng Outgoing bằng 0, cần điều tra các bước xử lý trung gian hoặc Destination.</p>
+<p>Quy trình: Sự kiện từ Azure Event Hubs qua Eventstream Source, Transformation, Derived Stream rồi Destination. Kiểm tra từng điểm.</p>
+<p>Có thể kiểm tra từng Node.</p>
+<p>Trường hợp 1 – Source không nhận dữ liệu</p>
+<p>Kiểm tra: Event Hubs có thực sự có Events không? Connection có hợp lệ không? Consumer Group. Authentication. Event Hubs Source Configuration.</p>
+<p>Trường hợp 2 – Source nhận nhưng Processing thất bại</p>
+<p>Kiểm tra: Runtime Errors. Deserialization Errors. Data Conversion Errors. Query Processing Errors.</p>
+<p>Trường hợp 3 – Processing thành công nhưng Destination không nhận</p>
+<p>Kiểm tra: Destination Status. Destination Connection. Destination Permissions. Schema Mapping. Destination Configuration.</p>
+<p>Các chỉ số quan trọng: IncomingMessages: Số Messages đi vào Eventstream. OutgoingMessages: Số Messages đi ra. Input events: Số Events được Processor nhận. Output events: Số Events được Processor xuất. Backlogged input events: Số Events đang chờ xử lý. Runtime errors: Lỗi trong quá trình xử lý.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Incoming = 0: kiểm tra Source. Incoming tăng, Outgoing = 0: kiểm tra Processing. Input Events tăng, Output Events = 0: kiểm tra Processor và Transformation. Output Events tăng nhưng Destination không có dữ liệu: kiểm tra Routing và Destination. Không kết luận Source lỗi chỉ vì Destination không nhận dữ liệu.</p>
+<p>Một Eventstream đang nhận 50.000 Events mỗi phút. Administrator thấy: Backlogged Input Events tăng và Watermark Delay là một trăm hai mươi giây.</p>
+<p>Họ cho rằng hệ thống đang mất dữ liệu vì hai chỉ số đều tăng.</p>
+<p>Có đúng không?</p>
+<p>Backlog và Watermark Delay là hai chỉ số phản ánh tình trạng xử lý chậm, không tự động đồng nghĩa với Data Loss.</p>
+<p>Backlogged Input Events: Số sự kiện đang chờ được xử lý.</p>
+<p>Ví dụ: Nguồn gửi năm mươi nghìn event mỗi phút, hệ thống xử lý ba mươi nghìn nên backlog tăng.</p>
+<p>Processor không theo kịp tốc độ đầu vào.</p>
+<p>Nguyên nhân có thể là: Transformation quá phức tạp. Destination xử lý chậm. Processing Capacity không đủ. Quá nhiều Events đồng thời.</p>
+<p>Watermark Delay: Thể hiện độ trễ giữa thời điểm sự kiện được tạo và thời điểm xử lý.</p>
+<p>Ví dụ: Event Time 10 giờ, Processing Time 10 giờ 02 phút minh họa độ trễ khoảng một trăm hai mươi giây.</p>
+<p>Nếu Watermark Delay tăng liên tục, hệ thống có thể đang bị tụt lại so với nguồn dữ liệu.</p>
+<p>Cách xử lý: Kiểm tra từng Node. Kiểm tra Input/Output Metrics. Kiểm tra Runtime Logs. Giảm Transformation không cần thiết. Xem xét chia luồng. Kiểm tra Capacity và Destination Throughput.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Backlog tăng: xử lý không theo kịp Input. Watermark Delay tăng: độ trễ xử lý tăng. Runtime Errors tăng: có lỗi thực thi. Data Conversion Errors tăng: dữ liệu không phù hợp Output Schema. Không kết luận Data Loss chỉ từ Backlog hoặc Watermark Delay.</p>
+<p>Change Data Capture, viết tắt CDC. Change là thay đổi, Data là dữ liệu, Capture là ghi nhận. CDC nhận biết dữ liệu thêm, sửa, xóa khi nguồn hỗ trợ.</p>
+<p>Một Eventstream sử dụng CDC Source từ cơ sở dữ liệu. Khi Publish, Eventstream bắt đầu Ingest dữ liệu nhưng một số sự kiện Snapshot ban đầu không xuất hiện trong Eventhouse.</p>
+<p>Administrator kiểm tra thấy Source vẫn có dữ liệu và Destination cũng không báo lỗi.</p>
+<p>Nguyên nhân có thể là gì?</p>
+<p>Thứ tự khởi động Ingestion và Routing có thể không đồng bộ hoàn toàn.</p>
+<p>Khi Publish Eventstream: Backend Ingestion bắt đầu hoạt động. Backend Routing cũng bắt đầu hoạt động. Ingestion có thể bắt đầu nhanh hơn Routing.</p>
+<p>Vì vậy, một số dữ liệu ban đầu có thể được đưa vào Eventstream nhưng chưa được chuyển đến Destination.</p>
+<p>Điều này đặc biệt đáng chú ý với CDC Source, khi Initial Snapshot có thể xuất hiện trước khi Routing được khởi tạo đầy đủ.</p>
+<p>Microsoft đưa ra cách xử lý: Khi cấu hình Eventhouse hoặc Lakehouse Destination ở chế độ Event processing before ingestion, bỏ chọn Activate ingestion after adding the data source. Publish Eventstream. Sau khi Publish, kích hoạt Ingestion thủ công. Sử dụng Custom time và chọn Timestamp sớm hơn để xử lý lại dữ liệu ban đầu.</p>
+<p>Sơ đồ: CDC source bắt đầu ingestion và Initial Snapshot trong lúc routing chưa sẵn sàng; sự kiện đầu tiên có thể chưa được chuyển đi.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Chỉ thiếu dữ liệu ban đầu sau Publish: kiểm tra Startup Timing. Muốn đảm bảo Snapshot được Route: kiểm soát thời điểm Activate Ingestion. Muốn xử lý lại dữ liệu ban đầu: Custom time. Muốn tránh mất Events trong lúc Routing khởi tạo: kích hoạt Ingestion sau khi Publish. Không mặc định mọi trường hợp thiếu dữ liệu đều do Schema Mapping hoặc Destination Connection.</p>
+<p>Một Lakehouse có bảng Delta Orders. Developer kết nối SQL Analytics Endpoint và chạy: UPDATE dbo.Orders đặt Status Completed cho OrderID 1001 không dùng để sửa Delta qua Lakehouse SQL endpoint.</p>
+<p>Lệnh bị từ chối. Developer cho rằng tài khoản thiếu quyền UPDATE.</p>
+<p>Có phải chỉ cần cấp thêm quyền là được không?</p>
+<p>SQL Analytics Endpoint của Lakehouse là môi trường Read-only đối với dữ liệu Delta. Đây không đơn thuần là vấn đề Permission.</p>
+<p>Phải phân biệt hai thành phần: Lakehouse SQL Analytics Endpoint</p>
+<p>Hỗ trợ: SELECT. JOIN. GROUP BY. CREATE VIEW. CREATE FUNCTION. Object-level Security.</p>
+<p>Không hỗ trợ thao tác thay đổi dữ liệu hoặc cấu trúc bảng như: INSERT. UPDATE. DELETE. CREATE TABLE. ALTER TABLE. DROP TABLE.</p>
+<p>Muốn thay đổi dữ liệu Delta, sử dụng Spark.</p>
+<p>Ví dụ: Trong Notebook dùng DeltaTable.forName lấy Orders, update với OrderID bằng 1001 và Status Completed.</p>
+<p>Fabric Warehouse: Là hệ thống Data Warehouse hỗ trợ các thao tác T-SQL ghi dữ liệu được hỗ trợ: INSERT. UPDATE. DELETE. MERGE. CREATE TABLE. DROP TABLE.</p>
+<p>Tuy nhiên, Warehouse cũng không hỗ trợ toàn bộ T-SQL của SQL Server.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Data Manipulation Language, viết tắt DML. Data là dữ liệu, Manipulation là thao tác, Language là ngôn ngữ. DML dùng thêm, cập nhật hoặc xóa dữ liệu.</p>
+<p>Muốn SELECT dữ liệu Lakehouse: SQL Analytics Endpoint. Muốn UPDATE Delta Table: Spark. Muốn DELETE dữ liệu Lakehouse: Spark. Muốn thực hiện DML trong môi trường Warehouse: Warehouse. Muốn tạo View trên dữ liệu Lakehouse: SQL Analytics Endpoint. Không cấp thêm Permission với hy vọng vượt qua giới hạn Read-only của SQL Analytics Endpoint.</p>
+<p>Một Developer chuyển Stored Procedure từ SQL Server sang Fabric Warehouse. Một số lệnh chạy thành công, nhưng các lệnh khác báo:</p>
+<p>The statement is not supported là dấu hiệu cần đối chiếu khả năng T-SQL của engine.</p>
+<p>Developer cho rằng đây là lỗi cú pháp SQL.</p>
+<p>Có đúng không?</p>
+<p>Fabric Warehouse sử dụng T-SQL nhưng không hỗ trợ toàn bộ SQL Server T-SQL Surface Area.</p>
+<p>Cú pháp hợp lệ trong SQL Server chưa chắc được hỗ trợ trong Fabric Warehouse.</p>
+<p>Một số lệnh và tính năng cần đặc biệt lưu ý: General Availability, viết tắt GA. General là rộng rãi, Availability là khả dụng. Tính năng đã phát hành chính thức.</p>
+<p>SELECT: Supported. INSERT: Supported. UPDATE: Supported. DELETE: Supported. MERGE: GA. CREATE TABLE: Supported. Stored Procedures: Supported. Triggers: Not supported. Synonyms: Not supported. CREATE USER: Not supported. Recursive Queries: Not supported. Materialized Views: Not supported. SET ROWCOUNT: Not supported. SET TRANSACTION ISOLATION LEVEL: Not supported.</p>
+<p>Một số giới hạn khác: Common Table Expression, viết tắt CTE. Common là dùng chung, Table là bảng, Expression là biểu thức. CTE định nghĩa tập kết quả có tên trong câu lệnh SQL.</p>
+<p>Extensible Markup Language, viết tắt XML. Extensible là có thể mở rộng, Markup là đánh dấu, Language là ngôn ngữ. XML dùng biểu diễn dữ liệu có cấu trúc.</p>
+<p>FOR JSON phải là toán tử cuối cùng của Query, không sử dụng trong Subquery. FOR XML không được hỗ trợ. VECTOR Data Type không được hỗ trợ. Nested CTE hiện là Preview. Một số ALTER TABLE chỉ hỗ trợ một tập hợp giới hạn.</p>
+<p>Ví dụ: CREATE TRIGGER trg_Order AFTER INSERT trên dbo.Orders là ví dụ không được hỗ trợ trong Fabric Warehouse theo nguồn.</p>
+<p>Nếu cần xử lý tự động sau khi dữ liệu được Insert, có thể xem xét: Pipeline. Stored Procedure được gọi từ Pipeline. Event-driven Orchestration. Các cơ chế xử lý dữ liệu phù hợp khác.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>SQL Server chạy được nhưng Warehouse không chạy: kiểm tra T-SQL Surface Area. Muốn Trigger: không chọn Fabric Warehouse. Muốn MERGE: được hỗ trợ. Muốn Recursive CTE: không được hỗ trợ. Muốn dùng CREATE USER: không được hỗ trợ. Không nhầm lỗi Unsupported Feature với lỗi Syntax.</p>
+<p>Một Warehouse đang nạp 1 triệu dòng CSV bằng: COPY INTO dbo.Orders đọc file CSV từ thư mục storage nguồn.</p>
+<p>Quá trình thất bại: Bulk load data conversion error, type mismatch or invalid character, yêu cầu kiểm tra kiểu và ký tự dữ liệu.</p>
+<p>Developer đề xuất tăng MAXERRORS lên 10.000 để bỏ qua các dòng lỗi.</p>
+<p>Đây có phải cách khắc phục đúng không?</p>
+<p>MAXERRORS không sửa dữ liệu sai. Nó chỉ cho phép quá trình Ingestion chấp nhận một số lượng Row-level Errors trong giới hạn cấu hình.</p>
+<p>Giả sử bảng đích: Bảng đích có OrderID INT, Amount DECIMAL precision 18 scale 2, Quantity INT.</p>
+<p>Nhưng CSV chứa: Dòng 1001 có Amount 250,50 và Quantity 2. Dòng 1002 có Amount N/A, dòng 1003 có Quantity ABC. Hai dòng sau không phù hợp kiểu số.</p>
+<p>Có hai lỗi: N/A không chuyển được thành DECIMAL. ABC không chuyển được thành INT.</p>
+<p>Cách xử lý nên là xác định các dòng lỗi trước.</p>
+<p>Sử dụng: MAXERRORS: số lượng Row-level Errors được chấp nhận. ERRORFILE: vị trí lưu Rejected Rows và Error Details.</p>
+<p>Ví dụ: COPY INTO có thể đặt FILE_TYPE CSV, MAXERRORS 10 và ERRORFILE tới nơi lưu lỗi, nếu nghiệp vụ cho phép bỏ qua số lỗi đó.</p>
+<p>Nếu cấu hình này: Có 5 dòng lỗi: có thể hoàn thành nếu các lỗi nằm trong phạm vi được hỗ trợ. Có 10 dòng lỗi: vượt điều kiện thành công của cấu hình trên. Có 11 dòng lỗi: thất bại.</p>
+<p>Theo tài liệu Microsoft, số dòng bị loại phải nhỏ hơn MAXERRORS thì Load mới thành công.</p>
+<p>Sau đó có thể đọc: Dữ liệu lỗi dưới _rejectedrows theo timestamp và statement_id, gồm error.jsonl và row.csv.</p>
+<p>error.jsonl chứa thông tin chẩn đoán; row.csv chứa các dòng dữ liệu bị từ chối.</p>
+<p>JSON Lines, viết tắt JSONL. Mỗi dòng văn bản chứa một giá trị JSON độc lập.</p>
+<p>Một số bẫy quan trọng: ERRORFILE phải được cấu hình trong cùng Storage Location dùng để đọc Source. Identity truy cập Source phải có quyền tạo Folder và File ở Error Path. Cơ chế Rejected Rows này áp dụng cho CSV và JSONL trong các T-SQL Ingestion Patterns được hỗ trợ. Không áp dụng theo cùng cách cho Pipeline Ingestion, Parquet hoặc Delta Ingestion.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Dữ liệu sai kiểu: kiểm tra Source Data và Target Schema. Muốn cho phép một số dòng lỗi: MAXERRORS. Muốn biết dòng nào lỗi: ERRORFILE. Muốn xem nội dung dòng bị từ chối: row.csv hoặc row.jsonl. File có Header bị đọc thành dữ liệu: kiểm tra FIRSTROW. Không dùng MAXERRORS để che giấu lỗi dữ liệu nghiêm trọng.</p>
+<p>Một ứng dụng đã kết nối Fabric Warehouse bình thường trong nhiều ngày. Đột nhiên các truy vấn bắt đầu thất bại, mặc dù: Không thay đổi User Permissions. Không thay đổi Firewall. Không thay đổi Connection String. Không thay đổi SQL Code.</p>
+<p>Administrator muốn chạy lại truy vấn liên tục.</p>
+<p>Có nên làm vậy không?</p>
+<p>Có thể đây là Transient Connection Error, tức lỗi kết nối tạm thời do hệ thống hoặc tài nguyên dịch vụ.</p>
+<p>Theo hướng dẫn Microsoft: Kiểm tra Warehouse có đang Paused không. Không Retry ngay lập tức. Chờ khoảng 5–10 phút. Thiết lập Connection mới. Thử lại Query. Nếu cần, thử bằng một Client khác.</p>
+<p>Nguyên nhân có thể liên quan đến: Hệ thống tái phân bổ tài nguyên. Dịch vụ tự động Restart. Thay đổi tài nguyên phía Backend. Gián đoạn kết nối tạm thời.</p>
+<p>Nếu lỗi kéo dài, cần tiếp tục kiểm tra trạng thái Warehouse, kết nối và các thông tin chẩn đoán.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Kết nối từng hoạt động bình thường rồi đột ngột lỗi: xem xét Transient Error. Warehouse Paused: Resume. Lỗi Permission liên tục: kiểm tra quyền. Lỗi Connection String: kiểm tra Endpoint. Không Retry liên tục ngay khi gặp lỗi kết nối tạm thời.</p>
+<p>Một Query trong Warehouse có nhiều JOIN, GROUP BY và ORDER BY. Khi thực thi, hệ thống báo lỗi liên quan đến tempdb hết dung lượng.</p>
+<p>Administrator kiểm tra thấy Warehouse vẫn còn nhiều dung lượng lưu trữ.</p>
+<p>Tại sao Query vẫn thất bại?</p>
+<p>Storage dùng để lưu dữ liệu và tempdb dùng để phục vụ xử lý truy vấn là hai vấn đề khác nhau.</p>
+<p>tempdb là System Database được Engine sử dụng cho các thao tác lưu trữ tạm thời trong quá trình Query Execution.</p>
+<p>Nguyên nhân: JOIN quá phức tạp. GROUP BY trên quá nhiều cột. ORDER BY trên kết quả lớn. Statistics không được cập nhật. Nhiều Query chạy đồng thời.</p>
+<p>Cách khắc phục: Kiểm tra Column Statistics. Cập nhật Statistics sau các DML lớn. Giảm số cột trong GROUP BY và ORDER BY nếu không cần thiết. Giảm lượng dữ liệu trung gian. Thử chạy lại khi ít Query khác đang hoạt động.</p>
+<p>Một ví dụ: Thay vì:</p>
+<p>Ví dụ GROUP BY CustomerID, ProductID, Region, Category, OrderDate rồi SUM Amount có thể tạo lượng dữ liệu trung gian lớn.</p>
+<p>Hãy chỉ GROUP BY những Dimension thực sự cần cho báo cáo.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>tempdb hết dung lượng: tối ưu Query và Statistics. Warehouse Storage đầy: xử lý Storage Consumption. Query chậm do Statistics cũ: cập nhật Statistics. Query thất bại do nhiều truy vấn đồng thời: giảm Concurrency. Không nhầm TempDB Space với dung lượng lưu trữ bảng.</p>
+<p>Một Lakehouse có Shortcut đến thư mục trong OneLake của Workspace khác. Sau khi đội Data Engineering đổi tên thư mục nguồn, Shortcut vẫn xuất hiện trong Lakehouse nhưng truy vấn dữ liệu thất bại.</p>
+<p>Có cần xóa và tạo lại toàn bộ Lakehouse không?</p>
+<p>Shortcut là một tham chiếu đến Target Path, không phải bản sao dữ liệu. Khi Target Path bị Move, Rename hoặc Delete, Shortcut có thể bị Broken.</p>
+<p>Phân biệt: Shortcut Path: vị trí Shortcut xuất hiện. Target Path: vị trí dữ liệu thực tế.</p>
+<p>Ví dụ: Lakehouse A có Tables/OrdersShortcut trỏ tới Tables/Orders của Lakehouse B.</p>
+<p>Nếu đổi tên: Khi nguồn đổi Tables/Orders thành Tables/SalesOrders, path cũ không còn đúng.</p>
+<p>Shortcut vẫn tham chiếu đường dẫn cũ.</p>
+<p>Cách xử lý: Xác định Target Path mới. Kiểm tra dữ liệu nguồn còn tồn tại. Kiểm tra quyền truy cập. Cập nhật hoặc tạo lại Shortcut với Target Path mới. Kiểm tra lại Metadata và Schema.</p>
+<p>Uniform Resource Locator, viết tắt URL. Uniform là thống nhất, Resource là tài nguyên, Locator là địa chỉ định vị. Đây là địa chỉ tài nguyên.</p>
+<p>Một chi tiết đáng chú ý: Khi Shortcut Target được đổi tên hoặc cập nhật URL, SQL Analytics Endpoint có thể tạm thời chuyển sang Single-user Mode để xác thực Target mới. Trong thời gian này, truy vấn có thể bị chặn, thường chỉ kéo dài vài giây nhưng có thể đến 5 phút.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Shortcut bị Broken do Target bị Rename: sửa Target Path. Target bị Delete: khôi phục hoặc tạo Target mới. Shortcut bị Delete: dữ liệu gốc vẫn còn. Muốn truy vấn lại: kiểm tra Shortcut và Metadata. Không tạo lại toàn bộ Lakehouse chỉ vì một Shortcut bị Broken.</p>
+<p>Một người dùng có quyền Read trên Lakehouse A. Lakehouse A có Shortcut đến Lakehouse B.</p>
+<p>Người dùng truy vấn Shortcut nhưng nhận Access Denied.</p>
+<p>Administrator cho rằng đã cấp quyền Read trên Lakehouse A nên người dùng phải đọc được dữ liệu.</p>
+<p>Có đúng không?</p>
+<p>Shortcut Access phụ thuộc cả Shortcut Path và Target Path.</p>
+<p>Có quyền trên nơi đặt Shortcut không đồng nghĩa có quyền trên dữ liệu nguồn.</p>
+<p>Ví dụ: Shortcut Orders của Lakehouse A trỏ đến bảng Orders của Lakehouse B. Quyền consumer không tự cấp quyền ở producer.</p>
+<p>Muốn đọc dữ liệu, cần kiểm tra: Quyền tại Lakehouse A. Quyền OneLake Security trên Shortcut Path. Quyền đọc tại Lakehouse B. Quyền OneLake Security trên Target Path.</p>
+<p>Nguyên tắc: Quyền truy cập thực tế bị giới hạn bởi phạm vi quyền chặt chẽ hơn giữa Shortcut Path và Target Path.</p>
+<p>Ví dụ: Với Read, Target Path là Read; Kết quả là Read. Với ReadWrite, Target Path là Read; Kết quả là Chỉ Read. Với Read, Target Path là ReadWrite; Kết quả là Chỉ Read. Với ReadWrite, Target Path là ReadWrite; Kết quả là ReadWrite.</p>
+<p>Nếu muốn ghi dữ liệu qua Shortcut, cần quyền ghi ở cả hai phía.</p>
+<p>Một điểm quan trọng: Với các Item chưa hỗ trợ OneLake Security, cần kiểm tra ReadAll thay vì mặc định chỉ kiểm tra quyền Read.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Có quyền Read trên Lakehouse A nhưng không có quyền nguồn: Access Denied. Có quyền ghi trên Shortcut Path nhưng nguồn chỉ Read: không thể ghi. Muốn đọc dữ liệu: kiểm tra quyền cả hai Path. Muốn ghi dữ liệu: cần Write phù hợp ở cả hai Path. Không chỉ kiểm tra Workspace Role của Consumer Workspace.</p>
+<p>Một Lakehouse có 20 Shortcuts đến Azure Data Lake Storage. Tất cả đều sử dụng cùng một Cloud Connection do một nhân viên tạo.</p>
+<p>Nhân viên đó rời công ty. Sau đó nhiều Shortcut bắt đầu lỗi Authentication.</p>
+<p>Có cần tạo lại từng Shortcut không?</p>
+<p>Shortcut có thể sử dụng Shared Cloud Connection. Nếu Connection bị Broken, nhiều Shortcut dùng chung Connection cũng có thể bị ảnh hưởng.</p>
+<p>Fabric cung cấp giao diện quản lý Connection tập trung.</p>
+<p>Truy cập: Shortcut connections là nơi quản lý kết nối.</p>
+<p>Tại đây có thể: Xem các Cloud Connections. Xem số lượng Shortcut sử dụng từng Connection. Xác định Connection cần xử lý. Thay thế Connection bị Broken.</p>
+<p>Quy trình: Khi báo Action required, chọn Replace để dùng connection hợp lệ hiện có hoặc tạo mới, rồi lưu.</p>
+<p>Khi Connection mới được thiết lập thành công, các Shortcut sử dụng Connection cũ sẽ được cập nhật theo Connection mới.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Một Connection hỏng, nhiều Shortcut lỗi: kiểm tra Shared Connection. Người tạo Connection rời tổ chức: thay thế Connection. Credentials hết hạn: cập nhật Authentication. Muốn sửa hàng loạt Shortcut: Replace Shared Connection. Không xóa từng Shortcut nếu nguyên nhân chung nằm ở Connection.</p>
+<p>Một Shortcut hoạt động bình thường khi sử dụng Spark và User Identity. Sau khi chuyển SQL Analytics Endpoint sang Delegated Identity Mode, truy vấn Shortcut bị Access Denied.</p>
+<p>Row-Level Security, viết tắt RLS. Row là dòng, Level là cấp, Security là bảo mật. RLS giới hạn dòng dữ liệu.</p>
+<p>Column-Level Security, viết tắt CLS. Column là cột, Level là cấp, Security là bảo mật. CLS giới hạn quyền theo cột.</p>
+<p>Source Lakehouse đang áp dụng OneLake Security với RLS và CLS.</p>
+<p>Developer cho rằng cần cấp thêm quyền Admin cho Consumer Workspace.</p>
+<p>Có đúng không?</p>
+<p>Passthrough và Delegated là hai cơ chế xác thực khác nhau. Ngoài ra, SQL Analytics Endpoint có giới hạn riêng khi truy cập Shortcut trong Delegated Mode.</p>
+<p>Passthrough Authentication: Sử dụng danh tính người đang truy cập để kiểm tra quyền tại Target.</p>
+<p>Passthrough chuyển danh tính người dùng qua Consumer Lakehouse và Shortcut đến Source Lakehouse để kiểm tra quyền.</p>
+<p>Phù hợp khi muốn nguồn dữ liệu tiếp tục kiểm soát quyền của từng người dùng.</p>
+<p>Delegated Authentication: Sử dụng một danh tính hoặc Credential được cấu hình trước.</p>
+<p>Ví dụ: Service Principal. Organizational Account. Account Key.</p>
+<p>Delegated dùng delegated connection tới nguồn thay vì chuyển danh tính người dùng theo cùng cách.</p>
+<p>Phù hợp khi muốn tách quyền truy cập nguồn khỏi từng người dùng cuối.</p>
+<p>Đặc biệt, có các quy tắc: Simple Storage Service, thường gọi Amazon S3. Simple là đơn giản, Storage là lưu trữ, Service là dịch vụ. Đây là dịch vụ lưu trữ đối tượng.</p>
+<p>Same-tenant OneLake to OneLake: Passthrough hoặc Delegated. Cross-tenant OneLake to OneLake: Delegated. External Shortcut (ADLS/S3...): Delegated.</p>
+<p>Trường hợp đặc biệt trong đề thi: Object-Level Security, viết tắt OLS. Object là đối tượng, Level là cấp, Security là bảo mật. OLS giới hạn quyền đối với bảng hoặc đối tượng.</p>
+<p>SQL Analytics Endpoint ở Delegated Identity Mode không hỗ trợ truy vấn Shortcut nếu Source Table có OneLake Security RLS, CLS hoặc OLS.</p>
+<p>Cách khắc phục: Nếu muốn giữ OneLake Security: chuyển SQL Analytics Endpoint sang User Identity Mode. Nếu bắt buộc dùng Delegated Mode: loại bỏ OneLake Security Rules tại Source và triển khai cơ chế lọc tương ứng bằng SQL RLS, CLS hoặc Dynamic Data Masking ở Consumer Endpoint.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn dùng quyền của người truy cập tại nguồn: Passthrough. Muốn dùng Credential cố định: Delegated. Cross-tenant Shortcut: Delegated. External Shortcut: Delegated. Shortcut lỗi trong Delegated SQL Endpoint khi Source có OneLake RLS/CLS/OLS: kiểm tra Security Mode. Không cấp Admin chỉ để vượt qua giới hạn tương thích giữa Delegated Mode và OneLake Security.</p>

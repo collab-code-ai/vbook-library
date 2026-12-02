@@ -1,0 +1,394 @@
+<p>Đối với xử lý batch trong Fabric, cần chọn đúng kho dữ liệu và công cụ biến đổi, đồng thời bảo đảm dữ liệu đầy đủ, đúng kiểu và không bị trùng.</p>
+<p>JavaScript Object Notation, viết tắt JSON. JavaScript là tên ngôn ngữ, Object là đối tượng, Notation là cách biểu diễn. JSON biểu diễn dữ liệu có cấu trúc.</p>
+<p>Structured Query Language, viết tắt SQL. Structured là có cấu trúc, Query là truy vấn, Language là ngôn ngữ. SQL dùng để truy vấn và thao tác dữ liệu.</p>
+<p>Comma-Separated Values, viết tắt CSV. Comma là dấu phẩy, Separated là phân tách, Values là giá trị. CSV là định dạng văn bản dạng bảng.</p>
+<p>Business Intelligence, viết tắt BI. Business là nghiệp vụ, Intelligence là khả năng phân tích và khai thác thông tin. Power BI là tên sản phẩm phân tích dữ liệu của Microsoft.</p>
+<p>Một công ty có dữ liệu từ SQL Server, CSV, JSON và Parquet. Họ cần lưu dữ liệu thô, xử lý bằng PySpark, sau đó tạo các bảng Delta để phục vụ Power BI. Nên chọn Lakehouse hay Warehouse?</p>
+<p>Cả Lakehouse và Warehouse đều hỗ trợ phân tích dữ liệu, SQL và Power BI. Nhưng cách lưu trữ, xử lý và mô hình hóa khác nhau.</p>
+<p>Lakehouse: Phù hợp khi cần: Lưu dữ liệu có cấu trúc, bán cấu trúc và phi cấu trúc. Lưu dữ liệu dạng CSV, JSON, Parquet, Delta. Xử lý dữ liệu bằng Apache Spark. Sử dụng PySpark, Spark SQL. Triển khai Medallion Architecture. Kết hợp Data Engineering và Data Science.</p>
+<p>Lakehouse sử dụng Delta Lake làm định dạng bảng mặc định.</p>
+<p>Warehouse: Phù hợp khi cần: Transact-SQL, viết tắt T-SQL, là phần mở rộng SQL của Microsoft.</p>
+<p>Lưu dữ liệu phân tích có cấu trúc. Xây dựng mô hình quan hệ. Sử dụng T-SQL để truy vấn và biến đổi. Xây dựng Fact và Dimension. Quản lý dữ liệu theo hướng SQL-centric. Sử dụng Stored Procedures, Views và các thao tác SQL được hỗ trợ.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Dữ liệu đa dạng, cần Spark/PySpark: Lakehouse. Dữ liệu quan hệ, ưu tiên T-SQL: Warehouse. Cần xử lý JSON/Parquet phức tạp bằng Spark: Lakehouse. Cần triển khai Star Schema bằng T-SQL: Warehouse. Cần kết hợp Data Engineering và Data Science: Lakehouse. Không mặc định Warehouse tốt hơn Lakehouse chỉ vì cả hai đều có SQL.</p>
+<p>Bạn có một Lakehouse chứa bảng dbo.Customers. Developer muốn sử dụng SQL Analytics Endpoint để chạy: Ví dụ UPDATE dbo.Customers đặt City thành Hanoi cho CustomerID C001.</p>
+<p>Có thể thực hiện trực tiếp không?</p>
+<p>Lakehouse có SQL Analytics Endpoint, nhưng không đồng nghĩa với việc nó là một Warehouse có đầy đủ khả năng ghi T-SQL.</p>
+<p>SQL Analytics Endpoint của Lakehouse chủ yếu cung cấp khả năng truy vấn dữ liệu Delta bằng T-SQL.</p>
+<p>Các thao tác thường dùng: SELECT. JOIN. WHERE. GROUP BY. CREATE VIEW. Các truy vấn phân tích được hỗ trợ.</p>
+<p>Tuy nhiên, SQL Analytics Endpoint là giao diện truy vấn chỉ đọc đối với dữ liệu Lakehouse. Không thể dùng nó để trực tiếp INSERT, UPDATE hoặc DELETE dữ liệu Delta Tables.</p>
+<p>Muốn thay đổi dữ liệu Lakehouse, có thể sử dụng: Notebook với PySpark. Spark SQL. Dataflow Gen2. Pipeline với các phương thức ghi dữ liệu phù hợp.</p>
+<p>Ví dụ dùng Spark SQL: Dùng Spark SQL hỗ trợ Delta để UPDATE Customers với cùng điều kiện, không thực hiện qua SQL Analytics Endpoint.</p>
+<p>Đoạn này được thực thi trong môi trường Spark SQL có hỗ trợ Delta Lake, không phải SQL Analytics Endpoint.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Truy vấn Lakehouse bằng T-SQL: SQL Analytics Endpoint. Update Delta Table: Spark SQL/PySpark. INSERT vào Warehouse: T-SQL. MERGE vào Warehouse: T-SQL. Không nhầm SQL Analytics Endpoint với Warehouse SQL Engine.</p>
+<p>Internet of Things, viết tắt IoT. Internet là mạng kết nối, Things là thiết bị hoặc vật thể. IoT kết nối thiết bị tạo dữ liệu sự kiện.</p>
+<p>Một hệ thống giám sát máy móc tạo ra hàng triệu sự kiện IoT mỗi giờ. Công ty cần truy vấn dữ liệu theo thời gian, tìm bất thường trong vài giây và xây dựng Real-Time Dashboard. Nên lưu dữ liệu chính trong Eventhouse hay Lakehouse?</p>
+<p>Cả hai đều có thể lưu dữ liệu dạng Delta và phục vụ phân tích. Nhưng Eventhouse được tối ưu cho dữ liệu sự kiện và truy vấn thời gian thực.</p>
+<p>Eventhouse: Được xây dựng cho Real-Time Intelligence.</p>
+<p>Phù hợp với: Kusto Query Language, viết tắt KQL. Kusto là tên công nghệ, Query là truy vấn, Language là ngôn ngữ. KQL dùng truy vấn sự kiện trong Eventhouse.</p>
+<p>Telemetry. IoT Events. Application Logs. Clickstream. Time-series Data. Truy vấn KQL. Phân tích dữ liệu với độ trễ thấp.</p>
+<p>Eventhouse sử dụng KQL Database và Kusto Query Language.</p>
+<p>Lakehouse: Phù hợp với: Batch Processing. Lưu dữ liệu lịch sử. Delta Tables. Spark Processing. Medallion Architecture. Phân tích dữ liệu kết hợp nhiều nguồn.</p>
+<p>Một kiến trúc có thể kết hợp hai loại: Sự kiện IoT đi qua Eventstream tới Eventhouse và Real-Time Dashboard. Dữ liệu Eventhouse có thể được cung cấp trong OneLake qua OneLake Availability để Lakehouse phục vụ phân tích lịch sử.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Hàng triệu sự kiện liên tục, cần truy vấn KQL: Eventhouse. Cần xử lý Batch và PySpark: Lakehouse. Cần Real-Time Dashboard: Eventhouse. Cần phân tích dữ liệu lịch sử với nhiều nguồn: Lakehouse. Cần cả Real-Time và Historical Analytics: kết hợp cả hai. Không chọn Lakehouse chỉ vì nó cũng hỗ trợ Delta Tables.</p>
+<p>Một doanh nghiệp có ba workload: Workload A: lưu dữ liệu CSV, JSON, Parquet và xử lý PySpark. Workload B: lưu Fact/Dimension và thực hiện báo cáo tài chính bằng T-SQL. Workload C: lưu Application Logs, truy vấn các sự kiện trong 15 phút gần nhất.</p>
+<p>Bạn nên chọn ba Data Store nào?</p>
+<p>Không nên cố gắng sử dụng một Data Store cho mọi workload. Fabric cung cấp nhiều loại Data Store chuyên biệt.</p>
+<p>Với A, Data Store là Lakehouse; Lý do là Hỗ trợ dữ liệu đa dạng, Spark và Delta. Với B, Data Store là Warehouse; Lý do là Phù hợp SQL, Fact/Dimension. Với C, Data Store là Eventhouse/KQL Database; Lý do là Tối ưu truy vấn sự kiện và Time-series.</p>
+<p>Một điểm quan trọng: KQL Database là thành phần lưu trữ và truy vấn dữ liệu trong Eventhouse. Không nên xem KQL Database và Eventhouse là hai sản phẩm hoàn toàn tách biệt trong tình huống này.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>PySpark và Medallion: Lakehouse. SQL-centric Analytics: Warehouse. Logs, Telemetry, Time-series: Eventhouse. Truy vấn T-SQL không có nghĩa luôn phải dùng Warehouse vì Lakehouse cũng có SQL Analytics Endpoint. Cần ghi dữ liệu bằng T-SQL: Warehouse phù hợp hơn Lakehouse SQL Analytics Endpoint.</p>
+<p>Một công ty nhận dữ liệu từ Excel, SharePoint và SQL Server. Họ cần loại bỏ dòng trùng lặp, đổi kiểu dữ liệu, chuẩn hóa tên cột và nạp kết quả vào Lakehouse. Developer đề xuất sử dụng PySpark Notebook. Có phải đây là lựa chọn tốt nhất không?</p>
+<p>Notebook có khả năng xử lý rất linh hoạt, nhưng không phải bài toán nào cũng cần viết code.</p>
+<p>Dataflow Gen2: Sử dụng Power Query để xử lý dữ liệu theo hướng Low-code/No-code.</p>
+<p>Phù hợp với: Kết nối nhiều nguồn dữ liệu. Làm sạch dữ liệu. Thay đổi kiểu dữ liệu. Lọc và loại bỏ bản ghi. Merge và Append Queries. Unpivot/Pivot. Chuẩn hóa cấu trúc dữ liệu. Nạp dữ liệu vào Lakehouse hoặc Warehouse.</p>
+<p>Notebook: Phù hợp với: PySpark. Spark SQL. Xử lý dữ liệu lớn và phức tạp. Logic biến đổi chuyên biệt. Tích hợp thư viện Python. Xử lý dữ liệu bán cấu trúc với nhiều quy tắc tùy chỉnh.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Excel, SQL, SharePoint và biến đổi trực quan: Dataflow Gen2. Xử lý hàng tỷ bản ghi bằng Spark: Notebook. Cần Python library chuyên biệt: Notebook. Cần Power Query và nhiều Connector: Dataflow Gen2. Không chọn Notebook chỉ vì nó có khả năng thực hiện mọi thao tác mà Dataflow Gen2 làm được.</p>
+<p>Một Dataflow Gen2 kết nối SQL Server có 100 triệu bản ghi. Bạn cần lọc dữ liệu theo ngày, đổi tên cột và tính tổng doanh thu. Developer thực hiện tất cả các phép biến đổi trong Power Query mà không kiểm tra Query Folding. Có vấn đề gì?</p>
+<p>Power Query có thể thực hiện phép biến đổi ở hai nơi: Tại nguồn dữ liệu (Source). Trong Power Query Engine.</p>
+<p>Không phải mọi phép biến đổi đều được thực thi tại nguồn.</p>
+<p>Query Folding là cơ chế chuyển các bước biến đổi Power Query thành truy vấn mà nguồn dữ liệu có thể thực thi.</p>
+<p>Ví dụ: SQL Server có một trăm triệu dòng. Power Query yêu cầu lọc ngày, chọn cột và nhóm; nếu fold được thì nguồn thực thi trước khi trả kết quả.</p>
+<p>Nếu Query Folding hoạt động, các phép biến đổi được đẩy xuống SQL Server. Power Query chỉ nhận kết quả đã xử lý.</p>
+<p>Có ba trạng thái: Full Query Folding: Toàn bộ phép biến đổi được thực hiện tại nguồn. Partial Query Folding: Một số phép biến đổi được thực hiện tại nguồn, phần còn lại ở Power Query Engine. No Query Folding: Nguồn trả dữ liệu về, Power Query tự thực hiện toàn bộ phép biến đổi.</p>
+<p>Ví dụ, thay vì lấy 100 triệu dòng về rồi lọc, SQL Server có thể chỉ trả về 100.000 dòng thỏa mãn điều kiện.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn giảm lượng dữ liệu truyền qua mạng: Query Folding. Nguồn SQL Server hỗ trợ phép biến đổi: ưu tiên đẩy xử lý về nguồn. Nguồn CSV/Excel: thường không có Query Folding như nguồn SQL. Một bước M không hỗ trợ Folding: có thể khiến các bước sau không Fold được. Không mặc định mọi bước Power Query đều được đẩy xuống nguồn.</p>
+<p>Một Dataflow Gen2 nạp dữ liệu đơn hàng vào Lakehouse. Bạn muốn mỗi lần Refresh chỉ xử lý dữ liệu thay đổi thay vì đọc lại toàn bộ bảng. Có thể sử dụng Incremental Refresh không?</p>
+<p>Incremental Refresh của Dataflow Gen2 có cơ chế riêng, không hoàn toàn giống Watermark Pattern tự xây dựng trong Pipeline.</p>
+<p>Dataflow Gen2 Incremental Refresh sử dụng các khoảng thời gian (Buckets) để chia dữ liệu.</p>
+<p>Cần cấu hình: DateTime column để lọc dữ liệu. Extract data from the past. Bucket size. Cột xác định dữ liệu đã thay đổi thông qua giá trị lớn nhất.</p>
+<p>Ví dụ: Ví dụ dùng OrderDate, bucket một tháng và phạm vi trích xuất mười hai tháng.</p>
+<p>Dataflow sẽ kiểm tra từng Bucket và xử lý lại Bucket khi phát hiện thay đổi theo cơ chế cấu hình.</p>
+<p>Một điểm đặc biệt: Dataflow Gen2 sử dụng phương thức replace cho dữ liệu trong Bucket được làm mới. Nó không đơn giản là Append những bản ghi mới.</p>
+<p>Các Destination hỗ trợ trực tiếp Incremental Refresh: Fabric Lakehouse. Fabric Warehouse. Azure SQL Database.</p>
+<p>Điều kiện quan trọng: Nguồn nên hỗ trợ Query Folding. Có cột Date, DateTime hoặc DateTimeZone. Destination cần có Fixed Schema. Phải cấu hình Destination cụ thể, không sử dụng Default Destination cho kịch bản này.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Change Data Capture, viết tắt CDC. Change là thay đổi, Data là dữ liệu, Capture là ghi nhận. CDC nhận biết dữ liệu thêm, sửa, xóa khi nguồn hỗ trợ.</p>
+<p>Muốn chỉ xử lý dữ liệu thay đổi theo thời gian trong Dataflow: Incremental Refresh. Muốn quản lý Watermark tùy chỉnh trong Pipeline: Lookup + Copy + Update Watermark. Muốn xử lý Insert, Update, Delete dựa trên Change Feed: CDC. Muốn cập nhật lại một tháng có dữ liệu thay đổi: Incremental Refresh theo Bucket. Muốn xử lý dữ liệu thay đổi ngoài khoảng thời gian đã cấu hình: cần mở rộng thời gian hoặc thiết kế cơ chế bổ sung. Không mặc định Incremental Refresh sẽ phát hiện mọi thay đổi ở mọi cột.</p>
+<p>Một Dataflow Gen2 có nhiều bước Join và Group By. Bạn muốn tận dụng Fabric compute để xử lý các bước trung gian thay vì thực hiện toàn bộ trong Power Query Engine. Có thể sử dụng Staging không?</p>
+<p>Staging trong Dataflow Gen2 không phải là Destination cuối cùng của dữ liệu. Đây là khu vực trung gian phục vụ quá trình thực thi và tối ưu biến đổi.</p>
+<p>Dataflow Gen2 cung cấp Staging Lakehouse và Staging Warehouse nội bộ.</p>
+<p>Khi bật Staging: Dữ liệu trung gian được ghi vào khu vực Staging. Fabric compute có thể xử lý những phép biến đổi tiếp theo. Kết quả cuối cùng được ghi vào Destination đã cấu hình.</p>
+<p>Có thể sử dụng Staging để: Chia nhỏ Dataflow phức tạp. Tận dụng Query Folding trên Staging. Thực hiện Join và Group By hiệu quả hơn. Giảm xử lý trung gian trong Power Query Engine.</p>
+<p>Một điểm dễ nhầm: Staging mặc định được bật cho những Query phù hợp. Khi ghi vào Lakehouse hoặc Destination không phải Warehouse, Staging bị tắt mặc định trong một số cấu hình để tránh overhead không cần thiết. Bạn có thể chủ động bật lại.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Muốn lưu kết quả cuối cùng: Data Destination. Muốn lưu dữ liệu trung gian để xử lý: Staging. Muốn tăng hiệu quả phép biến đổi: kết hợp Staging và Query Folding. Muốn ghi trực tiếp vào Lakehouse: có thể không cần Staging. Không coi Staging Lakehouse là Lakehouse nghiệp vụ mà người dùng có thể tùy ý truy cập.</p>
+<p>Một công ty lưu dữ liệu trong Lakehouse. Developer muốn sử dụng SQL để JOIN, GROUP BY và tạo bảng tổng hợp. Nên dùng T-SQL hay Spark SQL?</p>
+<p>Cả hai đều sử dụng cú pháp SQL, nhưng chạy trên hai SQL Engine khác nhau.</p>
+<p>Spark SQL: Chạy trong Spark Engine.</p>
+<p>Phù hợp với: Truy vấn và biến đổi Delta Tables. Kết hợp với PySpark DataFrame. Xử lý dữ liệu lớn. Tạo, cập nhật và quản lý Delta Tables theo khả năng của Spark/Delta.</p>
+<p>Ví dụ: Spark SQL tạo gold_sales từ silver_sales, nhóm CustomerID và tính SUM Revenue thành TotalRevenue.</p>
+<p>T-SQL: Trong Fabric, T-SQL có hai môi trường quan trọng: Warehouse: hỗ trợ thao tác dữ liệu và các khả năng T-SQL được hỗ trợ. Lakehouse SQL Analytics Endpoint: chủ yếu phục vụ truy vấn chỉ đọc.</p>
+<p>Ví dụ: Create Table As Select, viết tắt CTAS. Create là tạo, Table là bảng, As là dưới dạng, Select là kết quả truy vấn. CTAS tạo bảng từ kết quả truy vấn.</p>
+<p>Warehouse dùng CTAS tạo dbo.GoldSales từ dbo.SilverSales với cùng phép nhóm và tính tổng.</p>
+<p>Đây là CTAS trong Warehouse.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn thao tác trực tiếp Delta Table trong Lakehouse: Spark SQL. Muốn kết hợp Python và SQL: Notebook. Muốn xây dựng Warehouse bằng T-SQL: Warehouse SQL Engine. Muốn truy vấn Lakehouse bằng T-SQL: SQL Analytics Endpoint. Không dùng UPDATE trên Lakehouse SQL Analytics Endpoint như thể đang làm việc với Warehouse.</p>
+<p>Một Eventhouse chứa hàng tỷ Application Logs. Bạn muốn tìm số lượng lỗi theo ứng dụng, theo giờ và lấy sự kiện lỗi mới nhất của mỗi ứng dụng. Developer đề xuất sử dụng T-SQL. Đây có phải lựa chọn phù hợp nhất không?</p>
+<p>KQL được thiết kế cho việc truy vấn dữ liệu dạng sự kiện và chuỗi thời gian trong Eventhouse. T-SQL không phải ngôn ngữ truy vấn chính của KQL Database.</p>
+<p>KQL sử dụng cú pháp Pipeline: KQL lọc ApplicationLogs có Level Error rồi summarize count theo Application và bin Timestamp một giờ.</p>
+<p>Các toán tử quan trọng: where: lọc dữ liệu. project: chọn cột. extend: tạo cột mới. summarize: nhóm và tổng hợp. join: kết hợp dữ liệu. sort by: sắp xếp. take: lấy một số bản ghi. mv-expand: mở rộng mảng hoặc thuộc tính dạng dynamic.</p>
+<p>Để lấy bản ghi mới nhất theo từng Application: Dùng summarize arg_max(Timestamp, *) theo Application để lấy cả bản ghi mới nhất.</p>
+<p>arg_max() trả về bản ghi có giá trị Timestamp lớn nhất trong mỗi nhóm.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Eventhouse và KQL Database: KQL. Warehouse: T-SQL. Lakehouse: Spark SQL, PySpark hoặc T-SQL trên SQL Analytics Endpoint. Muốn nhóm dữ liệu sự kiện theo giờ: KQL summarize kết hợp bin(). Muốn lấy toàn bộ bản ghi mới nhất của mỗi nhóm: arg_max(), không chỉ max(). Không dùng max(Timestamp) nếu cần lấy thêm các cột của bản ghi tương ứng.</p>
+<p>Dữ liệu đã tồn tại trong Azure Data Lake Storage Gen2. Công ty muốn sử dụng dữ liệu này trong Fabric Lakehouse nhưng không muốn sao chép dữ liệu, không muốn phát sinh thêm bản lưu trữ và muốn dữ liệu luôn phản ánh nguồn. Nên sử dụng Shortcut hay Copy Activity?</p>
+<p>Cả hai đều giúp đưa dữ liệu nguồn vào phạm vi sử dụng của Fabric, nhưng Shortcut không thực hiện Data Movement như Copy Activity.</p>
+<p>OneLake Shortcut: Tạo tham chiếu tới dữ liệu nguồn. Không tạo thêm một bản sao dữ liệu. Dữ liệu vẫn nằm tại nguồn. Có thể truy cập thông qua OneLake. Phù hợp với Zero-copy Data Access.</p>
+<p>Copy Activity: Đọc dữ liệu từ nguồn. Di chuyển dữ liệu sang Destination. Có thể chuyển đổi định dạng. Có thể cấu hình lịch chạy và điều phối. Phù hợp khi cần tạo bản dữ liệu độc lập tại Fabric.</p>
+<p>Ví dụ: Azure Data Lake Storage, viết tắt ADLS. Azure là nền tảng, Data Lake là hồ dữ liệu, Storage là lưu trữ. Đây là dịch vụ lưu trữ dữ liệu của Azure.</p>
+<p>Từ ADLS Gen2, Shortcut tạo tham chiếu trong Lakehouse, còn Copy Activity tạo bản sao.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn truy cập dữ liệu mà không sao chép: Shortcut. Muốn tạo bản sao vật lý trong OneLake: Copy Activity. Muốn dữ liệu nằm tại nguồn: Shortcut. Muốn kiểm soát lịch sao chép và biến đổi: Pipeline + Copy Activity. Muốn kết hợp dữ liệu từ nhiều nguồn mở: Shortcut. Muốn thay đổi dữ liệu nguồn: phải thực hiện tại hệ thống nguồn, không sửa dữ liệu qua Shortcut.</p>
+<p>Bạn có một Shortcut tới thư mục chứa các file Parquet trong Lakehouse. Bạn đặt Shortcut trong Files và kỳ vọng nó tự động xuất hiện như một bảng trong SQL Analytics Endpoint. Điều này có đúng không?</p>
+<p>Lakehouse có hai khu vực Tables và Files. Shortcut ở hai khu vực có cách nhận diện và sử dụng khác nhau.</p>
+<p>Tables: Dành cho dữ liệu có cấu trúc được nhận diện như Table.</p>
+<p>Shortcut tới một Delta Table có thể được nhận diện như bảng. Metadata và Schema có thể được đồng bộ. Có thể truy vấn bằng Spark SQL. Có thể truy vấn qua SQL Analytics Endpoint khi định dạng và cấu trúc được hỗ trợ. Shortcut trong Tables chỉ được tạo ở cấp cao nhất, không hỗ trợ tạo trong các thư mục con.</p>
+<p>Files: Dành cho dữ liệu phi cấu trúc hoặc bán cấu trúc.</p>
+<p>Có thể chứa CSV, JSON, Parquet, hình ảnh và nhiều định dạng khác. Có thể tạo Shortcut ở nhiều cấp thư mục. Không tự động nhận diện mọi file thành Table. Có thể đọc bằng Spark DataFrame và các công cụ phù hợp.</p>
+<p>Một điểm mới đáng chú ý: Shortcut transformations có thể chuyển một số file có cấu trúc như CSV, Parquet, JSON và Excel thành Delta Table có thể truy vấn, đồng thời duy trì đồng bộ với nguồn theo cơ chế được hỗ trợ.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Shortcut tới Delta Table: Tables. Shortcut tới thư mục file thô: Files. Muốn đọc file bằng Spark: Files hoặc Tables tùy loại dữ liệu. Muốn truy vấn như bảng qua SQL Analytics Endpoint: đặt đúng cấu trúc trong Tables và sử dụng định dạng được hỗ trợ. Không kỳ vọng Shortcut trong Files tự động trở thành bảng SQL.</p>
+<p>Một Shortcut trong Lakehouse đang trỏ đến thư mục dữ liệu quan trọng trong ADLS Gen2. Administrator xóa Shortcut vì không còn cần sử dụng. Dữ liệu gốc có bị xóa theo không?</p>
+<p>Shortcut là một đối tượng tham chiếu độc lập với Target. Xóa tham chiếu không đồng nghĩa xóa dữ liệu được tham chiếu.</p>
+<p>Ví dụ: Nguồn ADLS Gen2 có thư mục sales-data, chứa 2025 và 2026. Lakehouse tạo sales-shortcut dưới Files để tham chiếu thư mục nguồn.</p>
+<p>sales-shortcut trỏ đến sales-data.</p>
+<p>Khi xóa Shortcut: Shortcut biến mất khỏi Lakehouse. Dữ liệu trong ADLS Gen2 vẫn tồn tại. Các ứng dụng khác vẫn có thể truy cập dữ liệu nguồn nếu có quyền.</p>
+<p>Tuy nhiên, nếu Target bị xóa, đổi tên hoặc di chuyển, Shortcut có thể bị Broken vì đường dẫn tham chiếu không còn hợp lệ.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Xóa Shortcut: không xóa Target. Xóa Target: Shortcut có thể bị lỗi. Đổi tên Target: cần kiểm tra và sửa lại Shortcut. Muốn xóa dữ liệu thực sự: thao tác tại hệ thống nguồn. Không coi Shortcut như một bản sao vật lý.</p>
+<p>User1 có quyền truy cập Lakehouse chứa Shortcut tới một ADLS Gen2 khác. Tuy nhiên, User1 không có quyền truy cập dữ liệu nguồn. User1 có thể đọc dữ liệu thông qua Shortcut không?</p>
+<p>Có quyền truy cập vị trí Shortcut không đồng nghĩa có đủ quyền đọc Target.</p>
+<p>Shortcut cần cơ chế xác thực và ủy quyền phù hợp để truy cập dữ liệu nguồn.</p>
+<p>Đối với External Shortcut: Fabric cần có Connection hoặc thông tin xác thực phù hợp. Quyền truy cập phụ thuộc vào loại nguồn và cơ chế Authentication. Một số nguồn sử dụng cơ chế ủy quyền thay mặt người dùng. Một số nguồn sử dụng Credential được cấu hình trong Connection.</p>
+<p>Đối với Internal OneLake Shortcut: OneLake kiểm tra danh tính người gọi. Người dùng cần có quyền phù hợp trên dữ liệu đích. Quyền tại Workspace chứa Shortcut không tự động cấp quyền trên mọi Workspace nguồn.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Có quyền Lakehouse nhưng thiếu quyền Target: có thể Access Denied. Muốn chia sẻ dữ liệu xuyên Workspace: kiểm tra quyền ở cả nguồn và đích. Muốn truy cập External Storage: kiểm tra Connection và Authentication. Shortcut không phải cơ chế bypass Security. Không giả định người tạo Shortcut có thể tự động chia sẻ toàn bộ dữ liệu nguồn cho mọi người.</p>
+<p>Một Shortcut trỏ đến Delta Table trong Workspace A. Sau đó nguồn thêm một cột mới. Bạn có phải xóa và tạo lại Shortcut để nhận Schema mới không?</p>
+<p>Shortcut không phải bản sao Schema cố định. Với những Shortcut Table được hỗ trợ, Fabric có cơ chế đồng bộ Schema.</p>
+<p>OneLake có thể tự động đồng bộ Schema của Shortcut Tables.</p>
+<p>Ví dụ: Trước:</p>
+<p>Schema nguồn ban đầu gồm CustomerID, CustomerName, City.</p>
+<p>Sau khi nguồn thêm cột: Schema thay đổi bổ sung Phone.</p>
+<p>Schema của Shortcut Table có thể được đồng bộ mà không cần tạo lại Shortcut.</p>
+<p>Tuy nhiên, cần phân biệt: Schema Sync không đồng nghĩa dữ liệu được sao chép. Schema Sync không đồng nghĩa mọi thay đổi cấu trúc đều được xử lý giống nhau ở mọi loại Shortcut. Shortcut trong Tables và Files có cách nhận diện dữ liệu khác nhau.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Thêm cột vào nguồn Delta Table: Schema Sync có thể cập nhật. Thay đổi tên hoặc cấu trúc Target: kiểm tra khả năng tương thích. Muốn dữ liệu mới xuất hiện: kiểm tra nguồn và Shortcut. Muốn lưu một bản Schema độc lập: Copy dữ liệu sang Destination riêng. Không tạo lại Shortcut sau mỗi lần thêm cột nếu cơ chế tự đồng bộ đã hỗ trợ.</p>
+<p>Một doanh nghiệp có Azure SQL Database chứa toàn bộ dữ liệu vận hành. Họ muốn dữ liệu liên tục được đồng bộ vào Fabric để thực hiện Analytics mà không phải xây dựng Pipeline Copy định kỳ. Nên chọn Mirroring hay Shortcut?</p>
+<p>Shortcut và Mirroring đều giúp truy cập dữ liệu từ OneLake, nhưng cơ chế phía sau khác nhau.</p>
+<p>Mirroring: Phù hợp khi: Nguồn là Operational Database. Muốn liên tục đồng bộ thay đổi. Muốn có dữ liệu phân tích trong OneLake. Muốn giảm công việc xây dựng CDC Pipeline thủ công. Muốn truy vấn dữ liệu trong Fabric sau khi đồng bộ.</p>
+<p>Shortcut: Phù hợp khi: Nguồn đã lưu dữ liệu ở định dạng mở được hỗ trợ. Muốn tham chiếu trực tiếp dữ liệu. Không cần tạo bản sao. Muốn tránh di chuyển dữ liệu.</p>
+<p>Ví dụ: Simple Storage Service, thường gọi Amazon S3. Simple là đơn giản, Storage là lưu trữ, Service là dịch vụ. Đây là dịch vụ lưu trữ đối tượng.</p>
+<p>Azure SQL Database: Mirroring. SQL Server: Mirroring nếu nguồn được hỗ trợ. ADLS Gen2 chứa Delta: Shortcut. Amazon S3 chứa Parquet: Shortcut. Snowflake: Mirroring hoặc Metadata Mirroring theo kịch bản hỗ trợ. Azure Databricks Unity Catalog: Metadata Mirroring.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Extract, Transform và Load, viết tắt ETL. Extract là trích xuất, Transform là chuyển đổi, Load là nạp. Đây là quy trình lấy, xử lý rồi nạp dữ liệu.</p>
+<p>Database vận hành, cần đồng bộ thay đổi liên tục: Database Mirroring. Data Lake chứa dữ liệu mở: Shortcut. Muốn giảm ETL và quản lý replication: Mirroring. Muốn Zero-copy: Shortcut. Không sử dụng Shortcut để thay thế Mirroring khi nguồn dùng định dạng độc quyền không thể đọc trực tiếp qua OneLake.</p>
+<p>Fabric cung cấp ba loại Mirroring. Một công ty muốn lựa chọn giữa: Sao chép dữ liệu từ Azure SQL Database vào OneLake. Đưa metadata của Snowflake vào Fabric nhưng giữ dữ liệu tại nguồn. Tự xây dựng ứng dụng ghi Change Data vào Mirrored Database.</p>
+<p>Nên chọn loại nào?</p>
+<p>Cùng được gọi là Mirroring nhưng ba cơ chế này có cách đưa dữ liệu vào Fabric khác nhau.</p>
+<p>Database Mirroring: Sao chép dữ liệu từ Operational Database. Đồng bộ các thay đổi. Lưu dữ liệu trong OneLake dưới dạng Delta. Có thể sử dụng các công cụ Fabric để phân tích.</p>
+<p>Ví dụ: Azure SQL Database, SQL Server, PostgreSQL.</p>
+<p>Metadata Mirroring: Đồng bộ Catalog, Schema, Table metadata. Không sao chép dữ liệu vật lý. Sử dụng OneLake Shortcuts để tham chiếu dữ liệu nguồn. Phù hợp với nguồn dữ liệu có định dạng mở và khả năng truy cập được hỗ trợ.</p>
+<p>Ví dụ: Azure Databricks Unity Catalog, Snowflake.</p>
+<p>Open Mirroring</p>
+<p>Application Programming Interface, viết tắt API. Application là ứng dụng, Programming là lập trình, Interface là giao diện. API cho phép phần mềm tương tác.</p>
+<p>Cho phép nhà phát triển hoặc hệ thống bên ngoài ghi Change Data vào Mirrored Database. Sử dụng Open Mirroring API và định dạng Delta theo đặc tả. Fabric xử lý các thay đổi để cập nhật bảng Delta tương ứng.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn replicate Azure SQL Database: Database Mirroring. Muốn đưa metadata Snowflake vào Fabric, không replicate dữ liệu: Metadata Mirroring. Muốn tự xây dựng Data Provider ghi thay đổi vào Fabric: Open Mirroring. Muốn giảm lưu trữ và tránh tạo bản sao: Metadata Mirroring. Không mặc định tất cả Mirroring đều sao chép dữ liệu vật lý.</p>
+<p>Một công ty muốn lấy dữ liệu từ Azure SQL Database, đổi tên cột, JOIN ba bảng, áp dụng quy tắc nghiệp vụ rồi chỉ lưu những bản ghi thỏa mãn điều kiện vào Fabric. Có nên sử dụng Mirroring để thực hiện toàn bộ quy trình này không?</p>
+<p>Mirroring giúp đưa dữ liệu vào Fabric và đồng bộ thay đổi, nhưng không phải công cụ thiết kế các phép biến đổi nghiệp vụ tùy ý.</p>
+<p>Mirroring tập trung vào: Replication. Metadata synchronization. Change propagation. Data availability trong OneLake.</p>
+<p>Sau khi dữ liệu được Mirroring, có thể sử dụng: Notebook để xử lý bằng PySpark. Warehouse để xử lý bằng T-SQL. Dataflow Gen2 để xử lý bằng Power Query. Pipeline để điều phối nhiều bước.</p>
+<p>Ví dụ: Mirroring đồng bộ Azure SQL Database vào OneLake dạng Delta; Notebook hoặc SQL tạo curated tables cho Power BI.</p>
+<p>Một lưu ý: Mirrored Tables là dữ liệu được quản lý theo cơ chế Mirroring và không phải nơi để người dùng ghi trực tiếp thay đổi nghiệp vụ. Muốn sửa dữ liệu nguồn, thực hiện tại hệ thống nguồn và để Mirroring truyền thay đổi vào Fabric.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Extract, Load và Transform, viết tắt ELT. Extract là trích xuất, Load là nạp, Transform là chuyển đổi. Dữ liệu được nạp trước rồi xử lý ở đích.</p>
+<p>Muốn đồng bộ nguồn liên tục: Mirroring. Muốn JOIN và áp dụng Business Rules: Notebook/Dataflow/SQL. Muốn điều phối nhiều bước: Pipeline. Muốn thay đổi dữ liệu nguồn: thao tác tại Source. Không coi Mirroring là công cụ thay thế toàn bộ ETL/ELT.</p>
+<p>Một Pipeline cần lấy dữ liệu từ 20 bảng SQL Server và đưa vào Lakehouse. Yêu cầu chính là sao chép dữ liệu nhanh, không cần biến đổi phức tạp. Developer đề xuất sử dụng Dataflow Gen2 để thực hiện toàn bộ. Có lựa chọn nào phù hợp hơn không?</p>
+<p>Copy Activity và Dataflow Gen2 đều có thể lấy dữ liệu từ nguồn và ghi vào Destination, nhưng mục đích tối ưu khác nhau.</p>
+<p>Copy Activity: Tập trung vào Data Movement: Kết nối Source và Sink. Sao chép dữ liệu. Mapping cột. Chuyển đổi kiểu dữ liệu được hỗ trợ. Hỗ trợ Parallel Copy. Hỗ trợ Fault Tolerance. Có thể dùng trong Pipeline để điều phối nhiều bước.</p>
+<p>Dataflow Gen2: Tập trung vào Data Preparation và Transformation: Power Query. Kết nối nhiều nguồn. Làm sạch dữ liệu. Merge/Append. Pivot/Unpivot. Thay đổi cấu trúc dữ liệu. Ghi dữ liệu vào nhiều loại Destination.</p>
+<p>Ví dụ kiến trúc: Pipeline dùng Copy Activity nạp SQL Server vào Lakehouse Bronze; Dataflow Gen2 làm sạch dữ liệu và ghi vào Silver.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Chỉ di chuyển dữ liệu: Copy Activity. Cần nhiều phép biến đổi trực quan: Dataflow Gen2. Cần sao chép hàng loạt bảng: Pipeline + Copy Activity. Cần kết hợp nhiều nguồn và áp dụng Power Query: Dataflow Gen2. Cần chạy nhiều bước ETL: Pipeline điều phối Copy Activity và Dataflow Gen2. Không dùng Dataflow Gen2 chỉ vì nó cũng có khả năng Copy dữ liệu.</p>
+<p>Nguồn có các cột: Nguồn có CustomerID, CustomerName, City và Revenue.</p>
+<p>Destination có: Đích dùng Customer_ID, Customer_Name, City, Total_Revenue; cần mapping tương ứng.</p>
+<p>Bạn muốn Copy Activity tự động nhận diện các cột tương ứng dù tên cột khác nhau. Có thể chỉ sử dụng Default Mapping không?</p>
+<p>Automatic Mapping không có nghĩa Copy Activity tự hiểu mọi quan hệ nghiệp vụ giữa hai tên cột khác nhau.</p>
+<p>Có hai cách Mapping quan trọng: Default Mapping</p>
+<p>Copy Activity tự động ánh xạ các trường dựa trên Schema và tên cột tương ứng.</p>
+<p>Phù hợp khi: Source và Sink có Schema tương tự. Tên cột khớp nhau. Không cần thay đổi cấu trúc dữ liệu.</p>
+<p>Explicit Mapping: Bạn tự xác định quan hệ giữa Source và Sink.</p>
+<p>Ví dụ: Source là CustomerID, Sink là Customer_ID. Source là CustomerName, Sink là Customer_Name. Source là City, Sink là City. Source là Revenue, Sink là Total_Revenue.</p>
+<p>Phù hợp khi: Tên cột khác nhau. Chỉ muốn Copy một số cột. Muốn đổi tên trường. Muốn thay đổi cấu trúc đầu ra. Muốn kiểm soát Schema rõ ràng.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Tên và Schema khớp: Default Mapping. Tên cột khác nhau: Explicit Mapping. Muốn loại bỏ một số cột: Explicit Mapping. Muốn kiểm soát Source-to-Sink Schema: Explicit Mapping. Không giả định Default Mapping sẽ tự nhận diện ý nghĩa nghiệp vụ của cột.</p>
+<p>Một Copy Activity lấy dữ liệu từ CSV vào Warehouse. Có 1.000.000 dòng, trong đó 100 dòng có giá trị không thể chuyển đổi từ String sang Integer. Bạn muốn các dòng hợp lệ vẫn được nạp, đồng thời lưu lại những dòng lỗi để xử lý sau. Nên cấu hình thế nào?</p>
+<p>Copy Activity có thể bỏ qua dữ liệu không tương thích, nhưng điều này không đồng nghĩa dữ liệu lỗi đã được làm sạch hoặc sửa đúng.</p>
+<p>Copy Activity hỗ trợ Fault Tolerance.</p>
+<p>Có thể cấu hình: EnableSkipIncompatibleRow: bỏ qua những dòng không tương thích. Log Settings: ghi lại thông tin những dòng bị bỏ qua. validateDataConsistency: kiểm tra tính nhất quán dữ liệu theo khả năng hỗ trợ.</p>
+<p>Ví dụ: Ví dụ nguồn có một triệu dòng, copy được 999.900 và bỏ qua 100 dòng.</p>
+<p>Các dòng bị Skip có thể bao gồm: Sai kiểu dữ liệu. Sai số lượng cột. Vi phạm Primary Key ở những Sink hỗ trợ. Một số lỗi không tương thích khác.</p>
+<p>Có thể sử dụng Log để lưu: Thời điểm xảy ra lỗi. Dữ liệu bị Skip. Nguyên nhân. Thông tin Activity Run.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn tiếp tục Copy các dòng hợp lệ: Skip Incompatible Rows. Muốn truy vết dữ liệu lỗi: Enable Logging. Muốn sửa giá trị NULL hoặc dữ liệu sai: Data Transformation. Muốn bảo đảm dữ liệu hợp lệ theo nghiệp vụ: Data Validation. Muốn mọi dòng phải được nạp thành công: không bật Skip một cách tùy tiện. Không coi Rows Skipped là dữ liệu đã được xử lý thành công.</p>
+<p>Một Notebook thực hiện: PySpark đọc Delta từ Tables/sales, lọc Revenue lớn hơn 1.000, chọn CustomerID và Revenue.</p>
+<p>Bạn chạy ba dòng trên nhưng không thấy Spark thực sự xử lý dữ liệu. Có phải Notebook bị lỗi không?</p>
+<p>Spark sử dụng cơ chế Lazy Evaluation. Các phép biến đổi không nhất thiết được thực thi ngay khi bạn khai báo.</p>
+<p>Có hai loại thao tác quan trọng: Transformation</p>
+<p>Tạo một DataFrame mới dựa trên DataFrame cũ.</p>
+<p>Ví dụ: filter(). select(). withColumn(). join(). groupBy(). dropDuplicates().</p>
+<p>Các thao tác này thường xây dựng Logical Plan mà chưa thực thi toàn bộ dữ liệu.</p>
+<p>Action: Yêu cầu Spark thực sự thực thi công việc.</p>
+<p>Ví dụ: show(). count(). collect(). write(). save().</p>
+<p>Ví dụ: Hàm show hiển thị DataFrame để kiểm tra.</p>
+<p>Hoặc: Lệnh write định dạng Delta ghi xuống Tables/sales_filtered.</p>
+<p>Lúc này Spark thực hiện những bước cần thiết để trả kết quả hoặc ghi dữ liệu.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>filter() và select(): Transformation. groupBy(): Transformation khi chưa thực hiện phép tổng hợp cuối. count(): Action. show(): Action. write(): Action. Không kết luận Notebook không chạy chỉ vì một số Transformation chưa tạo kết quả vật lý.</p>
+<p>Một Lakehouse có bảng Customers. Bạn cần cập nhật khách hàng đã tồn tại và thêm khách hàng mới. Có thể dùng T-SQL MERGE trực tiếp trên SQL Analytics Endpoint không?</p>
+<p>MERGE có thể xuất hiện trong cả Spark SQL và T-SQL, nhưng không có nghĩa mọi SQL Engine đều hỗ trợ cùng cách thực thi.</p>
+<p>Đối với Lakehouse, có thể dùng Delta MERGE trong Spark SQL: MERGE StagingCustomers vào Customers theo CustomerID. Trùng khóa thì cập nhật CustomerName, chưa có thì chèn bản ghi.</p>
+<p>Đối với Warehouse, có thể sử dụng T-SQL MERGE theo cú pháp được hỗ trợ.</p>
+<p>Điểm quan trọng: Data Manipulation Language, viết tắt DML. Data là dữ liệu, Manipulation là thao tác, Language là ngôn ngữ. DML dùng thêm, cập nhật hoặc xóa dữ liệu.</p>
+<p>Delta MERGE thao tác trên Delta Table. Warehouse MERGE thao tác trên bảng Warehouse. Lakehouse SQL Analytics Endpoint không phải nơi thực thi DML MERGE trực tiếp.</p>
+<p>Ngoài ra, MERGE cần kiểm soát dữ liệu nguồn để tránh có nhiều bản ghi cùng khớp một khóa đích.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Lakehouse Delta Table: Spark SQL MERGE. Warehouse Table: T-SQL MERGE. Chỉ thêm bản ghi mới: INSERT hoặc Append. Muốn thêm và cập nhật: MERGE. Muốn thêm, cập nhật và xóa: MERGE với nhánh DELETE nếu nghiệp vụ và engine hỗ trợ. Không chạy T-SQL MERGE trên Lakehouse SQL Analytics Endpoint.</p>
+<p>Một Warehouse cần thực hiện bốn thao tác: Tạo bảng mới từ kết quả truy vấn. Tạo bảng mới bằng cách chọn dữ liệu từ bảng khác. Thêm một Batch dữ liệu vào bảng đã tồn tại. Đồng bộ dữ liệu nguồn và đích, bao gồm Insert, Update và Delete.</p>
+<p>Có nên sử dụng cùng một câu lệnh T-SQL cho cả bốn trường hợp không?</p>
+<p>Fabric Warehouse cung cấp nhiều phương thức nạp dữ liệu, nhưng mỗi câu lệnh có mục đích riêng.</p>
+<p>CTAS: Tạo bảng mới từ kết quả SELECT. SELECT INTO: Tạo bảng mới từ kết quả truy vấn. INSERT SELECT: Thêm dữ liệu vào bảng đã tồn tại. MERGE: Đồng bộ dữ liệu nguồn và đích.</p>
+<p>Ví dụ CTAS: CTAS tạo dbo.SalesSummary từ dbo.Sales, nhóm CustomerID và tính tổng Revenue.</p>
+<p>Ví dụ INSERT SELECT: INSERT INTO thêm kết quả tổng hợp từ dbo.NewSales vào bảng đang có.</p>
+<p>Ví dụ MERGE: MERGE đối chiếu Customers và StagingCustomers theo CustomerID, cập nhật City, thêm khách mới và dùng WHEN NOT MATCHED BY SOURCE THEN DELETE khi staging đại diện đúng phạm vi nguồn.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Chưa có bảng đích: CTAS hoặc SELECT INTO. Đã có bảng đích, chỉ thêm dữ liệu: INSERT SELECT. Đồng bộ cả Insert và Update: MERGE. Đồng bộ Delete theo Snapshot đầy đủ: MERGE với NOT MATCHED BY SOURCE. Không dùng CTAS như một lệnh Append vào bảng đã tồn tại.</p>
+<p>Một ứng dụng cần lưu thông tin đơn hàng, cập nhật trạng thái thanh toán liên tục, thực hiện các thao tác INSERT/UPDATE/DELETE và phục vụ nhiều giao dịch đồng thời. Developer đề xuất sử dụng Fabric Warehouse vì đây là hệ thống lưu dữ liệu quan hệ. Có phải lựa chọn phù hợp nhất không?</p>
+<p>Online Analytical Processing, viết tắt OLAP. Online là trực tuyến, Analytical là phân tích, Processing là xử lý. OLAP phục vụ tổng hợp và phân tích.</p>
+<p>Online Transaction Processing, viết tắt OLTP. Online là trực tuyến, Transaction là giao dịch, Processing là xử lý. OLTP phục vụ giao dịch nghiệp vụ.</p>
+<p>Warehouse phục vụ Analytical Workload (OLAP), trong khi SQL Database phục vụ Operational Transactional Workload (OLTP).</p>
+<p>SQL Database in Fabric: Phù hợp với: Create, Read, Update và Delete, viết tắt CRUD. Create là tạo, Read là đọc, Update là cập nhật, Delete là xóa. Đây là bốn thao tác dữ liệu.</p>
+<p>Ứng dụng nghiệp vụ. Giao dịch OLTP. CRUD. Dữ liệu quan hệ chuẩn hóa. Cập nhật dữ liệu thường xuyên. Transactional Processing.</p>
+<p>Warehouse: Phù hợp với: Data Warehousing. Fact và Dimension. OLAP. Analytical Queries. Aggregation. Báo cáo và BI.</p>
+<p>Cosmos DB in Fabric: Phù hợp với: NoSQL. JSON Document. Dữ liệu bán cấu trúc. Ứng dụng cần mô hình dữ liệu linh hoạt. Truy vấn dữ liệu dạng Document.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Ứng dụng nghiệp vụ cần CRUD: SQL Database. Hệ thống phân tích tài chính: Warehouse. Dữ liệu lớn, Spark và nhiều định dạng: Lakehouse. Logs và Telemetry: Eventhouse. NoSQL Document: Cosmos DB. Không chọn Warehouse chỉ vì nó cũng hỗ trợ INSERT/UPDATE/DELETE.</p>
+<p>Một hệ thống có ba bảng: Mô hình chuẩn hóa tách Product, Subcategory và Category thành các bảng liên kết.</p>
+<p>Bạn muốn xây dựng Dimension Product để phục vụ Power BI. Có nên giữ nguyên ba bảng và tạo nhiều quan hệ JOIN hay gộp thành một bảng?</p>
+<p>Normalization giúp giảm dữ liệu lặp, nhưng với Dimensional Modeling, Denormalization thường cải thiện khả năng truy vấn và sử dụng.</p>
+<p>Ban đầu: Product</p>
+<p>ProductID là P01, ProductName là Laptop A, SubcategoryID là S01. ProductID là P02, ProductName là Laptop B, SubcategoryID là S01.</p>
+<p>Subcategory: SubcategoryID là S01, SubcategoryName là Laptop, CategoryID là C01.</p>
+<p>Category: CategoryID là C01, CategoryName là Electronics.</p>
+<p>Sau Denormalization: DimProduct</p>
+<p>ProductID là P01, ProductName là Laptop A, Subcategory là Laptop, Category là Electronics. ProductID là P02, ProductName là Laptop B, Subcategory là Laptop, Category là Electronics.</p>
+<p>Lợi ích: Giảm số lượng JOIN. Dễ sử dụng trong Semantic Model. Hỗ trợ Hierarchy. Cải thiện khả năng truy vấn trong nhiều kịch bản. Giúp người dùng nghiệp vụ hiểu dữ liệu dễ hơn.</p>
+<p>Tuy nhiên, dữ liệu có thể bị lặp nhiều hơn.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Dimension nhỏ, cần dễ truy vấn: Denormalize. Dimension rất lớn, chi phí lưu trữ đáng kể: cân nhắc Snowflake. Muốn tạo Hierarchy Category, sau đó Subcategory, sau đó Product trong cùng bảng: Denormalized Dimension. Muốn giảm số lượng quan hệ trong Semantic Model: Denormalization. Không nhầm Denormalization với việc gộp tất cả Fact và Dimension thành một bảng không có Grain rõ ràng.</p>
+<p>Một bảng Sales có 100.000 dòng. Sau khi JOIN với bảng Customer, kết quả tăng lên 150.000 dòng và tổng doanh thu tăng bất thường. Nguyên nhân có thể là gì?</p>
+<p>JOIN không đảm bảo số lượng dòng giữ nguyên. Nếu bảng được JOIN có nhiều bản ghi khớp với một khóa, Fact có thể bị nhân bản.</p>
+<p>Giả sử: Sales</p>
+<p>OrderID là O01, CustomerID là C01, Revenue là 100. OrderID là O02, CustomerID là C02, Revenue là 200.</p>
+<p>Customer: CustomerID là C01, CustomerName là A. CustomerID là C01, CustomerName là A - Old. CustomerID là C02, CustomerName là B.</p>
+<p>Khi JOIN: OrderID là O01, CustomerID là C01, CustomerName là A, Revenue là 100. OrderID là O01, CustomerID là C01, CustomerName là A - Old, Revenue là 100. OrderID là O02, CustomerID là C02, CustomerName là B, Revenue là 200.</p>
+<p>Tổng doanh thu ban đầu là 300, sau JOIN thành 400.</p>
+<p>Nguyên nhân: CustomerID = C01 xuất hiện hai lần trong bảng Customer.</p>
+<p>Cách xử lý: Slowly Changing Dimension, viết tắt SCD. Slowly là chậm hoặc không liên tục, Changing là thay đổi, Dimension là bảng chiều. SCD quản lý thay đổi thuộc tính dimension và lịch sử.</p>
+<p>Kiểm tra tính duy nhất của khóa Dimension. Loại bỏ bản ghi trùng theo quy tắc nghiệp vụ. Dùng SCD Type 2 và khóa phiên bản thích hợp. Aggregate trước khi JOIN nếu phù hợp với Grain. Kiểm tra Cardinality của quan hệ.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>JOIN làm tăng số dòng: kiểm tra quan hệ 1:N hoặc N:N. Muốn Fact không bị nhân bản: Dimension Key phải phù hợp với Grain. Có nhiều phiên bản SCD2: phải JOIN đúng phiên bản theo thời gian. Muốn tính doanh thu theo Customer: không JOIN với bảng Customer có khóa trùng mà chưa xử lý. Không dùng DISTINCT để che giấu lỗi Cardinality mà chưa tìm nguyên nhân.</p>
+<p>Một bảng Sales có 1 triệu giao dịch. Bạn cần tính tổng doanh thu theo từng khách hàng nhưng vẫn giữ lại từng dòng giao dịch để phân tích. Có thể chỉ sử dụng GROUP BY không?</p>
+<p>GROUP BY gộp nhiều dòng thành một dòng cho mỗi nhóm. Window Function thực hiện tính toán theo nhóm nhưng vẫn giữ các dòng chi tiết.</p>
+<p>GROUP BY: GROUP BY CustomerID và SUM Revenue trả một dòng tổng cho mỗi khách hàng.</p>
+<p>Kết quả: CustomerID là C01, TotalRevenue là 500. CustomerID là C02, TotalRevenue là 800.</p>
+<p>Mỗi khách hàng chỉ còn một dòng.</p>
+<p>Window Function: SUM Revenue OVER PARTITION BY CustomerID giữ từng OrderID và Revenue, đồng thời thêm tổng doanh thu của khách hàng vào mỗi dòng.</p>
+<p>Kết quả: OrderID là O01, CustomerID là C01, Revenue là 200, TotalRevenue là 500. OrderID là O02, CustomerID là C01, Revenue là 300, TotalRevenue là 500. OrderID là O03, CustomerID là C02, Revenue là 800, TotalRevenue là 800.</p>
+<p>Vẫn giữ toàn bộ giao dịch.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Muốn một dòng cho mỗi Customer: GROUP BY. Muốn giữ chi tiết và thêm tổng theo Customer: Window Function. Muốn tính tổng lũy kế: Window Function + ORDER BY. Muốn tính doanh thu theo tháng: GROUP BY hoặc SUM() OVER tùy yêu cầu đầu ra. Không dùng GROUP BY khi cần giữ toàn bộ chi tiết từng giao dịch.</p>
+<p>Bạn cần tìm các khách hàng có tổng doanh thu lớn hơn 100.000.000 đồng. Developer sử dụng WHERE với SUM(Revenue). Truy vấn gặp lỗi. Vì sao?</p>
+<p>WHERE và HAVING được thực thi ở những giai đoạn khác nhau của quá trình truy vấn.</p>
+<p>WHERE</p>
+<p>Lọc các dòng trước khi GROUP BY.</p>
+<p>WHERE OrderStatus bằng Completed lọc giao dịch trước GROUP BY.</p>
+<p>HAVING</p>
+<p>Lọc các nhóm sau khi GROUP BY.</p>
+<p>HAVING SUM Revenue lớn hơn 100 triệu lọc nhóm sau tổng hợp.</p>
+<p>Có thể kết hợp: Kết hợp hai điều kiện để chỉ lấy giao dịch Completed rồi giữ khách hàng có tổng doanh thu trên 100 triệu.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Lọc giao dịch trước khi tổng hợp: WHERE. Lọc Customer theo tổng doanh thu: HAVING. Lọc kết quả Window Function: QUALIFY trong Fabric Warehouse khi biểu thức và cú pháp được hỗ trợ. Không sử dụng WHERE để lọc trực tiếp kết quả SUM của cùng cấp truy vấn.</p>
+<p>Một Eventhouse có bảng DeviceEvents. Bạn muốn đếm số sự kiện theo DeviceID và theo từng giờ. Có nên sử dụng GROUP BY như trong T-SQL không?</p>
+<p>KQL không sử dụng cú pháp GROUP BY giống T-SQL. Thay vào đó, dùng summarize và by.</p>
+<p>T-SQL: SQL GROUP BY DeviceID với COUNT đếm event theo thiết bị.</p>
+<p>KQL: KQL summarize count theo DeviceID đạt kết quả tương tự.</p>
+<p>Muốn nhóm theo từng giờ: Thêm bin(Timestamp, 1h) để đếm theo thiết bị và từng giờ.</p>
+<p>Các hàm thường gặp: count(): đếm dòng. sum(): tổng. avg(): trung bình. min(): nhỏ nhất. max(): lớn nhất. dcount(): đếm số giá trị duy nhất gần đúng. countif(): đếm theo điều kiện.</p>
+<p>Đặc biệt, dcount() là phép đếm ước lượng, không nên nhầm với phép đếm chính xác.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>KQL: summarize. T-SQL: GROUP BY. Muốn nhóm theo thời gian: KQL bin(). Muốn đếm chính xác: count_distinct() khi được hỗ trợ hoặc phương pháp chính xác tương ứng. Muốn đếm ước lượng trên tập lớn: dcount().</p>
+<p>Một bảng Customers có hai dòng: CustomerID là C001, Name là A, City là Hanoi. CustomerID là C001, Name là A, City là HCMC.</p>
+<p>Bạn muốn loại bỏ dữ liệu trùng. Có thể sử dụng Remove Duplicates trên toàn bộ các cột không?</p>
+<p>Hai dòng không giống nhau hoàn toàn, nhưng trùng Business Key.</p>
+<p>Loại bỏ duplicate dựa trên toàn bộ cột sẽ không loại bỏ hai bản ghi này.</p>
+<p>Có hai dạng: Exact Duplicate</p>
+<p>Hai dòng giống hệt nhau trên tất cả các cột.</p>
+<p>Business Key Duplicate: Hai dòng có cùng khóa nghiệp vụ nhưng một số thuộc tính khác nhau.</p>
+<p>Ví dụ: Ví dụ CustomerID C001 xuất hiện nhiều lần.</p>
+<p>Có hai City khác nhau.</p>
+<p>Đây không đơn thuần là Duplicate Row mà có thể là dữ liệu cập nhật, lịch sử hoặc lỗi đồng bộ.</p>
+<p>Bạn cần xác định: Bản ghi nào mới nhất? Bản ghi nào có nguồn đáng tin cậy? Có phải hai phiên bản lịch sử hợp lệ không? Có cần giữ cả hai bản ghi không?</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Dòng giống hệt nhau: Remove Exact Duplicates. Cùng CustomerID nhưng khác dữ liệu: Business Key Deduplication. Muốn giữ bản ghi mới nhất: Sort/Window/arg_max. Muốn giữ lịch sử: SCD Type 2. Không xóa mọi dòng trùng khóa trước khi xác định quy tắc nghiệp vụ.</p>
+<p>Một bảng Orders có nhiều bản ghi cùng OrderID, nhưng mỗi bản ghi có ModifiedDate khác nhau. Bạn muốn giữ bản ghi mới nhất. Nên sử dụng Remove Duplicates hay ROW_NUMBER?</p>
+<p>Remove Duplicates không bảo đảm luôn giữ lại bản ghi có giá trị ModifiedDate mới nhất.</p>
+<p>Trong SQL, có thể sử dụng: T-SQL ROW_NUMBER phân vùng theo OrderID, sắp xếp ModifiedDate giảm dần rồi giữ rn bằng 1.</p>
+<p>Giải thích: PARTITION BY OrderID: chia nhóm theo OrderID. ORDER BY ModifiedDate DESC: bản ghi mới nhất đứng trước. ROW_NUMBER(): đánh số thứ tự. WHERE rn = 1: giữ bản ghi mới nhất.</p>
+<p>Trong KQL: KQL dùng summarize arg_max(ModifiedDate, *) theo OrderID.</p>
+<p>Trong PySpark có thể sử dụng Window: PySpark tạo Window partitionBy OrderID, orderBy ModifiedDate giảm dần, thêm row_number, lọc rn bằng 1 và bỏ cột rn.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Muốn bản ghi mới nhất theo khóa: ROW_NUMBER + ORDER BY DESC. KQL: arg_max(). Muốn loại bỏ bản ghi trùng nhưng không cần chọn phiên bản cụ thể: dropDuplicates. Có nhiều bản ghi cùng ModifiedDate: thêm khóa phụ để xác định thứ tự ổn định. Không dùng Remove Duplicates nếu yêu cầu là giữ bản ghi mới nhất.</p>
+<p>Trong Dataflow Gen2, bạn Sort bảng Customers theo ModifiedDate giảm dần rồi chọn Remove Duplicates theo CustomerID. Bạn kỳ vọng dòng đầu tiên luôn được giữ lại. Điều này có được bảo đảm không?</p>
+<p>Power Query có thể thực hiện Query Folding hoặc tối ưu truy vấn. Việc Sort trước đó không đảm bảo Remove Duplicates sẽ giữ đúng dòng đầu tiên theo thứ tự mong muốn.</p>
+<p>Microsoft nêu rõ Table.Distinct không bảo đảm bản ghi cụ thể nào sẽ được giữ lại khi loại bỏ Duplicate.</p>
+<p>Ví dụ: Table.Distinct với khóa CustomerID loại dòng trùng nhưng không tự bảo đảm giữ bản ghi mới nhất.</p>
+<p>Nếu cần xác định chính xác bản ghi được giữ: Thiết kế logic chọn phiên bản rõ ràng. Dùng Table.Buffer khi cần bảo toàn kết quả theo thứ tự trong trường hợp phù hợp. Hoặc xử lý bằng SQL ROW_NUMBER, Spark Window hoặc KQL arg_max.</p>
+<p>Một điểm khác: Power Query phân biệt chữ hoa và chữ thường khi so sánh chuỗi.</p>
+<p>Ví dụ: Các mã customer01, Customer01 và CUSTOMER01 có thể cần chuẩn hóa chữ hoa thường theo quy tắc nghiệp vụ.</p>
+<p>Có thể được coi là các giá trị khác nhau.</p>
+<p>Nếu nghiệp vụ không phân biệt chữ hoa/thường, cần chuẩn hóa trước.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn xóa Exact Duplicate: Remove Duplicates. Muốn giữ phiên bản mới nhất: chọn bản ghi theo quy tắc xác định. Muốn không phân biệt chữ hoa/thường: chuẩn hóa Text. Không giả định Sort + Remove Duplicates luôn giữ đúng bản ghi đầu tiên.</p>
+<p>Một bảng Sales có cột Revenue với ba giá trị: NULL là thiếu giá trị, chuỗi rỗng không có ký tự, số 0 là giá trị số.</p>
+<p>Developer muốn thay tất cả bằng 0 để dữ liệu dễ tính toán. Có phải đây là cách xử lý đúng không?</p>
+<p>Ba giá trị này mang ý nghĩa khác nhau: NULL: không có giá trị hoặc chưa biết. Empty String: có chuỗi nhưng nội dung rỗng. Zero: giá trị số thực sự bằng 0.</p>
+<p>Ví dụ: NULL: Chưa xác định doanh thu. '': Dữ liệu dạng Text bị để trống. 0: Doanh thu thực tế bằng 0. 1000000: Doanh thu 1 triệu.</p>
+<p>Nếu thay NULL bằng 0, báo cáo có thể hiểu rằng khách hàng không có doanh thu, trong khi thực tế là chưa có dữ liệu.</p>
+<p>Nếu thay Empty String bằng 0 mà không kiểm tra kiểu dữ liệu, có thể gây lỗi chuyển đổi.</p>
+<p>Một số hàm: T-SQL</p>
+<p>SQL COALESCE(Revenue, 0) thay NULL bằng 0 nếu nghiệp vụ cho phép.</p>
+<p>PySpark: PySpark fillna với Revenue bằng 0 thực hiện thay thế tương tự.</p>
+<p>Power Query: Sử dụng Replace Values hoặc các phép biến đổi tương ứng để xử lý Null và giá trị rỗng.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Chưa có dữ liệu: NULL. Doanh thu bằng 0 thực sự: 0. Chuỗi rỗng: Empty String. Muốn thay NULL bằng giá trị mặc định: COALESCE hoặc fillna. Muốn loại bản ghi thiếu trường bắt buộc: Drop/Reject. Không thay toàn bộ NULL bằng 0 nếu điều đó làm thay đổi ý nghĩa nghiệp vụ.</p>
+<p>Một bảng Customers có 1 triệu dòng. Cột PhoneNumber bị NULL ở 30% số bản ghi. Bạn muốn làm sạch dữ liệu trước khi nạp vào Lakehouse. Có nên xóa toàn bộ các dòng có NULL không?</p>
+<p>Không phải mọi trường NULL đều là dữ liệu không hợp lệ.</p>
+<p>Cần phân biệt loại trường: Mandatory Fields</p>
+<p>Ví dụ: CustomerID. OrderID. TransactionDate.</p>
+<p>Nếu thiếu những trường này, bản ghi có thể không đủ điều kiện để xử lý.</p>
+<p>Optional Fields: Ví dụ: PhoneNumber. SecondaryAddress. Description.</p>
+<p>Nếu thiếu những trường này, bản ghi vẫn có thể hợp lệ.</p>
+<p>Các chiến lược: Drop Rows: loại dòng không hợp lệ. Fill Missing Values: thay bằng giá trị mặc định phù hợp. Imputation: ước lượng giá trị thiếu. Quarantine: đưa dòng lỗi vào khu vực riêng. Keep NULL: giữ nguyên để phân biệt chưa có dữ liệu.</p>
+<p>Ví dụ: PySpark tách valid_df với CustomerID không NULL và invalid_df với CustomerID là NULL.</p>
+<p>Có thể lưu invalid_df vào bảng kiểm soát dữ liệu lỗi.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>NULL ở Primary/Business Key: cần kiểm tra tính hợp lệ. NULL ở trường tùy chọn: thường giữ lại. NULL ở Measure: quyết định theo quy tắc nghiệp vụ. Muốn phân tích chất lượng dữ liệu: giữ lại hoặc lưu riêng bản ghi lỗi. Không Drop toàn bộ dòng chỉ vì có một trường không bắt buộc bị NULL.</p>
+<p>Một giao dịch thực tế xảy ra lúc 23:50 ngày 01/12/2026 nhưng đến hệ thống Fabric lúc 00:15 ngày 02/12/2026. Bạn cần báo cáo doanh thu theo ngày giao dịch. Nên sử dụng thời điểm nào?</p>
+<p>Thời điểm sự kiện xảy ra và thời điểm dữ liệu được tiếp nhận không nhất thiết giống nhau.</p>
+<p>Có hai loại Timestamp: Event Time</p>
+<p>Thời điểm sự kiện thực sự xảy ra tại hệ thống nguồn.</p>
+<p>EventTime là 23 giờ 50 phút ngày 1 tháng 12 năm 2026.</p>
+<p>Ingestion Time: Thời điểm dữ liệu được tiếp nhận vào hệ thống phân tích.</p>
+<p>IngestionTime là 0 giờ 15 phút ngày 2 tháng 12 năm 2026.</p>
+<p>Nếu báo cáo theo ngày giao dịch, cần sử dụng Event Time.</p>
+<p>Nếu sử dụng Ingestion Time, giao dịch có thể bị tính vào ngày 02/12 thay vì 01/12.</p>
+<p>Một kiến trúc nên giữ cả hai: OrderID là O001, EventTime là 01/12 23:50, IngestionTime là 02/12 00:15.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Muốn báo cáo theo ngày nghiệp vụ: Event Time. Muốn biết dữ liệu đến hệ thống lúc nào: Ingestion Time. Muốn đo độ trễ ingestion: lấy Ingestion Time trừ Event Time. Muốn phát hiện dữ liệu đến muộn: so sánh hai Timestamp. Không dùng thời điểm nạp dữ liệu thay cho thời điểm giao dịch nếu yêu cầu báo cáo theo nghiệp vụ.</p>
+<p>Pipeline chạy mỗi ngày và chỉ lấy dữ liệu của ngày hiện tại. Ngày 03/12, hệ thống nhận được một giao dịch có EventDate là 01/12. Developer muốn bỏ qua vì dữ liệu của ngày 01/12 đã được xử lý. Đây có phải cách xử lý đúng không?</p>
+<p>Late-arriving data vẫn là dữ liệu nghiệp vụ hợp lệ. Không được mặc định loại bỏ chỉ vì nó đến sau thời điểm xử lý dự kiến.</p>
+<p>Có thể xử lý theo một số cách: Overlap Window</p>
+<p>Mỗi lần chạy đọc lại một khoảng thời gian trước đó.</p>
+<p>Ví dụ: Nếu chạy ngày 3 tháng 12, có thể đọc lùi từ ngày 1 để bắt dữ liệu đến muộn.</p>
+<p>Sau đó Deduplicate hoặc Merge theo Business Key để tránh nạp trùng.</p>
+<p>Historical Partition Reprocessing: Nếu dữ liệu được phân vùng theo ngày: Đối soát các ngày 1, 2, 3 tháng 12 năm 2026 theo phạm vi cần cập nhật.</p>
+<p>Khi có dữ liệu đến muộn thuộc ngày 01/12, xử lý lại Partition tương ứng.</p>
+<p>CDC hoặc Change Feed</p>
+<p>Sử dụng thông tin thay đổi để nhận diện bản ghi được bổ sung hoặc cập nhật.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn không bỏ sót dữ liệu đến muộn: Overlap Window. Muốn sửa dữ liệu của ngày cũ: Historical Reprocessing. Muốn chống trùng sau khi đọc lại: Merge/Upsert. Muốn theo dõi thời điểm dữ liệu thực sự xảy ra: Event Time. Không chỉ lấy EventDate = Today nếu nguồn có khả năng gửi dữ liệu trễ.</p>
+<p>Một Fact Sales đến trước dữ liệu Customer tương ứng. Sau đó, Dimension Customer mới được cập nhật. Bạn muốn bảo toàn giao dịch và bổ sung thông tin Customer sau. Nên bỏ Fact, gán Unknown hay tạo Inferred Member?</p>
+<p>Late-arriving Dimension và Late-arriving Fact là hai tình huống khác nhau.</p>
+<p>Late-arriving Dimension: Fact đã đến nhưng Dimension chưa có.</p>
+<p>Nếu biết Business Key hợp lệ: Có thể tạo Inferred Member. Nạp Fact với Surrogate Key của Inferred Member. Khi dữ liệu Dimension đầy đủ đến, cập nhật bản ghi hiện có.</p>
+<p>Unknown Member: Sử dụng khi không xác định được thành viên Dimension tương ứng hoặc không thể tạo thành viên suy diễn hợp lệ.</p>
+<p>Late-arriving Fact: Fact đến muộn sau khi Dimension đã tồn tại.</p>
+<p>Ví dụ: Ngày 01/12: Order xảy ra. Ngày 02/12: Dimension Customer được cập nhật. Ngày 03/12: Fact Sales mới được chuyển đến Warehouse.</p>
+<p>Khi nạp Fact, cần tra cứu đúng phiên bản Dimension theo thời điểm giao dịch nếu sử dụng SCD Type 2.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Fact đến trước Dimension, biết CustomerID: Inferred Member. Không biết Dimension: Unknown Member. Dimension đã tồn tại, Fact đến muộn: tra cứu Surrogate Key phù hợp. SCD Type 2: phải xác định phiên bản theo thời điểm nghiệp vụ. Không gán toàn bộ Fact lịch sử vào phiên bản Dimension hiện tại.</p>
+<p>Một nguồn dữ liệu có 1.000.000 dòng, trong đó 500 dòng sai định dạng ngày tháng và 100 dòng thiếu CustomerID. Bạn cần tiếp tục nạp dữ liệu hợp lệ nhưng không được mất thông tin của các dòng lỗi. Nên xử lý thế nào?</p>
+<p>Skip và Quarantine không giống nhau. Skip có thể khiến dữ liệu không được nạp vào đích; Quarantine giúp bảo toàn dữ liệu lỗi để xử lý sau.</p>
+<p>Có thể thiết kế: Nguồn đi qua Validation. Dòng hợp lệ vào Silver Table, dòng không hợp lệ vào Quarantine Table để phân tích lỗi.</p>
+<p>Valid Records: Đủ khóa nghiệp vụ. Kiểu dữ liệu hợp lệ. Thỏa mãn quy tắc nghiệp vụ.</p>
+<p>Invalid Records: Thiếu CustomerID bắt buộc. Ngày tháng không hợp lệ. Không chuyển đổi được kiểu dữ liệu. Vi phạm Business Rules.</p>
+<p>Identifier, viết tắt ID, nghĩa là mã định danh.</p>
+<p>Quarantine có thể lưu: Dữ liệu gốc. Error Code. Error Message. Source File. Processing Time. Pipeline Run ID.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Lỗi không tương thích khi Copy: Fault Tolerance. Muốn lưu dữ liệu lỗi: Quarantine. Muốn sửa lỗi dữ liệu: Transformation. Muốn loại bỏ dữ liệu sai theo nghiệp vụ: Reject. Muốn theo dõi tỷ lệ lỗi: Data Quality Metrics. Không bật Skip Incompatible Rows rồi coi toàn bộ quá trình là thành công mà không kiểm tra số dòng bị bỏ qua.</p>

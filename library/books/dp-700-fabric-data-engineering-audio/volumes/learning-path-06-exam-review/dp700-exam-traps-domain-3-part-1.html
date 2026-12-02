@@ -1,0 +1,180 @@
+<p>Khi giám sát Fabric, hãy phân biệt trạng thái Job, log vận hành, tiêu thụ capacity và cảnh báo. Mỗi công cụ phục vụ một mục tiêu khác nhau.</p>
+<p>Một doanh nghiệp có 20 Data Pipelines chạy hàng ngày. Administrator muốn xem: Pipeline nào đang chạy. Pipeline nào thất bại. Thời gian chạy. Activity nào gặp lỗi. Có thể mở chi tiết từng lần thực thi.</p>
+<p>Nên sử dụng Monitoring Hub hay chỉ mở từng Pipeline để xem Run History?</p>
+<p>Cả hai đều có thể theo dõi quá trình thực thi, nhưng Monitoring Hub cung cấp góc nhìn tập trung trên nhiều Fabric Items.</p>
+<p>Monitoring Hub: Là giao diện tập trung để theo dõi các hoạt động của Fabric.</p>
+<p>Có thể sử dụng để: Xem các lần thực thi gần đây. Theo dõi trạng thái Running, Succeeded, Failed. Lọc theo Item Type và trạng thái. Xem thông tin chi tiết về hoạt động. Điều tra các lần chạy thất bại. Truy cập lại Item liên quan.</p>
+<p>Pipeline Run History: Tập trung vào một Pipeline cụ thể.</p>
+<p>Identifier, viết tắt ID, nghĩa là mã định danh.</p>
+<p>Có thể xem: Pipeline Run ID. Start Time và End Time. Duration. Trạng thái thực thi. Activity Runs. Input và Output của Activity. Error Message. Run Details.</p>
+<p>Ví dụ: Monitor Hub có thể hiển thị Pipeline A thành công và thất bại, Pipeline B đang chạy và thành công, Dataflow Gen2 thất bại.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn theo dõi nhiều Fabric Items tập trung: Monitoring Hub. Muốn xem chi tiết một Pipeline: Pipeline Run History. Muốn biết Activity nào lỗi: Activity Runs. Muốn tìm nguyên nhân một lần chạy thất bại: mở Run Details và Error Message. Muốn xem trạng thái toàn bộ hệ thống: Monitoring Hub phù hợp hơn việc mở từng Item. Không nhầm Monitoring Hub với Capacity Metrics App: hai công cụ có mục tiêu khác nhau.</p>
+<p>Kusto Query Language, viết tắt KQL. Kusto là tên công nghệ, Query là truy vấn, Language là ngôn ngữ. KQL dùng truy vấn sự kiện trong Eventhouse.</p>
+<p>Một doanh nghiệp muốn theo dõi tất cả Pipeline trong một Workspace, đồng thời lưu lịch sử thực thi vào Eventhouse để viết KQL, tạo báo cáo tùy chỉnh và phân tích lỗi trong nhiều tháng.</p>
+<p>Chỉ sử dụng Monitor Hub có đáp ứng đầy đủ không?</p>
+<p>Monitor Hub tập trung vào việc quan sát và điều tra hoạt động. Workspace Monitoring tập trung vào thu thập và lưu trữ log để phân tích sâu.</p>
+<p>Monitor Hub: Theo dõi trạng thái các Job Runs. Xem lịch sử thực thi. Lọc theo trạng thái, Item Type và thời gian. Mở chi tiết các lần chạy. Quản lý Alerts trong trải nghiệm mới.</p>
+<p>Business Intelligence, viết tắt BI. Business là nghiệp vụ, Intelligence là khả năng phân tích và khai thác thông tin. Power BI là tên sản phẩm phân tích dữ liệu của Microsoft.</p>
+<p>Workspace Monitoring: Thu thập log hoạt động của Workspace. Lưu log vào Monitoring Eventhouse. Truy vấn bằng KQL. Tạo báo cáo Power BI tùy chỉnh. Phân tích xu hướng lỗi và thời gian thực thi.</p>
+<p>Ví dụ: Workspace Monitoring thu log Pipeline A, Pipeline B và Dataflow Gen2 vào Monitoring Eventhouse. KQL phân tích log, Power BI báo cáo và Activator cảnh báo.</p>
+<p>Một số bảng log quan trọng: ItemJobEventLogs: thông tin thực thi ở cấp Job. FabricDataPipelinesActivityRunsLogs: thông tin thực thi ở cấp Activity của Pipeline.</p>
+<p>Ví dụ KQL: Ví dụ truy vấn ItemJobEventLogs, lọc ItemKind là Pipeline rồi summarize count theo JobStatus.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn xem trạng thái Job tập trung: Monitor Hub. Muốn lưu log để phân tích bằng KQL: Workspace Monitoring. Muốn xây dựng báo cáo lịch sử tùy chỉnh: Workspace Monitoring + Power BI. Muốn tạo cảnh báo dựa trên điều kiện KQL: Workspace Monitoring + Activator. Muốn xem lỗi một lần chạy cụ thể: Monitor Hub hoặc Run History. Không coi Monitor Hub là nơi thay thế hoàn toàn Monitoring Eventhouse.</p>
+<p>Một Pipeline có 5 Activities. Pipeline báo Failed. Administrator muốn xác định chính xác Activity nào thất bại, Activity nào đã hoàn thành và Activity nào chưa được thực thi.</p>
+<p>Chỉ xem trạng thái Pipeline Run có đủ không?</p>
+<p>Pipeline Run là trạng thái tổng thể của quy trình. Activity Run là trạng thái của từng bước bên trong quy trình.</p>
+<p>Ví dụ: DailyETL có Lookup và Copy thành công, Notebook thất bại, Dataflow và Stored Procedure chưa chạy. Pipeline tổng thể Failed.</p>
+<p>Khi mở Activity Runs, có thể kiểm tra: Activity Name. Activity Type. Status. Start Time. End Time. Duration. Input. Output. Error Message.</p>
+<p>Đặc biệt, với Copy Activity, Input và Output có thể cung cấp thông tin về dữ liệu được đọc và ghi.</p>
+<p>Ví dụ: Ví dụ Rows Read một trăm nghìn, Rows Written chín mươi lăm nghìn.</p>
+<p>Đây là dấu hiệu cần điều tra thêm, chẳng hạn dữ liệu bị bỏ qua hoặc xử lý không như mong muốn.</p>
+<p>Ngoài ra, Gantt View có thể giúp so sánh thời gian thực thi giữa các Pipeline Runs và nhận diện hoạt động chậm bất thường.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn biết toàn bộ Pipeline thành công hay thất bại: Pipeline Run. Muốn tìm Activity gây lỗi: Activity Run. Muốn kiểm tra dữ liệu đầu vào và đầu ra: Activity Input/Output. Muốn so sánh thời gian thực thi: Duration hoặc Gantt View. Muốn biết Pipeline nào kích hoạt Pipeline khác: Upstream/Downstream Run Relationships. Không kết luận toàn bộ Activity đều thất bại chỉ vì Pipeline có trạng thái Failed.</p>
+<p>Một Dataflow Gen2 đã chạy thành công nhưng thời gian xử lý tăng từ 5 phút lên 45 phút. Administrator muốn biết: Table nào xử lý chậm. Activity nào tiêu tốn thời gian. Số dòng đọc và ghi. Connector nào đang xử lý nhiều dữ liệu. Chi tiết chẩn đoán từ Power Query Mashup Engine.</p>
+<p>Chỉ mở Refresh History có đủ không?</p>
+<p>Refresh History cung cấp tổng quan về các lần Refresh. Muốn điều tra sâu, cần Drill Down vào Table, Activity và Detailed Logs.</p>
+<p>Dataflow Gen2 có nhiều cấp độ theo dõi.</p>
+<p>Cấp 1 – Refresh History</p>
+<p>Có thể xem: Start Time. Status. Duration. Refresh Type.</p>
+<p>Cấp 2 – Refresh Details</p>
+<p>Có thể xem: Start Time và End Time. Request ID. Session ID. Dataflow ID. Danh sách Tables. Danh sách Activities.</p>
+<p>Cấp 3 – Activity Details</p>
+<p>Có thể xem: Activity Status. Start và End Time. Duration. Endpoints contacted. Bytes Read. Rows Read. Bytes Written. Rows Written.</p>
+<p>Cấp 4 – Detailed Logs</p>
+<p>Có thể tải log từ Power Query Mashup Engine để điều tra sâu hơn.</p>
+<p>Một chi tiết dễ bị bỏ qua: User Interface, viết tắt UI. User là người dùng, Interface là giao diện. Đây là giao diện tương tác.</p>
+<p>Detailed Logs thường xuất hiện vài phút sau khi Refresh kết thúc. Log được lưu tối đa 28 ngày. Cần tối thiểu quyền Viewer trong Workspace để tải. Refresh History UI hiển thị tối đa 50 lần Refresh hoặc 6 tháng, tùy điều kiện; OneLake lưu tối đa 250 lần hoặc 6 tháng.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Muốn xem lịch sử Refresh: Refresh History. Muốn xem Table nào được xử lý: Table Details. Muốn xem Activity nào chậm: Activity Details. Muốn biết số dòng và dung lượng đọc/ghi: Activity Statistics. Muốn chẩn đoán sâu Power Query Engine: Detailed Logs. Không tải Detailed Logs để thay thế việc kiểm tra Activity Statistics trước.</p>
+<p>Một Workspace có 30 Dataflow Gen2. Administrator muốn xây dựng báo cáo bằng KQL để theo dõi Refresh và Publish của tất cả Dataflow.</p>
+<p>Họ cũng muốn xem từng Power Query và từng Table được xử lý ra sao.</p>
+<p>Workspace Monitoring có cung cấp đầy đủ cả hai cấp độ không?</p>
+<p>Workspace Monitoring của Dataflow Gen2 ghi nhận hoạt động ở cấp Item, không thay thế chi tiết thực thi từng Query hoặc Table.</p>
+<p>Có thể phân biệt: Workspace Monitoring</p>
+<p>Theo dõi: Refresh Operations. Publish Operations. Operation Outcome. Thời điểm thực hiện. Dataflow liên quan. Correlation ID. Duration.</p>
+<p>Phù hợp khi muốn phân tích hàng loạt Dataflow trong Workspace.</p>
+<p>Dataflow Refresh History: Theo dõi chi tiết: Tables. Activities. Rows Read/Written. Bytes Read/Written. Error Details. Detailed Logs.</p>
+<p>Ví dụ kiến trúc: Ba mươi Dataflow đưa log qua Workspace Monitoring vào Eventhouse; KQL phân tích và Power BI hiển thị báo cáo.</p>
+<p>Nếu phát hiện Dataflow có Duration bất thường, mở Refresh History của Dataflow đó để điều tra tiếp.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn theo dõi nhiều Dataflow: Workspace Monitoring. Muốn tạo báo cáo KQL tập trung: Monitoring Eventhouse. Muốn biết Query/Table nào lỗi: Refresh History và Detailed Logs. Muốn phân tích từng Activity: Activity Details. Không nhầm Item-level Monitoring với Query-level Diagnostics.</p>
+<p>Một doanh nghiệp có nhiều Pipeline và Notebook. Một số Job chạy lâu bất thường. Administrator muốn xác định: Item nào tiêu thụ nhiều Capacity. Thời điểm sử dụng Capacity cao. Hoạt động nào tạo áp lực tài nguyên. Xu hướng tiêu thụ theo thời gian.</p>
+<p>Chỉ xem Duration trong Monitor Hub có đủ không?</p>
+<p>Thời gian thực thi và mức tiêu thụ Capacity là hai thông tin khác nhau.</p>
+<p>Một Pipeline chạy lâu chưa chắc tiêu thụ nhiều Capacity. Ngược lại, một Notebook chạy ngắn có thể tạo ra mức tiêu thụ tài nguyên lớn.</p>
+<p>Cần phân biệt ba công cụ: Monitor Hub</p>
+<p>Theo dõi: Job Runs. Execution Status. Duration. Run Details. Job Alerts.</p>
+<p>Fabric Capacity Metrics App: Phân tích: Capacity Unit, viết tắt CU. Capacity là năng lực tài nguyên, Unit là đơn vị. CU đo năng lực tính toán Fabric.</p>
+<p>Capacity Consumption. CU Utilization. Thời điểm tiêu thụ cao. Item gây tiêu thụ tài nguyên. Thời gian sử dụng tài nguyên. Interactive và Background Operations.</p>
+<p>Workspace Monitoring: Theo dõi hoạt động ở cấp Workspace và hỗ trợ phân tích log bằng KQL.</p>
+<p>Ví dụ: Pipeline A chạy sáu mươi phút, Notebook B chạy năm phút; chưa thể so sánh consumption từ duration.</p>
+<p>Không thể kết luận Pipeline A tiêu thụ Capacity nhiều hơn Notebook B chỉ dựa trên Duration.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn biết Job thành công hay thất bại: Monitor Hub. Muốn biết Job chạy bao lâu: Run Details. Muốn phân tích CU Consumption: Capacity Metrics App. Muốn biết Item nào gây áp lực Capacity: Capacity Metrics App. Muốn điều tra lỗi theo Workspace: Workspace Monitoring. Không sử dụng Duration như một chỉ số thay thế cho Capacity Consumption.</p>
+<p>Một Semantic Model được cấu hình Scheduled Refresh mỗi ngày. Hôm nay báo cáo vẫn hiển thị dữ liệu cũ mặc dù Refresh đã chạy. Administrator muốn xác định:</p>
+<p>Lần Refresh nào thất bại. Có bao nhiêu lần Retry. Gateway nào được sử dụng. Thời gian bắt đầu và kết thúc. Lỗi nào xảy ra trong từng lần thử.</p>
+<p>Nên sử dụng Refresh History hay Monitoring Hub?</p>
+<p>Cả hai đều hỗ trợ theo dõi Refresh, nhưng Monitoring Hub có góc nhìn tập trung, còn Refresh History cung cấp thông tin lịch sử và chẩn đoán riêng của Semantic Model.</p>
+<p>Refresh History: Truy cập: Refresh History của Semantic Model cho biết lịch sử refresh riêng của model.</p>
+<p>Có thể xem: Refresh Status. Start Time. Duration. Error Message. Các lần Retry. Refresh Warnings.</p>
+<p>Monitoring Hub: Có thể theo dõi Refresh của nhiều Semantic Model tập trung.</p>
+<p>Khi mở một Refresh Activity, trang Semantic Model Refresh Details cung cấp: Capacity. Gateway. Start và End Time. Error Details. Multiple Refresh Attempts. Execution Metrics.</p>
+<p>Một điểm dễ bị bỏ qua: Một Refresh Operation có thể gồm hai phần: Data: Nạp dữ liệu vào Semantic Model. Query Cache: Làm mới Query Cache và Dashboard Tiles khi áp dụng.</p>
+<p>Vì vậy, Refresh kéo dài không nhất thiết chỉ do quá trình đọc dữ liệu nguồn.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn xem lịch sử Refresh một Model: Refresh History. Muốn theo dõi nhiều Model: Monitoring Hub. Muốn xem chi tiết Gateway và Capacity: Semantic Model Refresh Details. Muốn xem từng lần Retry: Refresh History hoặc Refresh Details. Muốn kiểm tra Execution Metrics: Refresh Attempt Details. Không nhầm Automatic Page Refresh với Semantic Model Refresh.</p>
+<p>Một Semantic Model có trạng thái Refresh Succeeded. Tuy nhiên, một số Visual trong báo cáo hiển thị Blank hoặc lỗi tính toán. Administrator cho rằng vì Refresh thành công nên không cần điều tra.</p>
+<p>Có phải suy luận này đúng không?</p>
+<p>Power BI có thể ghi nhận Refresh thành công nhưng vẫn xuất hiện Warning do một số vấn đề không nghiêm trọng đến mức làm thất bại toàn bộ quá trình.</p>
+<p>Refresh Warning có thể xuất hiện trong các trường hợp: Data Analysis Expressions, viết tắt DAX. Data là dữ liệu, Analysis là phân tích, Expressions là biểu thức. DAX định nghĩa phép tính trong semantic model.</p>
+<p>DAX Expression tham chiếu đến Column hoặc Table không còn tồn tại. Measure sử dụng Function không được nhận diện. Data Type không tương thích. Gateway Version đã cũ. Refresh vượt giới hạn Memory.</p>
+<p>Ví dụ: Refresh báo Succeeded nhưng cảnh báo Measure TotalRevenue tham chiếu cột đã mất.</p>
+<p>Dữ liệu có thể đã được cập nhật nhưng Measure liên quan có thể trả về Error hoặc Blank.</p>
+<p>Cần phân biệt: Failed: Refresh không hoàn thành thành công. Succeeded: Refresh hoàn thành, nhưng vẫn cần kiểm tra Warning. Canceled: Refresh bị dừng. Warning: Có vấn đề không nghiêm trọng khiến Refresh vẫn hoàn thành.</p>
+<p>Extensible Markup Language, viết tắt XML. Extensible là có thể mở rộng, Markup là đánh dấu, Language là ngôn ngữ. XML dùng biểu diễn dữ liệu có cấu trúc.</p>
+<p>XML for Analysis, viết tắt XMLA. XML là Extensible Markup Language, tức ngôn ngữ đánh dấu mở rộng; Analysis là phân tích. XMLA cung cấp giao diện làm việc với mô hình phân tích.</p>
+<p>Một chi tiết nâng cao: Khi Refresh được khởi chạy qua Public XMLA Endpoint, Power BI không ghi Warning vào Refresh History theo cách thông thường; Warning được trả về trong XMLA Response.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Refresh Succeeded nhưng Visual lỗi: kiểm tra Warning và Model. Muốn xem lỗi DAX hoặc Data Type: Refresh Details. Muốn biết Refresh có thực sự cập nhật dữ liệu: kiểm tra Data Refresh Operation. Không kết luận toàn bộ Semantic Model hoàn toàn khỏe mạnh chỉ dựa trên trạng thái Succeeded.</p>
+<p>Một Semantic Model được cấu hình Refresh mỗi ngày. Gateway gặp sự cố liên tục khiến Refresh thất bại nhiều ngày. Đến một thời điểm, Administrator nhận thấy Scheduled Refresh không tiếp tục chạy nữa dù lịch vẫn được cấu hình trước đó.</p>
+<p>Nguyên nhân có thể là gì?</p>
+<p>Power BI có cơ chế tự động vô hiệu hóa Scheduled Refresh sau một số lần thất bại liên tiếp.</p>
+<p>Theo tài liệu Microsoft: Sau 4 lần thất bại liên tiếp, Power BI sẽ vô hiệu hóa Scheduled Refresh.</p>
+<p>Ngoài ra, lịch cũng có thể bị vô hiệu hóa khi hệ thống phát hiện lỗi không thể tự phục hồi, ví dụ: Credentials hết hạn. Thông tin xác thực không hợp lệ. Lỗi cần Administrator can thiệp.</p>
+<p>Cách khôi phục: Sửa nguyên nhân lỗi rồi bật lại Scheduled Refresh của Semantic Model.</p>
+<p>Ví dụ: Nếu bốn ngày liên tiếp đều Failed thì lịch có thể bị vô hiệu hóa sau bốn lỗi liên tiếp.</p>
+<p>Sau khi sửa Gateway hoặc Credentials, cần bật lại lịch.</p>
+<p>Một điểm quan trọng: Không thể thay đổi ngưỡng 4 lần thất bại liên tiếp này bằng một cấu hình tùy chỉnh.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Refresh thất bại liên tiếp 4 lần: kiểm tra trạng thái Scheduled Refresh. Gateway Offline: kiểm tra Gateway Connection. Credentials hết hạn: cập nhật Data Source Credentials. Muốn khôi phục lịch: sửa nguyên nhân và bật lại Schedule. Không chỉ bấm Refresh Now rồi cho rằng Scheduled Refresh đã được khôi phục.</p>
+<p>Một hệ thống sử dụng Azure Stream Analytics để liên tục Push dữ liệu vào Power BI Semantic Model. Administrator muốn dữ liệu cập nhật liên tục nhưng lại cấu hình Scheduled Refresh mỗi 30 phút.</p>
+<p>Có cần thiết không?</p>
+<p>Push Semantic Model không hoạt động giống Import Semantic Model thông thường.</p>
+<p>Import Semantic Model: Dữ liệu được tải vào Model. Có thể sử dụng Scheduled Refresh. Có thể sử dụng On-demand Refresh. Cần làm mới dữ liệu để cập nhật nội dung từ Source.</p>
+<p>Push Semantic Model: Không có định nghĩa Data Source theo cách thông thường. Dữ liệu được đẩy vào Model từ một hệ thống bên ngoài. Không cần thực hiện Data Refresh theo cơ chế Import. Dashboard Tiles vẫn có thể cần Cache Refresh.</p>
+<p>Ví dụ: Azure Stream Analytics đẩy dữ liệu vào Power BI Push Semantic Model để Dashboard hiển thị.</p>
+<p>Nếu nguồn đã Push dữ liệu mới, việc chạy Scheduled Refresh kiểu Import không phải cơ chế cập nhật phù hợp.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Import Model: Scheduled Refresh. Push Model: External Push Process. Muốn dữ liệu Streaming liên tục: Push/Streaming Architecture phù hợp. Muốn cập nhật Dashboard Tile: cần xét cơ chế Cache Refresh. Không đồng nhất Push Model với Import Model chỉ vì cả hai đều hiển thị dữ liệu trên Power BI.</p>
+<p>Một Pipeline có 10 Activities. Administrator muốn gửi email ngay khi Activity Copy Data thất bại, nhưng không muốn đợi toàn bộ Pipeline kết thúc.</p>
+<p>Nên sử dụng Pipeline-level Alert hay Activity-level Alert?</p>
+<p>Pipeline-level Alert theo dõi trạng thái tổng thể của Pipeline. Activity-level Alert cho phép phản ứng với một bước cụ thể bên trong Pipeline.</p>
+<p>Activity-level Alert: Có thể thêm Outlook Activity hoặc Teams Activity ngay sau Activity cần giám sát.</p>
+<p>Ví dụ: Copy Data thành công thì tiếp tục, thất bại thì nhánh On Failure dùng Outlook gửi email ngay.</p>
+<p>Có thể sử dụng: Outlook Activity: gửi email. Teams Activity: gửi thông báo Teams. On Success: xử lý khi bước thành công. On Failure: xử lý khi bước thất bại.</p>
+<p>Pipeline-level Alert: Theo dõi trạng thái toàn bộ Pipeline: Pipeline Run Succeeded. Pipeline Run Failed. Các sự kiện quản lý Pipeline được hỗ trợ. Thông báo theo cấu hình Alert.</p>
+<p>Ví dụ: Pipeline-level Alert theo dõi trạng thái tổng thể của Copy, Notebook, Dataflow và Warehouse Load.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn cảnh báo ngay khi Copy Activity lỗi: Activity-level Alert. Muốn cảnh báo khi cả Pipeline thất bại: Pipeline-level Alert. Muốn gửi email theo nhánh On Failure: Outlook Activity. Muốn gửi thông báo Teams theo nhánh lỗi: Teams Activity. Muốn quản lý tập trung nhiều Pipeline Alerts: Monitor Hub. Không nhầm một Outlook Activity trong Pipeline với một Alert Rule được quản lý tập trung.</p>
+<p>Một doanh nghiệp có 50 Pipeline. Họ muốn gửi email khi bất kỳ Pipeline nào thất bại, đồng thời muốn quản lý danh sách cảnh báo tập trung thay vì thêm Outlook Activity vào từng Pipeline.</p>
+<p>Có nên sử dụng Data Activator không?</p>
+<p>Có nhiều cấp độ cảnh báo trong Fabric. Không phải lúc nào cũng cần Data Activator.</p>
+<p>Có thể lựa chọn ba cách: Cách 1 – Scheduled Pipeline Failure Notifications</p>
+<p>Trong Pipeline: Failure notifications gắn với lịch Pipeline để thông báo khi run thất bại.</p>
+<p>Cấu hình người dùng hoặc nhóm nhận email khi Scheduled Pipeline thất bại.</p>
+<p>Phù hợp khi muốn cảnh báo đơn giản cho từng Pipeline.</p>
+<p>Cách 2 – Monitor Hub Alerts</p>
+<p>Trong trải nghiệm Monitor Hub mới: Monitor Hub Alerts quản lý cảnh báo theo điều kiện được hỗ trợ.</p>
+<p>Có thể: Quản lý Alerts. Bật hoặc tắt Alert. Cấu hình Notifications. Theo dõi các Pipeline được giám sát.</p>
+<p>Cách 3 – Data Activator</p>
+<p>Phù hợp với các tình huống nâng cao: Theo dõi nhiều Pipeline. Phản ứng theo Job Events. Phân loại điều kiện. Gửi email hoặc Teams. Tạo quy tắc cảnh báo linh hoạt.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Một Pipeline, chỉ cần email khi Scheduled Run thất bại: Failure Notifications. Muốn quản lý Pipeline Alerts tập trung: Monitor Hub. Muốn quy tắc phản ứng theo Job Events: Activator. Muốn gửi thông báo theo một Activity cụ thể: Outlook/Teams Activity. Không sử dụng Activator chỉ để thay thế một thông báo lỗi đơn giản.</p>
+<p>Một Workspace có 100 Pipeline. Công ty muốn phát hiện bất kỳ Pipeline nào thất bại, không muốn phải cấu hình 100 Alert Rules riêng biệt.</p>
+<p>Nên thiết kế thế nào?</p>
+<p>Pipeline-level Alert thường gắn với các Item cụ thể. Workspace-level Alert sử dụng Workspace Monitoring để tập trung dữ liệu thực thi.</p>
+<p>Có thể triển khai: Một trăm Pipeline ghi log qua Workspace Monitoring vào Eventhouse; truy vấn ItemJobEventLogs bằng KQL rồi dùng Activator gửi email hoặc Teams.</p>
+<p>Ví dụ KQL: Ví dụ lọc JobType Pipeline và JobStatus Failed, chọn Timestamp, ItemName, WorkspaceName, JobStartTime, JobEndTime và JobStatus.</p>
+<p>Có thể tạo một KQL Queryset để truy vấn các lần thất bại gần đây, sau đó cấu hình Activator để kiểm tra và gửi thông báo.</p>
+<p>Một chi tiết quan trọng: Workspace Monitoring phải được bật. Log cần thời gian để xuất hiện trong Monitoring Eventhouse. Activator phải Poll với tần suất phù hợp. Nếu cửa sổ truy vấn quá ngắn hoặc Activator bị Pause, có thể bỏ lỡ sự kiện.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Một Pipeline cụ thể: Pipeline-level Alert. Một Activity cụ thể: Activity-level Alert. Nhiều Pipeline trong một Workspace: Workspace Monitoring + KQL + Activator. Muốn xây dựng Dashboard lịch sử: Monitoring Eventhouse + Power BI. Không cần tạo 100 Alert Rules nếu có thể sử dụng một quy tắc cấp Workspace.</p>
+<p>Một doanh nghiệp muốn theo dõi các Pipeline và gửi cảnh báo khi: Pipeline thất bại. Pipeline chạy lâu hơn 60 phút. Thời gian chạy tăng bất thường so với trung bình 7 ngày. Có dấu hiệu Pipeline bị treo.</p>
+<p>Họ muốn mô tả điều kiện giám sát bằng ngôn ngữ tự nhiên thay vì tự viết nhiều KQL.</p>
+<p>Nên sử dụng Data Activator hay Operations Agent?</p>
+<p>Cả hai đều có thể hỗ trợ cảnh báo, nhưng cơ chế hoạt động khác nhau.</p>
+<p>Data Activator: Phù hợp với Rule-based Monitoring.</p>
+<p>Ví dụ: Nếu JobStatus là Failed thì gửi Teams message.</p>
+<p>Hoặc: Nếu Duration lớn hơn sáu mươi phút thì gửi email.</p>
+<p>Bạn xác định điều kiện và hành động cụ thể.</p>
+<p>Operations Agent</p>
+<p>Artificial Intelligence, viết tắt AI. Artificial là nhân tạo, Intelligence là trí tuệ. AI hỗ trợ các tác vụ thông minh.</p>
+<p>Là giải pháp AI hỗ trợ giám sát và điều tra.</p>
+<p>Có thể: Theo dõi Pipeline liên tục. Phân tích các dấu hiệu bất thường. Sử dụng hướng dẫn bằng ngôn ngữ tự nhiên. Gửi cảnh báo khi điều kiện được phát hiện. Hỗ trợ điều tra nguyên nhân của Pipeline thất bại.</p>
+<p>Một điểm quan trọng: Operations Agent và một số chức năng liên quan hiện được Microsoft đánh dấu Preview. Không nên coi đây là lựa chọn mặc định thay thế mọi cơ chế Alert truyền thống.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Điều kiện rõ ràng, cố định: Data Activator. Muốn cảnh báo theo Threshold: Data Activator. Muốn AI theo dõi và phát hiện bất thường theo Playbook: Operations Agent. Muốn điều tra một Pipeline thất bại: có thể dùng Operations Agent nếu tính năng được hỗ trợ. Muốn một giải pháp ổn định dựa trên quy tắc xác định: ưu tiên Alert Rule và Activator. Không chọn AI Agent chỉ vì đề bài có chữ Monitoring.</p>
+<p>Một doanh nghiệp có Semantic Model được cấu hình Scheduled Refresh mỗi ngày. Khi Refresh thất bại, họ muốn chủ sở hữu và một số Administrator nhận email.</p>
+<p>Có cần tạo một Pipeline chỉ để gửi email khi Semantic Model Refresh thất bại không?</p>
+<p>Semantic Model có cơ chế thông báo Refresh Failure riêng. Không cần xây dựng Pipeline nếu chỉ có yêu cầu thông báo đơn giản.</p>
+<p>Trong Power BI: Semantic Model có tùy chọn gửi email cho những người được chỉ định khi refresh thất bại.</p>
+<p>Có thể cấu hình thêm người nhận thông báo.</p>
+<p>Nếu muốn theo dõi tập trung và xây dựng hệ thống giám sát tùy chỉnh, có thể sử dụng: Representational State Transfer, viết tắt REST. Representational là biểu diễn tài nguyên, State là trạng thái, Transfer là truyền tải. REST tổ chức tương tác với tài nguyên.</p>
+<p>Application Programming Interface, viết tắt API. Application là ứng dụng, Programming là lập trình, Interface là giao diện. API cho phép phần mềm tương tác.</p>
+<p>Monitoring Hub. Refresh History. Power BI REST API. Workspace Monitoring và các cơ chế tích hợp phù hợp.</p>
+<p>Lưu ý: Microsoft quy định người nhận thông báo Refresh Failure phải có tài khoản trong Microsoft Entra tenant. Không hỗ trợ gửi loại thông báo này cho người dùng bên ngoài tenant.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Chỉ cần email khi Semantic Model Refresh thất bại: Refresh Failure Notifications. Muốn kiểm tra nguyên nhân: Refresh History. Muốn theo dõi nhiều Semantic Models: Monitoring Hub. Muốn xây dựng hệ thống giám sát tùy chỉnh: REST API hoặc giải pháp Monitoring phù hợp. Không tạo Pipeline chỉ để gửi email nếu tính năng thông báo có sẵn đã đáp ứng yêu cầu.</p>

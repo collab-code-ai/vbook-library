@@ -1,0 +1,301 @@
+<p>Để quản lý một giải pháp phân tích trong Fabric, cần phân biệt capacity, workspace, domain, Spark, OneLake và Apache Airflow. Sau đó xét Git, database project và deployment pipeline trong vòng đời phát triển.</p>
+<p>Công ty muốn giảm thời gian khởi động Spark session và cho rằng việc tạo Custom Spark Pool sẽ luôn nhanh hơn Starter Pool. Nhận định này có đúng không?</p>
+<p>Custom Pool cung cấp khả năng tùy chỉnh tài nguyên, nhưng không mặc nhiên có thời gian khởi động nhanh hơn Starter Pool.</p>
+<p>Starter Pool là Spark pool được Fabric chuẩn bị sẵn, phù hợp với nhu cầu xử lý thông thường và khởi động session nhanh.</p>
+<p>Custom Spark Pool cho phép điều chỉnh tài nguyên theo workload, bao gồm kích thước node, số node tối thiểu và tối đa, Autoscale và Dynamic Executor Allocation.</p>
+<p>Custom Pool thông thường có thể cần thêm thời gian cấp phát tài nguyên trước khi thực thi.</p>
+<p>Fabric hiện còn hỗ trợ Custom Live Pool nhằm giảm thời gian khởi động đối với workload cần cấu hình tùy chỉnh nhưng vẫn muốn có session sẵn sàng nhanh.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn khởi động Notebook nhanh với cấu hình thông thường: ưu tiên Starter Pool. Muốn xử lý workload có yêu cầu tài nguyên đặc biệt: chọn Custom Spark Pool. Muốn vừa tùy chỉnh tài nguyên vừa có thời gian khởi động nhanh và ổn định: xem xét Custom Live Pool. Muốn giảm thời gian khởi động session: không mặc định chọn node có kích thước lớn hơn. Muốn cài đặt thư viện dùng chung: sử dụng Environment, không chỉ tạo Custom Pool.</p>
+<p>Cần phân biệt Spark Pool quản lý tài nguyên tính toán, còn Environment quản lý cấu hình thực thi và thư viện.</p>
+<p>Một Spark workload có khối lượng dữ liệu thay đổi liên tục. Để tự động điều chỉnh tài nguyên, Autoscale và Dynamic Executor Allocation có thể thay thế hoàn toàn cho nhau không?</p>
+<p>Cả hai đều liên quan đến tự động mở rộng tài nguyên, nhưng tác động ở hai cấp độ khác nhau.</p>
+<p>Autoscale điều chỉnh số lượng node của Spark cluster theo nhu cầu tài nguyên và giới hạn đã cấu hình.</p>
+<p>Dynamic Executor Allocation điều chỉnh số lượng Spark executor phục vụ ứng dụng theo khối lượng công việc đang chờ xử lý.</p>
+<p>Node là tài nguyên máy tính trong cluster. Executor là tiến trình thực thi các Spark task.</p>
+<p>Một ứng dụng có thể cần thêm executor khi số lượng task tăng lên. Nếu tài nguyên cluster hiện tại không đủ, Autoscale có thể bổ sung node trong phạm vi cho phép.</p>
+<p>Central Processing Unit, viết tắt CPU. Central là trung tâm, Processing là xử lý, Unit là đơn vị. Đây là bộ xử lý tính toán.</p>
+<p>Random Access Memory, viết tắt RAM. Random Access là truy cập ngẫu nhiên, Memory là bộ nhớ. Đây là bộ nhớ làm việc.</p>
+<p>Scale up là tăng kích thước tài nguyên của từng node, chẳng hạn như CPU và RAM. Scale out là tăng số lượng node.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn tự động tăng hoặc giảm số node: chọn Autoscale. Muốn Spark tự điều chỉnh số executor: chọn Dynamic Executor Allocation. Muốn thay đổi lượng RAM và CPU của từng node: điều chỉnh Node size. Muốn giới hạn phạm vi mở rộng cluster: cấu hình Minimum nodes và Maximum nodes. Muốn xử lý một lỗi thiếu bộ nhớ do dữ liệu tập trung vào một executor: không mặc định tăng số node. Cần xem xét phân vùng dữ liệu, Data Skew và bộ nhớ executor.</p>
+<p>Autoscale không cho phép vượt qua giới hạn tài nguyên của Capacity một cách vô điều kiện.</p>
+<p>Bạn có 20 Notebook cần sử dụng cùng một phiên bản Spark Runtime và cùng bộ thư viện Python. Có nên cấu hình thủ công trên từng Notebook hoặc tạo 20 Spark Pool riêng không?</p>
+<p>Spark Pool, Spark Runtime và Environment là ba khái niệm khác nhau, mặc dù đều liên quan đến quá trình thực thi Spark.</p>
+<p>Spark Pool xác định tài nguyên tính toán được cấp phát cho Spark.</p>
+<p>Spark Runtime xác định phiên bản Spark cùng các thành phần và thư viện tích hợp đi kèm.</p>
+<p>Environment là Fabric item dùng để quản lý tập trung cấu hình Spark, Runtime, thư viện và tài nguyên bổ sung.</p>
+<p>Bạn có thể tạo một Environment rồi liên kết cả 20 Notebook với Environment đó.</p>
+<p>Nếu muốn những Notebook và Spark Job Definition sử dụng Workspace default kế thừa cấu hình chung, Workspace Admin có thể đặt Environment làm Default Environment của Workspace.</p>
+<p>Khi không sử dụng Environment riêng, Notebook vẫn có thể hoạt động bằng cấu hình Spark cấp Workspace.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn quản lý phiên bản thư viện Python dùng chung: chọn Environment. Muốn thay đổi cấu hình tài nguyên cluster: chọn Spark Pool hoặc cấu hình Compute phù hợp. Muốn sử dụng một phiên bản Spark khác: cấu hình Spark Runtime. Muốn thiết lập mặc định cho toàn Workspace: cấu hình Workspace default. Muốn nhiều Notebook dùng chung một cấu hình mà vẫn thực thi độc lập: dùng chung Environment, không bắt buộc dùng High Concurrency.</p>
+<p>Dùng chung Environment không đồng nghĩa với dùng chung Spark session.</p>
+<p>Bạn cập nhật phiên bản thư viện Python trong Environment, bấm Save rồi chạy Notebook đang sử dụng Environment đó. Notebook có chắc chắn sử dụng phiên bản thư viện mới không?</p>
+<p>Save không đồng nghĩa với Publish. Một Spark session đang hoạt động cũng không tự động nhận mọi thay đổi cấu hình.</p>
+<p>Save lưu các thay đổi cấu hình đang chờ áp dụng.</p>
+<p>Publish đưa các thay đổi về Compute và Libraries vào cấu hình Environment có hiệu lực.</p>
+<p>Nếu thay đổi Environment của Notebook khi session đang hoạt động, Environment mới sẽ được áp dụng khi session tiếp theo bắt đầu.</p>
+<p>Các file trong phần Resources có hành vi khác: thay đổi được cung cấp theo thời gian thực và không yêu cầu Publish như Libraries hoặc Compute.</p>
+<p>Việc cài đặt thư viện bằng %pip trực tiếp trong Notebook phù hợp với thử nghiệm ở phạm vi session hoặc Notebook, nhưng không thay thế việc quản lý dependency tập trung bằng Environment.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Đã Save nhưng chưa Publish thư viện: không thể khẳng định thư viện mới đã được áp dụng. Đã Publish nhưng vẫn sử dụng session cũ: cần kiểm tra hoặc khởi động session mới. Muốn chia sẻ thư viện ổn định cho nhiều Notebook: sử dụng Environment. Muốn thử nhanh thư viện trong một Notebook: có thể dùng inline installation. Muốn cập nhật file thuộc Resources: không nhất thiết phải Publish Environment. Muốn cấu hình thư viện production có khả năng tái lập ổn định: ưu tiên chế độ Publish phù hợp với workload production.</p>
+<p>Workspace đã bật High Concurrency. Có phải tất cả Notebook trong Workspace đều tự động sử dụng chung một Spark session, kể cả Notebook của những người dùng khác nhau?</p>
+<p>Bật High Concurrency chỉ cho phép chia sẻ session trong các điều kiện tương thích. Không có nghĩa toàn bộ Notebook sẽ được gom vào một session duy nhất.</p>
+<p>High Concurrency cho phép nhiều Notebook chia sẻ một Spark session nhằm giảm thời gian khởi động và tận dụng tài nguyên tốt hơn.</p>
+<p>Các điều kiện tương thích quan trọng bao gồm: Cùng danh tính người thực thi. Cùng Default Lakehouse, hoặc cùng không có Default Lakehouse. Cấu hình Spark Compute tương thích. Cấu hình thư viện tương thích; thư viện cài đặt inline trong Notebook có cơ chế cô lập riêng.</p>
+<p>High Concurrency không phải cơ chế chia sẻ session tùy ý giữa mọi người dùng.</p>
+<p>Đối với Notebook chạy từ Pipeline, Session Tag có thể được sử dụng để nhóm các Notebook Activity vào session tương thích.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn giảm số lần khởi động Spark session cho nhiều Notebook tương thích: chọn High Concurrency. Muốn nhiều người dùng khác nhau chia sẻ tùy ý một session: High Concurrency không đáp ứng theo cách đó. Muốn tăng số node xử lý của một Notebook: sử dụng cấu hình Spark Pool. Muốn các Notebook có cùng thư viện: dùng Environment. Muốn Notebook có tài nguyên thực thi độc lập: sử dụng Standard Session. Muốn nhóm Notebook Activity trong Pipeline: xem xét High Concurrency for pipelines và Session Tag.</p>
+<p>Dùng chung session không có nghĩa mọi Notebook tự động dùng chung toàn bộ biến Python hoặc namespace thực thi.</p>
+<p>User1 là Workspace Admin. User1 muốn tạo Custom Spark Pool nhưng tùy chọn này không khả dụng. Việc cấp thêm quyền Workspace Admin có giải quyết được vấn đề không?</p>
+<p>Quyền quản trị Workspace không thể vượt qua các giới hạn được cấu hình ở cấp Capacity.</p>
+<p>Capacity Admin quản lý những thiết lập Spark ở cấp Capacity, trong đó có quyền cho phép Workspace tạo Custom Spark Pool thông qua Customized workspace pools.</p>
+<p>Workspace Admin quản lý Spark settings của Workspace, lựa chọn Default Pool và cho phép người dùng tùy chỉnh Compute cho từng item.</p>
+<p>Thiết lập Customize compute configuration for items cho phép tùy chỉnh Driver cores, Driver memory, Executor cores và Executor memory thông qua Environment.</p>
+<p>Nếu Workspace Admin tắt thiết lập này, các Environment trong Workspace sẽ sử dụng Default Pool và cấu hình Compute tương ứng.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Stock Keeping Unit, viết tắt SKU. Stock Keeping là quản lý chủng loại, Unit là đơn vị. Trong Fabric, SKU chỉ loại và mức capacity.</p>
+<p>Không thể tạo Custom Pool do chính sách Capacity: kiểm tra Capacity settings. Muốn thay đổi Default Spark Pool: sử dụng Workspace settings. Muốn cho phép từng Notebook có cấu hình Compute riêng: bật Customize compute configuration for items. Muốn giới hạn việc tùy chỉnh Compute của người dùng: tắt thiết lập này. Muốn tăng tổng tài nguyên tính toán khả dụng: xem xét Capacity SKU, không chỉ tăng giới hạn node trong Spark Pool.</p>
+<p>Nhiều Spark Job cùng chạy trên một Capacity. Bạn muốn đảm bảo mỗi Job có đủ tài nguyên để mở rộng đến số core tối đa đã cấu hình. Có nên giữ Optimistic Job Admission không?</p>
+<p>Việc một Spark Job được phép bắt đầu không có nghĩa Fabric đã dành trước toàn bộ tài nguyên tối đa mà Job đó có thể sử dụng.</p>
+<p>Optimistic Job Admission là cơ chế mặc định, xét nhu cầu tài nguyên tối thiểu khi quyết định cho phép Job bắt đầu.</p>
+<p>Cách này giúp nhiều Job có thể thực thi đồng thời hơn, nhưng khi nhiều Job cùng mở rộng tài nguyên, không phải tất cả đều chắc chắn đạt mức tối đa.</p>
+<p>Reserve maximum cores for active Spark jobs dự trữ tài nguyên theo nhu cầu tối đa, giúp bảo đảm tài nguyên cần thiết nếu Job mở rộng. Đổi lại, số Job được phép thực thi đồng thời có thể giảm.</p>
+<p>Ví dụ, giả sử có 128 core khả dụng và mỗi Job yêu cầu tối thiểu 8 core, tối đa 32 core: Xét tài nguyên tối thiểu: về lý thuyết có thể tiếp nhận 16 Job. Dự trữ tài nguyên tối đa: về lý thuyết chỉ tiếp nhận 4 Job.</p>
+<p>Ví dụ trên bỏ qua các giới hạn và cơ chế Capacity khác để minh họa sự khác biệt.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn tăng số lượng Job có thể thực thi đồng thời: ưu tiên Optimistic Job Admission. Muốn bảo đảm tài nguyên mở rộng cho các Job đang chạy: bật Reserve maximum cores. Muốn tăng số executor theo workload: cấu hình Dynamic Executor Allocation. Muốn chia sẻ Spark session giữa nhiều Notebook: chọn High Concurrency.</p>
+<p>Spark session timeout được đặt là 20 phút. Một Notebook chạy xử lý dữ liệu trong 45 phút có chắc chắn bị dừng sau phút thứ 20 không?</p>
+<p>Thời gian session không hoạt động khác với thời gian thực thi tối đa của Job.</p>
+<p>Spark Session Timeout kiểm soát việc hết hạn của interactive session khi không hoạt động. Giá trị mặc định được Microsoft mô tả là 20 phút.</p>
+<p>Maximum Job Lifetime là thiết lập giới hạn tổng thời gian thực thi của những Spark Job thuộc phạm vi áp dụng. Fabric có thể tự động hủy Job khi vượt quá giới hạn này.</p>
+<p>Maximum Job Lifetime không áp dụng cho mọi tác vụ do nền tảng quản lý. Chẳng hạn, một số tác vụ bảo trì Lakehouse và refresh Materialized Lake View không chịu giới hạn này.</p>
+<p>Job Queueing là cơ chế chờ tài nguyên khi Capacity không thể tiếp nhận thêm Job.</p>
+<p>Những Job chạy theo lịch hoặc batch đủ điều kiện có thể được xếp hàng. Yêu cầu interactive có thể bị từ chối thay vì tự động chờ.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Muốn giải phóng interactive session không sử dụng: cấu hình Session Timeout. Muốn ngăn Job chạy quá nhiều giờ: cấu hình Maximum Job Lifetime. Muốn xử lý Job bị lỗi do thiếu Capacity: kiểm tra Admission, Queue và Capacity usage. Muốn nhiều Notebook dùng chung session: High Concurrency. Muốn giới hạn thời gian chạy một Activity trong Pipeline: cấu hình Timeout của Activity, không phải Spark Session Timeout.</p>
+<p>Một người dùng là Domain Admin của Finance Domain. Người này có thể tạo Domain độc lập, tạo Subdomain, đổi tên Domain và chỉ định thêm Domain Admin không?</p>
+<p>Tên gọi Domain Admin khiến người thi dễ nhầm rằng người dùng có toàn quyền quản trị Domain. Thực tế, một số quyền chỉ thuộc Fabric Admin.</p>
+<p>Fabric Admin có quyền tạo và quản lý Domain trên toàn tenant, bao gồm đổi tên, xóa Domain và chỉ định Domain Admin.</p>
+<p>Domain Admin có quyền quản trị Domain được giao: Tạo Subdomain. Thay đổi Description. Chỉ định Domain Contributor. Gán hoặc loại bỏ Workspace khỏi Domain. Cấu hình Default Domain. Quản lý những thiết lập tenant được phép ủy quyền.</p>
+<p>Domain Admin không được tự chỉ định thêm Domain Admin hoặc tạo Domain cấp cao nhất.</p>
+<p>Domain Contributor chỉ có khả năng tự gán những Workspace mà mình là Workspace Admin vào Domain được phép.</p>
+<p>Subdomain sử dụng Domain Admin của Domain cha, không có danh sách Domain Admin độc lập.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Tạo Domain mới: Fabric Admin. Tạo Subdomain với quyền tối thiểu: Domain Admin. Thêm Domain Admin: Fabric Admin. Thêm Domain Contributor: Domain Admin hoặc Fabric Admin. Tự gán Workspace vào Domain: Workspace Admin được phép đóng vai trò Domain Contributor. Chỉ có Workspace Contributor: không đủ quyền tự gán Workspace.</p>
+<p>Công ty muốn tất cả Workspace hiện tại chưa có Domain và những Workspace được phòng Finance tạo trong tương lai tự động thuộc Finance Domain. Nên chọn Assign by workspace admin hay Default Domain?</p>
+<p>Các phương thức Assign Workspace và Default Domain đều có thể liên quan đến người dùng hoặc Security Group, nhưng chỉ Default Domain đáp ứng yêu cầu tự động gán Workspace được tạo trong tương lai.</p>
+<p>Assign by workspace name: chọn Workspace hiện có dựa trên tên.</p>
+<p>Assign by workspace admin: gán các Workspace hiện có mà người dùng hoặc Security Group được chỉ định quản trị.</p>
+<p>Assign by capacity: gán các Workspace hiện có thuộc Capacity được lựa chọn.</p>
+<p>Default Domain: tự động gán Workspace chưa thuộc Domain của người dùng được chỉ định, đồng thời áp dụng cho Workspace mới mà họ tạo.</p>
+<p>Default Domain không ghi đè Domain hiện tại của Workspace.</p>
+<p>Việc Fabric Admin hoặc Domain Admin ghi đè Domain đã được gán còn phụ thuộc thiết lập Allow tenant and domain admins to override workspace assignments.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn gán theo danh sách Workspace cụ thể: Assign by workspace name. Muốn gán hàng loạt Workspace của một nhóm quản trị: Assign by workspace admin. Muốn gán Workspace theo Capacity hiện tại: Assign by capacity. Muốn tự động phân loại cả Workspace tương lai: Default Domain. Muốn chuyển Workspace đã thuộc Domain khác: không sử dụng Default Domain để ghi đè. Muốn gán một Item riêng lẻ vào Domain khác với Workspace chứa nó: phải xem xét lại cách tổ chức Workspace.</p>
+<p>Workspace1 được gán vào Finance Domain. Tất cả Domain Admin của Finance Domain có tự động được đọc dữ liệu trong Lakehouse của Workspace1 không?</p>
+<p>Domain dùng để tổ chức và quản trị dữ liệu theo phạm vi nghiệp vụ, không phải cơ chế tự động cấp quyền đọc dữ liệu.</p>
+<p>Domain phân loại các Workspace và Item theo đơn vị nghiệp vụ, giúp tìm kiếm dữ liệu và ủy quyền một số thiết lập quản trị.</p>
+<p>Capacity cung cấp tài nguyên tính toán cho các Workspace và workload.</p>
+<p>Workspace là phạm vi tổ chức Fabric item, quản lý quyền truy cập và phối hợp phát triển.</p>
+<p>Item permissions kiểm soát quyền đối với từng Fabric item cụ thể.</p>
+<p>Khi gán Workspace vào Domain, các Item thuộc Workspace được liên kết với Domain đó. Tuy nhiên, quyền truy cập dữ liệu vẫn phải được cấp thông qua cơ chế Security tương ứng.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn tổ chức dữ liệu theo phòng ban: Domain. Muốn tăng tài nguyên tính toán: Capacity. Muốn quản lý nhóm người cùng phát triển: Workspace. Muốn chỉ chia sẻ một Lakehouse: Item permissions. Muốn giới hạn dữ liệu theo hàng hoặc cột: sử dụng cơ chế bảo mật dữ liệu phù hợp. Muốn mỗi phòng ban có chính sách Sensitivity Label mặc định riêng: xem xét Domain-level delegated settings, nếu tenant cho phép.</p>
+<p>Không nên tạo Domain với mục đích thay thế Workspace Security.</p>
+<p>User1 có quyền truy cập Lakehouse trong Fabric Portal nhưng không thể truy cập dữ liệu từ Azure Storage Explorer hoặc ứng dụng bên ngoài Fabric. Có phải cần cấp thêm Workspace Admin không?</p>
+<p>Quyền truy cập dữ liệu và việc cho phép sử dụng ứng dụng bên ngoài Fabric là hai lớp kiểm soát khác nhau.</p>
+<p>Application Programming Interface, viết tắt API. Application là ứng dụng, Programming là lập trình, Interface là giao diện. API cho phép phần mềm tương tác với nhau.</p>
+<p>OneLake cung cấp giao diện tương thích với một số API của Azure Data Lake Storage Gen2, cho phép các ứng dụng được hỗ trợ truy cập dữ liệu.</p>
+<p>Tenant Admin có thể kiểm soát việc truy cập từ ứng dụng bên ngoài bằng thiết lập Users can access data stored in OneLake with apps external to Fabric.</p>
+<p>OneLake File Explorer còn có thiết lập tenant riêng để cho phép người dùng đồng bộ dữ liệu OneLake xuống máy tính.</p>
+<p>Việc bật các thiết lập này không cấp thêm quyền đối với Lakehouse. Người dùng vẫn phải có quyền dữ liệu thích hợp.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Representational State Transfer, viết tắt REST. Representational là biểu diễn tài nguyên, State là trạng thái, Transfer là truyền tải. REST tổ chức tương tác với tài nguyên.</p>
+<p>Có quyền dữ liệu nhưng ứng dụng bên ngoài bị chặn: kiểm tra OneLake tenant settings. Muốn đồng bộ dữ liệu bằng OneLake File Explorer: kiểm tra cả thiết lập dành riêng cho File Explorer. Muốn cấp quyền đọc Lakehouse: sử dụng Workspace hoặc Item permissions phù hợp. Muốn ứng dụng truy cập bằng REST API: cần cơ chế xác thực và quyền tương ứng. Muốn truy cập OneLake: không bắt buộc phải tự tạo Azure Storage Account.</p>
+<p>Simple Storage Service, thường gọi Amazon S3. Simple là đơn giản, Storage là lưu trữ, Service là dịch vụ. Đây là dịch vụ lưu trữ đối tượng.</p>
+<p>Bạn tạo Shortcut đến Amazon S3. Nhiều Notebook thường xuyên đọc cùng một file, gây phát sinh chi phí truyền dữ liệu. Có cần thay Shortcut bằng Copy Activity không?</p>
+<p>Extract, Transform và Load, viết tắt ETL. Extract là trích xuất, Transform là chuyển đổi, Load là nạp dữ liệu.</p>
+<p>Shortcut có thể đọc dữ liệu từ vị trí bên ngoài mà không yêu cầu tự xây dựng một bản sao ETL. Fabric còn cung cấp Shortcut Cache cho những nguồn được hỗ trợ.</p>
+<p>Shortcut Cache lưu tạm dữ liệu đã đọc để giảm số lần truy cập nguồn từ xa.</p>
+<p>Gigabyte, viết tắt GB, là đơn vị dung lượng dữ liệu.</p>
+<p>Theo tài liệu hiện tại: Retention Period có thể cấu hình từ 1 đến 28 ngày. Truy cập lại file sẽ đặt lại thời gian lưu cache. Khi nguồn có phiên bản mới hơn, cache được cập nhật. File lớn hơn 1 GB không được cache. Cache hỗ trợ các nguồn như Amazon S3, S3-compatible, Google Cloud Storage và Shortcut thông qua On-premises Data Gateway theo điều kiện tương ứng.</p>
+<p>Reset cache xóa dữ liệu cache của Workspace, không xóa dữ liệu gốc ở nguồn.</p>
+<p>Xóa Shortcut cũng không đồng nghĩa với xóa dữ liệu gốc. Tuy nhiên, xóa file trực tiếp bên trong Shortcut có thể tác động đến dữ liệu nguồn nếu người dùng có quyền xóa.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn giảm chi phí truy cập lặp lại một nguồn cross-cloud được hỗ trợ: bật Shortcut Cache. Muốn lưu bản sao dữ liệu độc lập với nguồn: sử dụng Copy hoặc Ingestion. Muốn xóa dữ liệu cache: Reset cache. Muốn xóa tham chiếu đến nguồn: xóa Shortcut. Muốn dữ liệu nguồn luôn được đọc mà không lưu cache: tắt Cache. Không được mặc định mọi loại Shortcut đều hỗ trợ Caching.</p>
+<p>Bạn cần xác định ai đã thực hiện các thao tác đọc, ghi dữ liệu OneLake, đồng thời kiểm tra dung lượng lưu trữ của từng Item. Chỉ sử dụng Capacity Metrics App có đủ không?</p>
+<p>Giám sát thao tác truy cập dữ liệu khác với giám sát dung lượng lưu trữ và tài nguyên tính toán.</p>
+<p>OneLake Diagnostics phục vụ thu thập thông tin về các hoạt động truy cập OneLake. Log có thể được ghi vào Lakehouse được cấu hình.</p>
+<p>Storage Report trong Workspace settings cung cấp thông tin dung lượng lưu trữ của các Item thuộc Workspace.</p>
+<p>Capacity Metrics App cung cấp góc nhìn tài nguyên và hoạt động ở cấp Capacity, bao gồm thông tin liên quan đến dung lượng OneLake.</p>
+<p>Workspace Monitoring tập trung vào hoạt động vận hành các Fabric item theo những loại dữ liệu giám sát được hỗ trợ.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Capacity Unit, viết tắt CU. Capacity là năng lực tài nguyên, Unit là đơn vị. CU đo năng lực tính toán.</p>
+<p>Muốn kiểm tra dung lượng từng Item: OneLake Storage Report. Muốn phân tích thao tác truy cập OneLake: OneLake Diagnostics. Muốn kiểm tra CU consumption và tình trạng quá tải Capacity: Capacity Metrics App. Muốn xem trạng thái thực thi một Notebook hoặc Pipeline: Monitoring Hub hoặc lịch sử thực thi tương ứng. Muốn bảo vệ dữ liệu: cấu hình Security; Diagnostics không thay thế Access Control.</p>
+<p>Một Workspace có thể sử dụng đồng thời nhiều cơ chế giám sát vì chúng phục vụ các mục đích khác nhau.</p>
+<p>Directed Acyclic Graph, viết tắt DAG. Directed là có hướng, Acyclic là không có chu trình, Graph là đồ thị. DAG biểu diễn dependency của task Airflow.</p>
+<p>Bạn triển khai Apache Airflow Job để chạy các DAG trong môi trường Production. Bạn muốn Airflow Runtime luôn hoạt động để phục vụ các tác vụ định kỳ. Starter Pool có đáp ứng tốt yêu cầu này không?</p>
+<p>Apache Airflow Pool và Spark Pool cùng sử dụng thuật ngữ Starter Pool, Custom Pool nhưng là hai loại tài nguyên khác nhau.</p>
+<p>Apache Airflow Starter Pool được chuẩn bị sẵn để thuận tiện cho phát triển và có thể tự giải phóng sau khoảng thời gian không hoạt động. Tài liệu workspace settings nêu thời gian này là 20 phút.</p>
+<p>Apache Airflow Custom Pool cung cấp khả năng tùy chỉnh Compute node size, Extra nodes và Autoscale. Runtime được duy trì cho đến khi người dùng chủ động tạm dừng, phù hợp hơn cho những workload cần hoạt động thường xuyên.</p>
+<p>DAG (Directed Acyclic Graph) biểu diễn các tác vụ cùng dependency của chúng.</p>
+<p>Airflow là công cụ điều phối workflow theo hướng code-first, không phải công cụ thay thế Apache Spark để trực tiếp xử lý dữ liệu phân tán.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn thử nghiệm DAG với cấu hình mặc định: Airflow Starter Pool. Muốn Runtime duy trì hoạt động: Airflow Custom Pool. Muốn tăng số lượng DAG hoặc worker có thể chạy đồng thời: điều chỉnh Extra nodes và Autoscale. Muốn xử lý dữ liệu bằng PySpark: sử dụng Spark Compute. Muốn điều phối workflow bằng giao diện trực quan: xem xét Data Pipeline. Muốn điều phối workflow Python bằng DAG và Operator: xem xét Apache Airflow Job.</p>
+<p>Tài liệu cũ có thể sử dụng tên Data Workflow hoặc Data Workflow Setting. Tài liệu kỹ thuật hiện hành sử dụng Apache Airflow Job. Study Guide DP-700 tiếng Anh đang ghi mục tiêu rộng hơn là Data workflow workspace settings.</p>
+<p>Công ty đã kết nối Fabric Workspace với GitHub. Khi Developer Commit thay đổi lên GitHub, các thay đổi có tự động được triển khai sang Production Workspace không?</p>
+<p>Application Lifecycle Management, viết tắt ALM. Application là ứng dụng, Lifecycle là vòng đời, Management là quản lý. ALM quản lý vòng đời phát triển, kiểm thử, triển khai và bảo trì.</p>
+<p>Version Control và Deployment là hai chức năng khác nhau trong Application Lifecycle Management (ALM).</p>
+<p>Git Integration quản lý phiên bản định nghĩa của Fabric item, theo dõi thay đổi, hỗ trợ Branch, Commit, Pull Request và cộng tác phát triển.</p>
+<p>Deployment Pipeline quản lý việc triển khai Fabric item giữa các Workspace tương ứng với những giai đoạn phát triển khác nhau.</p>
+<p>Continuous Integration (CI) tập trung vào tích hợp, kiểm tra và xác thực những thay đổi được phát triển.</p>
+<p>Continuous Delivery/Deployment (CD) tập trung vào đưa những thay đổi đã được kiểm tra đến môi trường đích.</p>
+<p>Continuous Integration và Continuous Delivery hoặc Deployment, viết tắt CI/CD. Continuous là liên tục, Integration là tích hợp, Delivery là chuyển giao, Deployment là triển khai. Đây là quy trình quản lý thay đổi qua các môi trường.</p>
+<p>Git Integration không tự động trở thành một quy trình CI/CD hoàn chỉnh. Bạn cần thực hiện Update, Deploy hoặc xây dựng automation tương ứng.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Muốn lưu lịch sử thay đổi Notebook: Git Integration. Muốn nhiều Developer phát triển trên Branch riêng: Git Integration. Muốn review code trước khi hợp nhất: Pull Request. Muốn triển khai từ Development sang Test: Deployment Pipeline. Muốn tự động triển khai sau khi Pull Request được phê duyệt: kết hợp Git workflow, Fabric API hoặc công cụ CI/CD tương ứng. Muốn sao lưu toàn bộ dữ liệu nghiệp vụ: không sử dụng Git Integration như công cụ backup dữ liệu.</p>
+<p>User1 là Workspace Contributor và có toàn quyền trên GitHub Repository. User1 có thể tự kết nối Workspace với Repository không?</p>
+<p>Quyền Git Repository và quyền Fabric Workspace độc lập với nhau. Có toàn quyền trên GitHub không đồng nghĩa có quyền thay đổi Git Integration settings trong Fabric.</p>
+<p>Để thiết lập hoặc ngắt kết nối Git Integration của Workspace, người dùng cần quyền Workspace Admin.</p>
+<p>Workspace Contributor có thể thực hiện Commit và Update khi đáp ứng các điều kiện về quyền ghi Fabric item, Git Repository và những chính sách liên quan.</p>
+<p>Về quyền Git: Đọc và cập nhật từ Repository yêu cầu quyền đọc. Commit yêu cầu quyền ghi. Tạo Branch yêu cầu quyền tạo Branch phù hợp. Commit trực tiếp còn phụ thuộc Branch Protection hoặc Branch Policy.</p>
+<p>Việc Workspace đã được kết nối với Git không đồng nghĩa mọi thành viên được dùng chung tài khoản Git. Mỗi người dùng cần kết nối tài khoản phù hợp của mình.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Thiết lập Git Integration lần đầu: Workspace Admin. Commit thay đổi lên Repository đã kết nối: Contributor đủ điều kiện, không bắt buộc Workspace Admin. Chỉ có quyền đọc Git Repository: có thể Update nếu đủ quyền Fabric, nhưng không thể Commit. Có quyền ghi Repository nhưng chỉ là Workspace Viewer: không đủ quyền Commit từ Fabric. Fabric Admin không mặc nhiên có toàn quyền trên GitHub Repository.</p>
+<p>Workspace đã có Notebook và Data Pipeline. Git Repository cũng đã có nội dung. Khi kết nối Workspace với Git lần đầu, Fabric có tự động hợp nhất toàn bộ thay đổi từ hai phía không?</p>
+<p>Initial Sync không phải một thao tác Git Merge tự động.</p>
+<p>Khi thực hiện đồng bộ lần đầu: Workspace có nội dung, Git Branch trống: các định nghĩa item được hỗ trợ có thể được đưa từ Workspace lên Git. Workspace trống, Git Branch có nội dung: Fabric có thể tạo item dựa trên định nghĩa từ Git. Cả hai phía đều có nội dung: cần xác định hướng đồng bộ phù hợp, thay vì giả định Fabric sẽ tự hợp nhất mọi thay đổi.</p>
+<p>Fabric chỉ đồng bộ những loại Item hỗ trợ Git Integration.</p>
+<p>Các Item không được hỗ trợ sẽ không tự động được sao lưu vào Repository.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn đưa Workspace hiện tại vào Source Control: sử dụng Repository hoặc Branch phù hợp rồi đồng bộ từ Workspace. Muốn tái tạo Workspace từ mã nguồn: đồng bộ từ Git. Muốn hợp nhất những thay đổi khác nhau của Developer: sử dụng Branch, Pull Request và Merge. Muốn backup cả dữ liệu Lakehouse: cần giải pháp riêng. Không nên chọn hướng đồng bộ khi chưa kiểm tra nội dung ở cả hai phía, vì có thể làm mất các thay đổi cần giữ lại.</p>
+<p>Notebook1 và Notebook2 đã được chỉnh sửa trên Fabric Workspace. Đồng thời, Notebook3 được chỉnh sửa trên Git. Bạn có thể chọn riêng Notebook3 để Update từ Git không?</p>
+<p>Commit và Update trong Fabric Git Integration không có cùng phạm vi lựa chọn Item.</p>
+<p>Commit đưa những thay đổi của Workspace lên Git. Người dùng có thể lựa chọn những Item muốn Commit.</p>
+<p>Update đồng bộ Workspace với phiên bản mới nhất của Branch đã kết nối. Theo quy trình Update tiêu chuẩn, người dùng không tùy ý chọn riêng từng Item để cập nhật.</p>
+<p>Undo hoàn tác những thay đổi chưa Commit trong Workspace đối với các Item được chọn.</p>
+<p>Các trạng thái Git thường gặp: Synced: định nghĩa Item đã đồng bộ. Uncommitted changes: Workspace có thay đổi chưa Commit. Update required: Git có thay đổi chưa được cập nhật vào Workspace. Conflict: cùng một Item được thay đổi ở cả hai phía. Unsupported item: không hỗ trợ Git Integration.</p>
+<p>Nếu Git Branch có thay đổi mới, Commit có thể bị chặn cho đến khi Workspace được cập nhật.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn lưu thay đổi từ Workspace lên Git: Commit. Muốn nhận thay đổi mới nhất từ Git: Update. Muốn loại bỏ thay đổi chưa Commit: Undo. Muốn khôi phục một phiên bản cũ đã Commit: xử lý lịch sử Git, chẳng hạn Revert, rồi Update. Không sử dụng Undo như một công cụ Rollback toàn bộ Deployment Pipeline.</p>
+<p>Developer A chỉnh sửa Notebook1 trong Fabric. Developer B chỉnh sửa cùng Notebook1 trên GitHub. Fabric có tự động Merge code của hai người khi bấm Update không?</p>
+<p>Fabric phát hiện Conflict nhưng không mặc nhiên hợp nhất logic code từ hai phía.</p>
+<p>Conflict xảy ra khi cùng một Item có thay đổi ở cả Workspace và Git kể từ lần đồng bộ gần nhất.</p>
+<p>Có thể xử lý bằng cách kiểm tra khác biệt, quyết định giữ phiên bản phù hợp hoặc đưa các thay đổi vào Branch riêng để hợp nhất thông qua Git.</p>
+<p>Nếu muốn giữ phiên bản Git, có thể hoàn tác thay đổi cục bộ phù hợp rồi thực hiện Update.</p>
+<p>Nếu muốn giữ cả hai nhóm thay đổi, nên sử dụng quy trình Branch và Merge để tránh ghi đè không mong muốn.</p>
+<p>Partial Sync là tình huống khác. Nó có thể xảy ra khi quá trình Update đã bắt đầu nhưng một số Item không cập nhật thành công do lỗi dependency, permission hoặc định nghĩa Item.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Hai người thay đổi cùng một Item: xử lý Conflict. Chỉ Git có thay đổi: Update. Chỉ Workspace có thay đổi: Commit. Một số Item Update thành công, một số thất bại: kiểm tra Partial Sync và nguyên nhân lỗi. Muốn giữ thay đổi từ cả hai phía: không đơn giản ghi đè một phía lên phía còn lại.</p>
+<p>Ba Developer cần phát triển ba tính năng độc lập trên cùng một giải pháp Fabric. Chỉ cần tạo ba Git Branch nhưng vẫn sử dụng chung một Fabric Workspace có đủ để cô lập công việc không?</p>
+<p>Việc có nhiều Git Branch không tự động tạo nhiều môi trường thực thi độc lập trong Fabric.</p>
+<p>Một Workspace kết nối với một Branch và thư mục Git xác định tại một thời điểm.</p>
+<p>Switch Branch thay đổi Branch được kết nối với Workspace hiện tại. Do đó, việc chuyển Branch có thể ảnh hưởng đến những người đang sử dụng chung Workspace.</p>
+<p>Branch out to new workspace tạo môi trường phát triển riêng dựa trên định nghĩa đã được lưu trong Git.</p>
+<p>Quy trình phù hợp cho phát triển tính năng độc lập thường là: Main branch, sau đó Feature branch + Feature workspace, sau đó Commit, sau đó Pull Request, sau đó Merge, sau đó Update</p>
+<p>Việc chuyển Branch mặc định thuộc Workspace Admin. Fabric hiện cho phép Admin ủy quyền khả năng này cho Member hoặc Contributor đủ điều kiện thông qua Workspace setting.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn phát triển tính năng độc lập: Feature Branch kết hợp Feature Workspace. Muốn thay đổi Branch của Workspace hiện tại: Switch Branch. Muốn hợp nhất tính năng vào Main: Pull Request và Merge. Muốn cập nhật Main Workspace sau Merge: Update from Git. Không mặc định rằng Merge Pull Request sẽ lập tức thay đổi các Item đang chạy trong Fabric.</p>
+<p>Structured Query Language, viết tắt SQL. Structured là có cấu trúc, Query là truy vấn, Language là ngôn ngữ. SQL dùng để truy vấn và thao tác dữ liệu.</p>
+<p>Bạn tạo SQL Database Project từ một Fabric Warehouse có 100 bảng và hàng triệu bản ghi. Khi đưa Project lên Git, toàn bộ dữ liệu trong 100 bảng có được lưu lên Git không?</p>
+<p>Database Project quản lý định nghĩa Database Schema, không phải bản sao lưu toàn bộ dữ liệu.</p>
+<p>SQL Database Project biểu diễn các đối tượng cơ sở dữ liệu dưới dạng mã nguồn, chẳng hạn: Table definitions. View definitions. Stored Procedures. Functions. Database References. Các script triển khai được cấu hình.</p>
+<p>File .sqlproj chứa cấu hình và thông tin về Project.</p>
+<p>File .sql chứa định nghĩa đối tượng hoặc script SQL tương ứng.</p>
+<p>Khi Build Project, công cụ tạo file .dacpac biểu diễn mô hình Database Schema đã được biên dịch.</p>
+<p>Software Development Kit, viết tắt SDK. Software là phần mềm, Development là phát triển, Kit là bộ công cụ. Đây là bộ tài nguyên lập trình tích hợp.</p>
+<p>Đối với Fabric Data Warehouse, Project cần sử dụng target platform phù hợp với Warehouse và định dạng SDK-style được hỗ trợ.</p>
+<p>SQL Database Project có thể được quản lý bằng Visual Studio Code cùng các extension MSSQL và SQL Database Projects.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Data-tier Application Package, thường gọi DACPAC. Data-tier là tầng dữ liệu, Application là ứng dụng, Package là gói. Đây là gói mô hình schema database dùng triển khai.</p>
+<p>Muốn quản lý lịch sử thay đổi Table Schema: SQL Database Project. Muốn quản lý phiên bản Stored Procedure: Git kết hợp Database Project. Muốn tạo lại cấu trúc Database ở môi trường khác: triển khai Database Project hoặc DACPAC. Muốn chuyển hàng triệu bản ghi: sử dụng cơ chế Data Migration hoặc Ingestion. Muốn backup toàn bộ dữ liệu nghiệp vụ: không xem DACPAC thông thường là bản backup dữ liệu.</p>
+<p>Developer sửa định nghĩa một bảng trong SQL Database Project và Build thành công. Bảng trong Production Warehouse có tự động thay đổi không?</p>
+<p>Build xác thực và biên dịch Project, không trực tiếp thay đổi Database đích.</p>
+<p>Create Project From Database trích xuất định nghĩa các đối tượng từ Database hiện có.</p>
+<p>Build kiểm tra cú pháp, tham chiếu và khả năng tương thích của định nghĩa, sau đó tạo DACPAC.</p>
+<p>Generate Script tạo script SQL biểu diễn các thay đổi cần thực hiện trên Database đích mà chưa áp dụng các thay đổi đó.</p>
+<p>Publish so sánh mô hình Project với Database đích và thực thi những thay đổi cần thiết.</p>
+<p>SqlPackage là công cụ dòng lệnh có thể sử dụng để triển khai DACPAC và tự động hóa quá trình này.</p>
+<p>Ví dụ: Dùng sqlpackage với Action Publish, SourceFile warehouse.dacpac và TargetConnectionString của database đích.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Muốn phát hiện lỗi cú pháp trước khi triển khai: Build. Muốn xem trước các câu lệnh ALTER hoặc CREATE sẽ thực thi: Generate Script. Muốn thực sự cập nhật Schema của Database đích: Publish. Muốn triển khai tự động trong GitHub Actions hoặc Azure DevOps: xem xét SqlPackage. Build thành công không đảm bảo mọi thao tác Publish sẽ thành công; môi trường đích vẫn có thể gặp lỗi quyền, dependency hoặc xung đột dữ liệu.</p>
+<p>Bạn xóa định nghĩa một cột trong SQL Database Project rồi Publish lên Production. Vì đây chỉ là triển khai Schema nên dữ liệu trong Production có chắc chắn được giữ nguyên không?</p>
+<p>Triển khai Schema có thể làm thay đổi hoặc xóa đối tượng đang chứa dữ liệu. Không sao chép dữ liệu không đồng nghĩa không thể làm mất dữ liệu.</p>
+<p>Database Project mô tả trạng thái Schema mong muốn. Công cụ triển khai tính toán những thay đổi cần thiết để đưa Database đích về trạng thái đó.</p>
+<p>Hai cấu hình quan trọng: BlockOnPossibleDataLoss</p>
+<p>Khi được bật, quá trình triển khai bị chặn nếu phát hiện nguy cơ mất dữ liệu thuộc phạm vi kiểm tra của công cụ.</p>
+<p>DropObjectsNotInSource: Khi được bật, các đối tượng đủ điều kiện tồn tại trong Database đích nhưng không tồn tại trong Project có thể bị xóa.</p>
+<p>Ví dụ, Production có một bảng do quản trị viên tạo trực tiếp, nhưng bảng này không tồn tại trong Database Project. Việc bật DropObjectsNotInSource có thể khiến bảng đó bị xóa trong quá trình triển khai.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Muốn hạn chế nguy cơ mất dữ liệu khi triển khai: bật BlockOnPossibleDataLoss. Muốn dọn các đối tượng không còn thuộc Project: xem xét DropObjectsNotInSource. Muốn kiểm tra tác động trước khi triển khai: Generate Script hoặc Schema Compare. Muốn bảo vệ dữ liệu Production: cần kiểm thử, backup phù hợp và kiểm tra script triển khai. Không nên tắt BlockOnPossibleDataLoss chỉ để bỏ qua lỗi triển khai mà chưa phân tích nguyên nhân.</p>
+<p>Công ty muốn mỗi lần triển khai Database sang Test hoặc Production đều có sẵn dữ liệu danh mục như loại sản phẩm, trạng thái đơn hàng và mã quốc gia. Database Project có hỗ trợ quản lý những dữ liệu này không?</p>
+<p>Database Project chủ yếu quản lý Schema, nhưng vẫn có thể quản lý dữ liệu tĩnh thông qua script triển khai.</p>
+<p>Pre-deployment Script chạy trước khi triển khai thay đổi Schema. Có thể sử dụng để chuẩn bị dữ liệu, lưu trữ dữ liệu cần bảo vệ hoặc thực hiện những thao tác chuẩn bị được hỗ trợ.</p>
+<p>Post-deployment Script chạy sau khi triển khai Schema. Thường được sử dụng để nạp dữ liệu danh mục, cấu hình ban đầu hoặc thực hiện các thao tác hoàn tất triển khai.</p>
+<p>Ví dụ, bảng OrderStatus cần có ba trạng thái mặc định: MERGE vào dbo.OrderStatus theo Id. Nguồn gồm mã 1 Pending, 2 Approved và 3 Rejected. Nếu trùng Id thì cập nhật Name, nếu chưa có thì chèn Id và Name.</p>
+<p>Đoạn code trên minh họa cách quản lý dữ liệu tĩnh theo khóa, thay vì luôn INSERT thêm bản ghi sau mỗi lần triển khai.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn lưu trữ dữ liệu cần bảo vệ trước khi thay đổi Schema: Pre-deployment Script. Muốn nạp dữ liệu danh mục sau khi bảng được tạo: Post-deployment Script. Muốn triển khai nhiều lần không sinh dữ liệu trùng: sử dụng logic Idempotent phù hợp. Muốn nạp hàng triệu giao dịch nghiệp vụ: ưu tiên Data Pipeline hoặc công cụ Ingestion. Không nên giả định mọi Database Engine đều hỗ trợ giống nhau đối với cú pháp SQL và tính năng deployment script.</p>
+<p>Lưu ý: cần phân biệt khả năng của SQL Database in Fabric và Fabric Data Warehouse. Tài liệu Warehouse có đánh dấu Preview đối với tính năng Pre/Post-deployment script tích hợp được mô tả.</p>
+<p>User Acceptance Testing, viết tắt UAT. User là người dùng, Acceptance là chấp nhận, Testing là kiểm thử. Đây là kiểm thử nghiệm thu nghiệp vụ.</p>
+<p>Công ty cần bốn môi trường Development, Integration Test, UAT và Production. Fabric Deployment Pipeline chỉ hỗ trợ ba Stage nên có bắt buộc tạo hai Deployment Pipeline không?</p>
+<p>Ba Stage Development, Test và Production chỉ là cấu hình mặc định, không phải số lượng Stage bắt buộc.</p>
+<p>Fabric Deployment Pipeline hỗ trợ từ 2 đến 10 Stage.</p>
+<p>Tên Stage có thể tùy chỉnh khi tạo Pipeline.</p>
+<p>Mỗi Stage có thể được gán một Workspace phù hợp. Những Workspace này cần đáp ứng các điều kiện về Capacity và quyền triển khai.</p>
+<p>Số lượng Stage không thể thay đổi sau khi Deployment Pipeline đã được tạo.</p>
+<p>Ví dụ, công ty có thể thiết kế: Development, sau đó Integration Test, sau đó UAT, sau đó Production</p>
+<p>Các Stage không bắt buộc phải sử dụng cùng một Capacity, nhưng phải đáp ứng yêu cầu về Capacity được hỗ trợ và cùng tenant.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn sử dụng bốn môi trường: tạo Deployment Pipeline với bốn Stage. Muốn tăng từ ba lên bốn Stage sau khi Pipeline đã tạo: không thể đơn giản thêm Stage; cần xem xét tạo Pipeline phù hợp. Muốn sử dụng Workspace hiện có: Assign Workspace. Muốn triển khai sang Stage chưa có Workspace: có thể sử dụng cơ chế tạo Workspace khi triển khai nếu đáp ứng điều kiện. Không nhầm Deployment Pipeline với Data Pipeline. Một công cụ triển khai Item, công cụ còn lại điều phối thực thi dữ liệu.</p>
+<p>User1 là Deployment Pipeline Admin nhưng chỉ có quyền Viewer trên Production Workspace. User1 có thể triển khai Notebook từ Test sang Production không?</p>
+<p>Quyền quản lý Deployment Pipeline không tự động cấp quyền chỉnh sửa Item hoặc triển khai vào Workspace.</p>
+<p>Deployment Pipeline Admin có thể quản lý Pipeline, cấp quyền truy cập Pipeline và thực hiện những thao tác quản trị liên quan.</p>
+<p>Workspace roles kiểm soát những hành động được phép thực hiện đối với nội dung Workspace.</p>
+<p>Các điều kiện quyền quan trọng: Assign Workspace vào Stage: cần Pipeline Admin và Workspace Admin của Workspace được gán. Deploy vào Stage trống: cần Pipeline Admin và quyền phù hợp trên Workspace nguồn, tối thiểu Contributor theo quy tắc chung. Deploy giữa hai Stage đã có Workspace: cần Pipeline Admin và tối thiểu Contributor ở cả Workspace nguồn và đích. Tạo Deployment Rule: còn cần quyền sở hữu Item và quyền Workspace tương ứng.</p>
+<p>Một số loại Item có thêm yêu cầu riêng về quyền sở hữu hoặc Tenant setting.</p>
+<p>Điểm cần nhớ khi chọn giải pháp là phạm vi và điều kiện áp dụng.</p>
+<p>Chỉ có Pipeline Admin: chưa đủ quyền triển khai vào Production Workspace. Chỉ có Workspace Admin: chưa mặc nhiên quản lý được Deployment Pipeline. Chỉ có Viewer ở Workspace đích: không đủ quyền triển khai. Muốn gán Workspace vào Stage: Contributor không thay thế Workspace Admin. Muốn cấu hình Deployment Rule: kiểm tra Item Owner, không chỉ kiểm tra Workspace role.</p>
+<p>Development Workspace có Lakehouse chứa 10 triệu bản ghi, Notebook và Data Pipeline. Khi triển khai sang Production, toàn bộ dữ liệu, Workspace roles và kết nối có tự động được sao chép không?</p>
+<p>Deployment Pipeline chủ yếu triển khai định nghĩa và cấu hình của Item được hỗ trợ. Không phải tất cả tài nguyên, dữ liệu và quyền đều được sao chép.</p>
+<p>Đối với Lakehouse, Git Integration và Deployment Pipeline quản lý metadata được hỗ trợ thay vì sao chép dữ liệu trong Tables và Files.</p>
+<p>Notebook được triển khai dưới dạng định nghĩa Notebook.</p>
+<p>Data Pipeline được triển khai dưới dạng định nghĩa quy trình xử lý.</p>
+<p>Warehouse có cơ chế triển khai Schema riêng, có thể tác động đến cấu trúc Database và dữ liệu hiện có tùy thay đổi.</p>
+<p>Workspace permissions và Item permissions không được mặc định sao chép từ môi trường nguồn sang môi trường đích.</p>
+<p>Một số kết nối, Gateway mapping, Workspace Identity và thông tin xác thực cần được cấu hình riêng ở môi trường đích.</p>
+<p>Uniform Resource Locator, viết tắt URL. Uniform là thống nhất, Resource là tài nguyên, Locator là địa chỉ định vị.</p>
+<p>Identifier, viết tắt ID, nghĩa là mã định danh.</p>
+<p>Khi triển khai lại vào một Item đã được ghép cặp, ID, URL và quyền của Item đích thường được giữ nguyên trong khi nội dung được cập nhật.</p>
+<p>Để tránh chọn nhầm, hãy so sánh các trường hợp sau.</p>
+<p>Muốn triển khai định nghĩa Notebook: Deployment Pipeline. Muốn chuyển dữ liệu Lakehouse từ Dev sang Test: sử dụng Ingestion hoặc Copy phù hợp. Muốn Production có cùng Workspace roles với Test: cấu hình quyền riêng. Muốn giữ URL của Item Production đã tồn tại khi cập nhật: triển khai vào Item đã được ghép cặp. Không mặc định rằng Deploy thành công đồng nghĩa toàn bộ giải pháp có thể chạy ngay mà không cần cấu hình Connection hoặc dữ liệu.</p>
+<p>Notebook1 trong Development Workspace sử dụng Lakehouse1. Khi triển khai Notebook1 sang Test Workspace, Notebook1 có tự động sử dụng Lakehouse của Test không?</p>
+<p>Autobinding có thể tự động kết nối các Item tương ứng trong môi trường đích, nhưng chỉ khi các điều kiện và loại Item được hỗ trợ được đáp ứng.</p>
+<p>Item Pairing xác định quan hệ giữa các Item tương ứng ở hai Stage.</p>
+<p>Autobinding sử dụng quan hệ dependency và thông tin định danh để kết nối Item được triển khai với tài nguyên tương ứng ở môi trường đích.</p>
+<p>Ví dụ: Development:</p>
+<p>Pipeline_Dev, sau đó Notebook_Dev, sau đó Lakehouse_Dev</p>
+<p>Sau khi triển khai đầy đủ và Autobinding hoạt động: Pipeline_Test, sau đó Notebook_Test, sau đó Lakehouse_Test</p>
+<p>Nếu thiếu Item dependency ở Test, quá trình triển khai có thể thất bại hoặc cần cấu hình bổ sung tùy loại dependency.</p>
+<p>Select related giúp chọn thêm những Item liên quan khi thực hiện Selective Deployment.</p>
+<p>Các tham chiếu được quản lý trong metadata có thể được tự động liên kết lại, nhưng đường dẫn hoặc ID được viết cứng trực tiếp trong code không nên được giả định là tự động thay đổi.</p>
+<p>Hãy áp dụng sự phân biệt này vào các yêu cầu khác nhau.</p>
+<p>Muốn triển khai Notebook cùng Lakehouse phụ thuộc: sử dụng Select related hoặc chủ động triển khai đầy đủ dependency. Muốn tự động liên kết các Item tương ứng: sử dụng Autobinding khi được hỗ trợ. Muốn thay đổi Default Lakehouse cụ thể: sử dụng Default Lakehouse Rule. Muốn thay đổi Workspace ID được hard-code trong Python: sử dụng Parameter hoặc cơ chế cấu hình môi trường. Không mặc định rằng hai Item trùng tên luôn có cùng quan hệ Pairing. Không nhầm việc triển khai dependency với việc sao chép dữ liệu của dependency.</p>
+<p>Thay đổi đáng chú ý: Microsoft bổ sung Autobinding cho Notebook vào tháng 03/2026. Vì vậy, tài liệu cũ cho rằng Notebook luôn phải được đổi kết nối thủ công có thể không còn chính xác.</p>
+<p>Notebook ở Development sử dụng LH_Dev. Khi triển khai sang Test và Production, bạn muốn Notebook tương ứng sử dụng LH_Test và LH_Prod mà không phải chỉnh sửa thủ công sau mỗi lần Deploy. Nên sử dụng cơ chế nào?</p>
+<p>Các loại Deployment Rule không áp dụng giống nhau cho mọi Fabric item. Ngoài ra, việc tạo Rule không lập tức thay đổi nội dung Item nếu chưa thực hiện Deployment tương ứng.</p>
+<p>Deployment Rule cho phép thay đổi một số cấu hình Item theo từng Stage.</p>
+<p>Data Source Rule thay đổi nguồn dữ liệu đối với những loại Item và Connector được hỗ trợ.</p>
+<p>Parameter Rule thay đổi giá trị Parameter đối với Item hỗ trợ loại Rule này.</p>
+<p>Default Lakehouse Rule được sử dụng cho Notebook để chỉ định Lakehouse mặc định ở Stage đích.</p>
+<p>Deployment Rule được cấu hình ở Stage đích và có hiệu lực khi triển khai lại Item.</p>
+<p>Một số giới hạn: Không phải mọi loại Item đều hỗ trợ mọi Deployment Rule. Data Source Rule chỉ thay đổi sang nguồn dữ liệu cùng loại được hỗ trợ. Người cấu hình Rule phải đáp ứng yêu cầu Item Ownership. Không tạo Deployment Rule ở Development Stage. Nếu Parameter hoặc Data Source mà Rule tham chiếu bị xóa, Rule có thể không hợp lệ và Deployment thất bại. Unassign rồi Reassign Workspace có thể làm mất Deployment Rule đã cấu hình.</p>
+<p>Đối với những cấu hình không được Deployment Rule hỗ trợ, có thể xem xét Variable Library, Fabric API hoặc cơ chế parameterization của fabric-cicd.</p>
+<p>Khi gặp biến thể của tình huống, hãy căn cứ vào mục đích thực tế.</p>
+<p>Muốn đổi Default Lakehouse của Notebook: Default Lakehouse Rule. Muốn đổi Parameter của Semantic Model được hỗ trợ: Parameter Rule. Muốn đổi SQL Server nguồn của Item được hỗ trợ: Data Source Rule. Muốn áp dụng Deployment Rule vừa thay đổi: thực hiện Deployment lại. Muốn thay đổi mọi Connection ID trong mọi Fabric item: không mặc định Deployment Rule có thể thực hiện. Muốn khôi phục phiên bản cũ: ưu tiên quản lý phiên bản trong Git và triển khai lại phiên bản đã xác thực.</p>
+<p>Bẫy bổ sung về Backward Deployment: Tài liệu hướng dẫn Backward Deployment hiện nêu rằng Stage đích phải chưa được gán Workspace và không hỗ trợ chọn riêng từng Item để triển khai ngược theo quy trình này.</p>
+<p>Do đó, không nên xem Backward Deployment là nút Rollback tùy ý để đưa một Notebook từ Production về Development.</p>
+<p>Lưu ý tên mục tiêu chính thức là Configure Apache Airflow workspace settings trong nhóm workspace settings, không phải tên chung Data workflow workspace settings.</p>
