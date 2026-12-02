@@ -12,7 +12,7 @@
     "DP-700",
     "Audio"
   ],
-  "updatedAt": "2026-12-02T20:11:41.770Z",
+  "updatedAt": "2026-12-02T20:20:33.308Z",
   "chapters": [],
   "volumes": [
     {
@@ -299,9 +299,11 @@
           "order": 2,
           "path": "books/dp-700-fabric-data-engineering-audio/volumes/learning-path-06-exam-review/dp700-exam-traps-domain-1-part-1.html",
           "audioStandardVersion": "1.0",
-          "sourceDescription": "Văn bản đã dán (1)(1).txt — Phần 1; D1.1.001–015 và D1.2.001–015. Nội dung ôn tập tự biên soạn, không phải câu thi thật.",
+          "sourceDescription": "Văn bản đã dán (1)(1).txt — Phần 1; D1.1.001–015 và D1.2.001–015. Nội dung ôn tập tự biên soạn, không phải câu thi thật. Bổ sung 2 tình huống mới về Apache Airflow runtime settings và lựa chọn pool, tổng 32 tình huống.",
           "sourceUrls": [
-            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700"
+            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700",
+            "https://learn.microsoft.com/en-us/fabric/data-factory/apache-airflow-jobs-workspace-settings",
+            "https://learn.microsoft.com/en-us/fabric/data-factory/apache-airflow-compute"
           ]
         },
         {
@@ -376,12 +378,40 @@
           ]
         },
         {
+          "id": "dp700-exam-traps-domain-2-part-3",
+          "title": "Domain 2 - Part 3",
+          "order": 6,
+          "path": "books/dp-700-fabric-data-engineering-audio/volumes/learning-path-06-exam-review/dp700-exam-traps-domain-2-part-3.html",
+          "audioStandardVersion": "1.0",
+          "sourceDescription": "D2.3.001–021: 21 tình huống tái biên soạn theo Study Guide DP-700 và bảng Coverage check cuối file, không phải bản khôi phục nguyên văn. D2.3.022–034: 13 tình huống chuyển thể từ Văn bản đã dán (5).txt. Tổng 34 tình huống; tự biên soạn, không phải câu thi thật.",
+          "sourceUrls": [
+            "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700",
+            "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/onelake-shortcuts",
+            "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/query-acceleration-overview",
+            "https://learn.microsoft.com/en-us/fabric/real-time-analytics/one-logical-copy",
+            "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview",
+            "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/process-events-using-sql-code-editor",
+            "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/enrich-events-with-reference-data",
+            "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/process-events-using-event-processor-editor",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/structured-streaming-overview",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/structured-streaming-real-time-mode",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/structured-streaming-stateful-processing",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/structured-streaming-best-practices",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/structured-streaming-common-patterns",
+            "https://learn.microsoft.com/en-us/kusto/management/update-policy",
+            "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/architecture-medallion",
+            "https://learn.microsoft.com/en-us/kusto/query/window-functions?view=microsoft-fabric",
+            "https://learn.microsoft.com/en-us/stream-analytics-query/windows-azure-stream-analytics",
+            "https://learn.microsoft.com/en-us/stream-analytics-query/timestamp-by-azure-stream-analytics"
+          ]
+        },
+        {
           "id": "dp700-exam-traps-domain-3-part-1",
           "title": "Domain 3 - Part 1",
           "order": 7,
           "path": "books/dp-700-fabric-data-engineering-audio/volumes/learning-path-06-exam-review/dp700-exam-traps-domain-3-part-1.html",
           "audioStandardVersion": "1.0",
-          "sourceDescription": "Văn bản đã dán (6).txt — Phần 6; D3.1.001–015. Nội dung ôn tập tự biên soạn, không phải câu thi thật.",
+          "sourceDescription": "Văn bản đã dán (6).txt — Phần 6; D3.1.001–015. Nội dung ôn tập tự biên soạn, không phải câu thi thật. Bổ sung 3 tình huống mới về Spark application details, Structured Streaming monitoring, Run Series và Eventhouse logs, tổng 18 tình huống.",
           "sourceUrls": [
             "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700",
             "https://learn.microsoft.com/en-us/fabric/admin/monitoring-hub",
@@ -393,7 +423,13 @@
             "https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app",
             "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data",
             "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh",
-            "https://learn.microsoft.com/en-us/fabric/data-factory/create-alerts-for-pipeline-runs"
+            "https://learn.microsoft.com/en-us/fabric/data-factory/create-alerts-for-pipeline-runs",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/spark-monitoring-overview",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/apache-spark-monitor-run-series",
+            "https://learn.microsoft.com/en-us/fabric/data-engineering/structured-streaming-best-practices",
+            "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/monitor-eventhouse",
+            "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/monitor-logs-data-operation",
+            "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/monitor-metrics"
           ]
         },
         {

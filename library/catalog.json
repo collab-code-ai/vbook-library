@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-02T20:11:41.770Z",
+  "updatedAt": "2026-12-02T20:20:33.308Z",
   "books": [
     {
       "id": "dp-700-fabric-data-engineering-audio",
@@ -10,7 +10,7 @@
       "edition": "audio",
       "description": "Bài giảng tiếng Việt chuẩn hoá để nghe TTS, theo các module DP-700 về Data Engineering trên Microsoft Fabric.",
       "status": "ongoing",
-      "updatedAt": "2026-12-02T20:11:41.770Z",
+      "updatedAt": "2026-12-02T20:20:33.308Z",
       "latestChapter": "Domain 3 - Part 3",
       "bookPath": "books/dp-700-fabric-data-engineering-audio/book.json",
       "genres": [
