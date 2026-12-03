@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "id": "fanqie-7695334957425626137",
+  "title": "Xuyên thư nữ tần: Cái gì gọi là ngôn tình Tu La tràng?",
+  "author": "",
+  "description": "",
+  "cover": "",
+  "status": "unknown",
+  "edition": "normal",
+  "baseTitle": "Xuyên thư nữ tần: Cái gì gọi là ngôn tình Tu La tràng?",
+  "genres": [
+    "Huyền huyễn",
+    "Tu tiên",
+    "Xuyên thư",
+    "Hệ thống"
+  ],
+  "updatedAt": "2026-12-03T23:19:08.124Z",
+  "language": "vi",
+  "chapters": [
+    {
+      "id": "chapter-0001",
+      "title": "Chương 1: Quá tận tụy với vai diễn",
+      "order": 1,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0001.html"
+    },
+    {
+      "id": "chapter-0002",
+      "title": "Chương 2: Nữ phụ độc ác lụy tình",
+      "order": 2,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0002.html"
+    },
+    {
+      "id": "chapter-0003",
+      "title": "Chương 3: Lần đầu gặp mặt",
+      "order": 3,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0003.html"
+    },
+    {
+      "id": "chapter-0004",
+      "title": "Chương 4: Ép buộc nữ phụ",
+      "order": 4,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0004.html"
+    },
+    {
+      "id": "chapter-0005",
+      "title": "Chương 5: Thiên Yểm Uyên Mộng",
+      "order": 5,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0005.html"
+    },
+    {
+      "id": "chapter-0006",
+      "title": "Chương 6: Sư tôn Linh Nguyệt",
+      "order": 6,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0006.html"
+    },
+    {
+      "id": "chapter-0007",
+      "title": "Chương 7: Đông Dạ Vãn Ý",
+      "order": 7,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0007.html"
+    },
+    {
+      "id": "chapter-0008",
+      "title": "Chương 8: Mở đầu chệch hướng",
+      "order": 8,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0008.html"
+    },
+    {
+      "id": "chapter-0009",
+      "title": "Chương 9: Địch ý của nữ chính",
+      "order": 9,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0009.html"
+    },
+    {
+      "id": "chapter-0010",
+      "title": "Chương 10: Nữ chính phúc hắc",
+      "order": 10,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0010.html"
+    },
+    {
+      "id": "chapter-0011",
+      "title": "Chương 11: Đoạt lấy khôi thủ",
+      "order": 11,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0011.html"
+    },
+    {
+      "id": "chapter-0012",
+      "title": "Chương 12: Nữ phụ thuộc họ nhà mèo",
+      "order": 12,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0012.html"
+    },
+    {
+      "id": "chapter-0013",
+      "title": "Chương 13: Ấn tượng khác biệt",
+      "order": 13,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0013.html"
+    },
+    {
+      "id": "chapter-0014",
+      "title": "Chương 14: Lại gặp nữ chính",
+      "order": 14,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0014.html"
+    },
+    {
+      "id": "chapter-0015",
+      "title": "Chương 15: Nữ chính trọng sinh",
+      "order": 15,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0015.html"
+    },
+    {
+      "id": "chapter-0016",
+      "title": "Chương 16: Nữ chính dương danh",
+      "order": 16,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0016.html"
+    },
+    {
+      "id": "chapter-0017",
+      "title": "Chương 17: Nam phụ độc ác",
+      "order": 17,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0017.html"
+    },
+    {
+      "id": "chapter-0018",
+      "title": "Chương 18: Khôi thủ tông môn",
+      "order": 18,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0018.html"
+    },
+    {
+      "id": "chapter-0019",
+      "title": "Chương 19: Cày độ hảo cảm điên cuồng",
+      "order": 19,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0019.html"
+    },
+    {
+      "id": "chapter-0020",
+      "title": "Chương 20: Nữ chính tìm tới cửa",
+      "order": 20,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0020.html"
+    },
+    {
+      "id": "chapter-0021",
+      "title": "Chương 21: Cưỡng ép ở chung",
+      "order": 21,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0021.html"
+    },
+    {
+      "id": "chapter-0022",
+      "title": "Chương 22: Tuyên bố chủ quyền",
+      "order": 22,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0022.html"
+    },
+    {
+      "id": "chapter-0023",
+      "title": "Chương 23: Một ngày dài tựa một năm",
+      "order": 23,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0023.html"
+    },
+    {
+      "id": "chapter-0024",
+      "title": "Chương 24: Đến Thiên Vũ Thành",
+      "order": 24,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0024.html"
+    },
+    {
+      "id": "chapter-0025",
+      "title": "Chương 25: Thủ đoạn của ma giáo",
+      "order": 25,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0025.html"
+    },
+    {
+      "id": "chapter-0026",
+      "title": "Chương 26: Ma Quân bạo ngược",
+      "order": 26,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0026.html"
+    },
+    {
+      "id": "chapter-0027",
+      "title": "Chương 27: Tuyến ma đạo",
+      "order": 27,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0027.html"
+    },
+    {
+      "id": "chapter-0028",
+      "title": "Chương 28: Phủ thành chủ",
+      "order": 28,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0028.html"
+    },
+    {
+      "id": "chapter-0029",
+      "title": "Chương 29: Sóng ngầm cuồn cuộn",
+      "order": 29,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0029.html"
+    },
+    {
+      "id": "chapter-0030",
+      "title": "Chương 30: Mưu tính trong hai ngày",
+      "order": 30,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0030.html"
+    },
+    {
+      "id": "chapter-0031",
+      "title": "Chương 31: Yên Lương Thiết",
+      "order": 31,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0031.html"
+    },
+    {
+      "id": "chapter-0032",
+      "title": "Chương 32: Tạo Hóa Đại Trận",
+      "order": 32,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0032.html"
+    },
+    {
+      "id": "chapter-0033",
+      "title": "Chương 33: Mây đen phủ thành",
+      "order": 33,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0033.html"
+    },
+    {
+      "id": "chapter-0034",
+      "title": "Chương 34: Trấn Ma Quân",
+      "order": 34,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0034.html"
+    },
+    {
+      "id": "chapter-0035",
+      "title": "Chương 35: Ép buộc nữ phụ (2)",
+      "order": 35,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0035.html"
+    },
+    {
+      "id": "chapter-0036",
+      "title": "Chương 36: Xả thân cứu mỹ nhân",
+      "order": 36,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0036.html"
+    },
+    {
+      "id": "chapter-0037",
+      "title": "Chương 37: Nữ chính chuyển biến",
+      "order": 37,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0037.html"
+    },
+    {
+      "id": "chapter-0038",
+      "title": "Chương 38: Thủ đoạn của Ma Quân",
+      "order": 38,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0038.html"
+    },
+    {
+      "id": "chapter-0039",
+      "title": "Chương 39: Chọn người làm mồi câu",
+      "order": 39,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0039.html"
+    },
+    {
+      "id": "chapter-0040",
+      "title": "Chương 40: Bế quan thanh tĩnh",
+      "order": 40,
+      "path": "books/fanqie-7695334957425626137/chapters/chapter-0040.html"
+    }
+  ],
+  "volumes": []
+}

@@ -1,8 +1,27 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-04T05:46:00+07:00",
+  "updatedAt": "2026-12-03T23:19:08.124Z",
   "books": [
+    {
+      "id": "fanqie-7695334957425626137",
+      "title": "Xuyên thư nữ tần: Cái gì gọi là ngôn tình Tu La tràng?",
+      "author": "",
+      "description": "",
+      "cover": "",
+      "status": "unknown",
+      "edition": "normal",
+      "baseTitle": "Xuyên thư nữ tần: Cái gì gọi là ngôn tình Tu La tràng?",
+      "genres": [
+        "Huyền huyễn",
+        "Tu tiên",
+        "Xuyên thư",
+        "Hệ thống"
+      ],
+      "updatedAt": "2026-12-03T23:19:08.124Z",
+      "latestChapter": "Chương 40: Bế quan thanh tĩnh",
+      "bookPath": "books/fanqie-7695334957425626137/book.json"
+    },
     {
       "id": "ciweimao-100504689",
       "title": "Ta Viết Thật Không Phải Death Note!",
