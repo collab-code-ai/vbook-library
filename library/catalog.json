@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-02T22:22:03.398Z",
+  "updatedAt": "2026-12-03T06:56:00+07:00",
   "books": [
     {
       "id": "dp-700-fabric-data-engineering-audio",
@@ -77,8 +77,8 @@
         "Huyền huyễn",
         "Quỷ dị"
       ],
-      "updatedAt": "2026-12-01T20:02:00+07:00",
-      "latestChapter": "Chương 12: Tà ma dị động",
+      "updatedAt": "2026-12-03T06:56:00+07:00",
+      "latestChapter": "Chương 84: Linh Hư Giới",
       "bookPath": "books/qidian-1045999486/book.json"
     }
   ]
