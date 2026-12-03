@@ -1,8 +1,24 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-04T05:35:00+07:00",
+  "updatedAt": "2026-12-04T05:46:00+07:00",
   "books": [
+    {
+      "id": "ciweimao-100504689",
+      "title": "Ta Viết Thật Không Phải Death Note!",
+      "author": "0range",
+      "description": "Năm 1930, ta trở thành tiểu thuyết gia trinh thám ăn khách nhất nước Anh. Thế nhưng, những vụ án ta viết ra lại lần lượt tái diễn ngoài đời thực. Đại thám tử Charlotte Holmes, Mary Morstan và siêu trộm Arsène Lupin đều có những kỳ vọng riêng đối với ta. Ta chỉ là một tiểu thuyết gia mà thôi! Death Note gì chứ? Tất cả chỉ là trùng hợp, ta có thể giải thích!",
+      "edition": "normal",
+      "baseTitle": "Ta Viết Thật Không Phải Death Note!",
+      "status": "ongoing",
+      "genres": [
+        "Đồng nhân tiểu thuyết",
+        "Anh mỹ diễn sinh"
+      ],
+      "updatedAt": "2026-12-04T05:46:00+07:00",
+      "latestChapter": "Chương 10: Và thế là câu chuyện của họ bắt đầu",
+      "bookPath": "books/ciweimao-100504689/book.json"
+    },
     {
       "id": "ciweimao-100511885",
       "title": "Ảnh Chi Vạn Giới",
