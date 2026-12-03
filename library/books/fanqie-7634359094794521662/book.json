@@ -8,7 +8,7 @@
   "description": "【Đường cái + Toàn dân cầu sinh + Quỷ dị kiểu Trung Quốc + Danh Sách Cộng Điểm + Cực đạo lưu】\n\nTận thế kinh hoàng giáng xuống toàn cầu. Quỷ dị, cương thi, yêu, ma, tà ma, ác quỷ cùng vô số quái vật lần lượt xuất hiện...\n\nThành thị luân hãm, sinh mạng con người rẻ rúng như cỏ rác.\n\nGiữa tận thế vô hạn khủng bố, muốn sống sót, nhân loại chỉ có thể trở thành người sở hữu Danh Sách siêu phàm, đau khổ giãy giụa trên Cầu Sinh Chi Lộ không có điểm cuối, không ngừng tiến về phía trước.\n\nNgười khác thức tỉnh Danh Sách Bác Sĩ, Danh Sách Cầu Sinh Giả, Danh Sách Siêu Nhân, Danh Sách Thợ Máy, Danh Sách Ngự Thú Sư, Danh Sách Đạo Sĩ, Danh Sách Kiếm Tiên...\n\nCòn thứ Trịnh Sanh thức tỉnh lại là Danh Sách Cộng Điểm!\n\nThể chất quá yếu? Cộng điểm! Cộng điểm!\nKhông có kỳ vật siêu phàm? Cộng điểm! Cộng điểm!\nKỹ năng quá phế? Cộng điểm! Cộng điểm!\n\nVạn vật đều có thể cộng điểm!\n\nKhi vô hạn khủng bố ập đến, khóe miệng Trịnh Sanh nhếch lên. Hắn ngửa mặt lên trời cuồng tiếu, thân thể không ngừng bành trướng...\n\n“Hệ thống, cho ta cộng điểm!”",
   "cover": "books/fanqie-7634359094794521662/cover.png",
   "status": "unknown",
-  "updatedAt": "2026-12-03T12:50:00+07:00",
+  "updatedAt": "2026-12-03T19:32:00+07:00",
   "language": "vi",
   "chapters": [
     {
@@ -605,6 +605,706 @@
       "sourceChapterId": "7656745732854006334",
       "sourceUrls": [
         "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7656745732854006334/"
+      ]
+    },
+    {
+      "id": "chapter-0071",
+      "title": "Chương 71: Thành thị mới giáng lâm",
+      "order": 71,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0071.html",
+      "sourceChapterId": "7656844032303186494",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7656844032303186494/"
+      ]
+    },
+    {
+      "id": "chapter-0072",
+      "title": "Chương 72: Thủy Quỷ",
+      "order": 72,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0072.html",
+      "sourceChapterId": "7657143313220239934",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7657143313220239934/"
+      ]
+    },
+    {
+      "id": "chapter-0073",
+      "title": "Chương 73: Chỉ Nhân Thần Binh",
+      "order": 73,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0073.html",
+      "sourceChapterId": "7657162483546735166",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7657162483546735166/"
+      ]
+    },
+    {
+      "id": "chapter-0074",
+      "title": "Chương 74: Nghiền ép",
+      "order": 74,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0074.html",
+      "sourceChapterId": "7657366105878446654",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7657366105878446654/"
+      ]
+    },
+    {
+      "id": "chapter-0075",
+      "title": "Chương 75: Phán đoán của Lý Dũng",
+      "order": 75,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0075.html",
+      "sourceChapterId": "7657436604444705342",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7657436604444705342/"
+      ]
+    },
+    {
+      "id": "chapter-0076",
+      "title": "Chương 76: Danh Sách 【Quản Lý Giả】",
+      "order": 76,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0076.html",
+      "sourceChapterId": "7657541958918750782",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7657541958918750782/"
+      ]
+    },
+    {
+      "id": "chapter-0077",
+      "title": "Chương 77: Dương Huyết Chỉ Nhân đặc thù",
+      "order": 77,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0077.html",
+      "sourceChapterId": "7657766033737908798",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7657766033737908798/"
+      ]
+    },
+    {
+      "id": "chapter-0078",
+      "title": "Chương 78: Thu nhận kỹ năng",
+      "order": 78,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0078.html",
+      "sourceChapterId": "7657782836816003646",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7657782836816003646/"
+      ]
+    },
+    {
+      "id": "chapter-0079",
+      "title": "Chương 79: Giáo sư Bạch",
+      "order": 79,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0079.html",
+      "sourceChapterId": "7657803803655143998",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7657803803655143998/"
+      ]
+    },
+    {
+      "id": "chapter-0080",
+      "title": "Chương 80: Chuẩn bị",
+      "order": 80,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0080.html",
+      "sourceChapterId": "7657840477768516158",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7657840477768516158/"
+      ]
+    },
+    {
+      "id": "chapter-0081",
+      "title": "Chương 81: Danh Sách 【Hộ Sĩ】",
+      "order": 81,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0081.html",
+      "sourceChapterId": "7658162883443835454",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7658162883443835454/"
+      ]
+    },
+    {
+      "id": "chapter-0082",
+      "title": "Chương 82: Hắc Hà",
+      "order": 82,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0082.html",
+      "sourceChapterId": "7658190316918293054",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7658190316918293054/"
+      ]
+    },
+    {
+      "id": "chapter-0083",
+      "title": "Chương 83: Bách Đầu Xà Quái",
+      "order": 83,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0083.html",
+      "sourceChapterId": "7658302685082305086",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7658302685082305086/"
+      ]
+    },
+    {
+      "id": "chapter-0084",
+      "title": "Chương 84: Nhục Trùng Hải",
+      "order": 84,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0084.html",
+      "sourceChapterId": "7658323901327344190",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7658323901327344190/"
+      ]
+    },
+    {
+      "id": "chapter-0085",
+      "title": "Chương 85: Quái vật ký sinh",
+      "order": 85,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0085.html",
+      "sourceChapterId": "7658586288659907134",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7658586288659907134/"
+      ]
+    },
+    {
+      "id": "chapter-0086",
+      "title": "Chương 86: Hình thái cơ bắp của Trịnh Sanh",
+      "order": 86,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0086.html",
+      "sourceChapterId": "7658910589376266814",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7658910589376266814/"
+      ]
+    },
+    {
+      "id": "chapter-0087",
+      "title": "Chương 87: Chân thân của xà quái ký sinh",
+      "order": 87,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0087.html",
+      "sourceChapterId": "7659194696995979838",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7659194696995979838/"
+      ]
+    },
+    {
+      "id": "chapter-0088",
+      "title": "Chương 88: Đám người biến mất",
+      "order": 88,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0088.html",
+      "sourceChapterId": "7659250164829274686",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7659250164829274686/"
+      ]
+    },
+    {
+      "id": "chapter-0089",
+      "title": "Chương 89: Nhân Thọ Loa",
+      "order": 89,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0089.html",
+      "sourceChapterId": "7659416548934697534",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7659416548934697534/"
+      ]
+    },
+    {
+      "id": "chapter-0090",
+      "title": "Chương 90: Kim Quang Tự",
+      "order": 90,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0090.html",
+      "sourceChapterId": "7659448099802202686",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7659448099802202686/"
+      ]
+    },
+    {
+      "id": "chapter-0091",
+      "title": "Chương 91: Cường hóa: Đao Pháp Cơ Sở cấp 8",
+      "order": 91,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0091.html",
+      "sourceChapterId": "7659606868095943230",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7659606868095943230/"
+      ]
+    },
+    {
+      "id": "chapter-0092",
+      "title": "Chương 92: Kho lạnh",
+      "order": 92,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0092.html",
+      "sourceChapterId": "7659745474793964094",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7659745474793964094/"
+      ]
+    },
+    {
+      "id": "chapter-0093",
+      "title": "Chương 93: Hạt Tử Hạng",
+      "order": 93,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0093.html",
+      "sourceChapterId": "7659767069788865086",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7659767069788865086/"
+      ]
+    },
+    {
+      "id": "chapter-0094",
+      "title": "Chương 94: Tiệm vòng hoa",
+      "order": 94,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0094.html",
+      "sourceChapterId": "7659783596479087166",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7659783596479087166/"
+      ]
+    },
+    {
+      "id": "chapter-0095",
+      "title": "Chương 95: Người trong khung ảnh",
+      "order": 95,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0095.html",
+      "sourceChapterId": "7660108896446464574",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7660108896446464574/"
+      ]
+    },
+    {
+      "id": "chapter-0096",
+      "title": "Chương 96: Cây đa lớn",
+      "order": 96,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0096.html",
+      "sourceChapterId": "7660128121726714430",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7660128121726714430/"
+      ]
+    },
+    {
+      "id": "chapter-0097",
+      "title": "Chương 97: Lôi Kích Mộc",
+      "order": 97,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0097.html",
+      "sourceChapterId": "7660353812950942270",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7660353812950942270/"
+      ]
+    },
+    {
+      "id": "chapter-0098",
+      "title": "Chương 98: Rừng đào hắc ám",
+      "order": 98,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0098.html",
+      "sourceChapterId": "7660379544959861310",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7660379544959861310/"
+      ]
+    },
+    {
+      "id": "chapter-0099",
+      "title": "Chương 99: Vô Song · Đại khai sát giới!",
+      "order": 99,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0099.html",
+      "sourceChapterId": "7660558209660224062",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7660558209660224062/"
+      ]
+    },
+    {
+      "id": "chapter-0100",
+      "title": "Chương 100: Núi thây ở xưởng ốc ruộng",
+      "order": 100,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0100.html",
+      "sourceChapterId": "7660719278571651646",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7660719278571651646/"
+      ]
+    },
+    {
+      "id": "chapter-0101",
+      "title": "Chương 101: Loa Yêu",
+      "order": 101,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0101.html",
+      "sourceChapterId": "7660748430356005438",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7660748430356005438/"
+      ]
+    },
+    {
+      "id": "chapter-0102",
+      "title": "Chương 102: Âm Dương Thái Cực Ngư",
+      "order": 102,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0102.html",
+      "sourceChapterId": "7661076895793939006",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7661076895793939006/"
+      ]
+    },
+    {
+      "id": "chapter-0103",
+      "title": "Chương 103: Hắc Trì",
+      "order": 103,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0103.html",
+      "sourceChapterId": "7661100568701583934",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7661100568701583934/"
+      ]
+    },
+    {
+      "id": "chapter-0104",
+      "title": "Chương 104: Hạch tâm nhân loại",
+      "order": 104,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0104.html",
+      "sourceChapterId": "7661117885372187198",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7661117885372187198/"
+      ]
+    },
+    {
+      "id": "chapter-0105",
+      "title": "Chương 105: Trịnh Sanh Thể Hoàn Chỉnh",
+      "order": 105,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0105.html",
+      "sourceChapterId": "7661292164860625470",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7661292164860625470/"
+      ]
+    },
+    {
+      "id": "chapter-0106",
+      "title": "Chương 106: Kết giới rừng đào",
+      "order": 106,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0106.html",
+      "sourceChapterId": "7661310471101743678",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7661310471101743678/"
+      ]
+    },
+    {
+      "id": "chapter-0107",
+      "title": "Chương 107: Ăn đào thành tiên?",
+      "order": 107,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0107.html",
+      "sourceChapterId": "7661482017082589758",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7661482017082589758/"
+      ]
+    },
+    {
+      "id": "chapter-0108",
+      "title": "Chương 108: Cây đào có linh",
+      "order": 108,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0108.html",
+      "sourceChapterId": "7661671965135995454",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7661671965135995454/"
+      ]
+    },
+    {
+      "id": "chapter-0109",
+      "title": "Chương 109: Hình thái Cực Đạo Ác Quỷ",
+      "order": 109,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0109.html",
+      "sourceChapterId": "7661834410571858494",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7661834410571858494/"
+      ]
+    },
+    {
+      "id": "chapter-0110",
+      "title": "Chương 110: Hầm trú ẩn dưới lòng đất",
+      "order": 110,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0110.html",
+      "sourceChapterId": "7661699064089543230",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7661699064089543230/"
+      ]
+    },
+    {
+      "id": "chapter-0111",
+      "title": "Chương 111: Hắc Vũ",
+      "order": 111,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0111.html",
+      "sourceChapterId": "7662025710759838270",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7662025710759838270/"
+      ]
+    },
+    {
+      "id": "chapter-0112",
+      "title": "Chương 112: Trứng ốc bươu vàng",
+      "order": 112,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0112.html",
+      "sourceChapterId": "7662204249970836030",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7662204249970836030/"
+      ]
+    },
+    {
+      "id": "chapter-0113",
+      "title": "Chương 113: Phúc Thọ Loa Quỷ · Đồ thành!",
+      "order": 113,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0113.html",
+      "sourceChapterId": "7662351214654259774",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7662351214654259774/"
+      ]
+    },
+    {
+      "id": "chapter-0114",
+      "title": "Chương 114: Tiên Đào",
+      "order": 114,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0114.html",
+      "sourceChapterId": "7662370354030985790",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7662370354030985790/"
+      ]
+    },
+    {
+      "id": "chapter-0115",
+      "title": "Chương 115: Huyết mạch Tử Lôi",
+      "order": 115,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0115.html",
+      "sourceChapterId": "7662420960011633214",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7662420960011633214/"
+      ]
+    },
+    {
+      "id": "chapter-0116",
+      "title": "Chương 116: Vung đao lấy máu",
+      "order": 116,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0116.html",
+      "sourceChapterId": "7662589166441480766",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7662589166441480766/"
+      ]
+    },
+    {
+      "id": "chapter-0117",
+      "title": "Chương 117: Phòng thí nghiệm hoàn mỹ",
+      "order": 117,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0117.html",
+      "sourceChapterId": "7662730923569316414",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7662730923569316414/"
+      ]
+    },
+    {
+      "id": "chapter-0118",
+      "title": "Chương 118: Kim Đồng Tử",
+      "order": 118,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0118.html",
+      "sourceChapterId": "7662751672925422142",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7662751672925422142/"
+      ]
+    },
+    {
+      "id": "chapter-0119",
+      "title": "Chương 119: Xá Lợi Tử",
+      "order": 119,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0119.html",
+      "sourceChapterId": "7663112957806510654",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7663112957806510654/"
+      ]
+    },
+    {
+      "id": "chapter-0120",
+      "title": "Chương 120: Phúc địa",
+      "order": 120,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0120.html",
+      "sourceChapterId": "7663143672828936766",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7663143672828936766/"
+      ]
+    },
+    {
+      "id": "chapter-0121",
+      "title": "Chương 121: Đội cảm tử",
+      "order": 121,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0121.html",
+      "sourceChapterId": "7663322346538680894",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7663322346538680894/"
+      ]
+    },
+    {
+      "id": "chapter-0122",
+      "title": "Chương 122: Sự ra đời của phúc địa",
+      "order": 122,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0122.html",
+      "sourceChapterId": "7663323252034372158",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7663323252034372158/"
+      ]
+    },
+    {
+      "id": "chapter-0123",
+      "title": "Chương 123: Truyền thừa Phật giáo",
+      "order": 123,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0123.html",
+      "sourceChapterId": "7663491915794350654",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7663491915794350654/"
+      ]
+    },
+    {
+      "id": "chapter-0124",
+      "title": "Chương 124: Danh Sách 【Người Chép Kinh】",
+      "order": 124,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0124.html",
+      "sourceChapterId": "7663514797241008702",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7663514797241008702/"
+      ]
+    },
+    {
+      "id": "chapter-0125",
+      "title": "Chương 125: Trừ tà",
+      "order": 125,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0125.html",
+      "sourceChapterId": "7663728519339328062",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7663728519339328062/"
+      ]
+    },
+    {
+      "id": "chapter-0126",
+      "title": "Chương 126: Ác Phật Quỷ",
+      "order": 126,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0126.html",
+      "sourceChapterId": "7663748622357365310",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7663748622357365310/"
+      ]
+    },
+    {
+      "id": "chapter-0127",
+      "title": "Chương 127: Phục Ma Kim Cương Kinh",
+      "order": 127,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0127.html",
+      "sourceChapterId": "7663768170489987646",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7663768170489987646/"
+      ]
+    },
+    {
+      "id": "chapter-0128",
+      "title": "Chương 128: Nội ngoại song tu: Bất Động Minh Vương Kim Cương Thân!",
+      "order": 128,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0128.html",
+      "sourceChapterId": "7664055620026237502",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7664055620026237502/"
+      ]
+    },
+    {
+      "id": "chapter-0129",
+      "title": "Chương 129: Ngộ kinh",
+      "order": 129,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0129.html",
+      "sourceChapterId": "7664273337266209342",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7664273337266209342/"
+      ]
+    },
+    {
+      "id": "chapter-0130",
+      "title": "Chương 130: Kim Thân Xá Lợi Tử",
+      "order": 130,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0130.html",
+      "sourceChapterId": "7664468951161635390",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7664468951161635390/"
+      ]
+    },
+    {
+      "id": "chapter-0131",
+      "title": "Chương 131: Tam lục cửu đẳng",
+      "order": 131,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0131.html",
+      "sourceChapterId": "7664786855220478526",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7664786855220478526/"
+      ]
+    },
+    {
+      "id": "chapter-0132",
+      "title": "Chương 132: Rút lui",
+      "order": 132,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0132.html",
+      "sourceChapterId": "7664815991364272702",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7664815991364272702/"
+      ]
+    },
+    {
+      "id": "chapter-0133",
+      "title": "Chương 133: Danh Sách 【Người Bên Lề】",
+      "order": 133,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0133.html",
+      "sourceChapterId": "7664833019647115838",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7664833019647115838/"
+      ]
+    },
+    {
+      "id": "chapter-0134",
+      "title": "Chương 134: Cái chết của Cao Vệ",
+      "order": 134,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0134.html",
+      "sourceChapterId": "7664980291206775358",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7664980291206775358/"
+      ]
+    },
+    {
+      "id": "chapter-0135",
+      "title": "Chương 135: Khuôn mặt",
+      "order": 135,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0135.html",
+      "sourceChapterId": "7665004710050398782",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7665004710050398782/"
+      ]
+    },
+    {
+      "id": "chapter-0136",
+      "title": "Chương 136: Hi Vọng Chi Thành số 7 - Tân Đô",
+      "order": 136,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0136.html",
+      "sourceChapterId": "7665191054513013310",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7665191054513013310/"
+      ]
+    },
+    {
+      "id": "chapter-0137",
+      "title": "Chương 137: Cành cây Phù Tang",
+      "order": 137,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0137.html",
+      "sourceChapterId": "7665225971204637246",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7665225971204637246/"
+      ]
+    },
+    {
+      "id": "chapter-0138",
+      "title": "Chương 138: Cánh cửa tùy ý",
+      "order": 138,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0138.html",
+      "sourceChapterId": "7665360174772650558",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7665360174772650558/"
+      ]
+    },
+    {
+      "id": "chapter-0139",
+      "title": "Chương 139: Nhân gian luyện ngục",
+      "order": 139,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0139.html",
+      "sourceChapterId": "7665557058271314494",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7665557058271314494/"
+      ]
+    },
+    {
+      "id": "chapter-0140",
+      "title": "Chương 140: Đại địa ăn thịt người",
+      "order": 140,
+      "path": "books/fanqie-7634359094794521662/chapters/chapter-0140.html",
+      "sourceChapterId": "7665744372880654910",
+      "sourceUrls": [
+        "https://www.sangtacviet.xyz/truyen/fanqie/1/7634359094794521662/7665744372880654910/"
       ]
     }
   ],
