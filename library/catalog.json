@@ -1,8 +1,23 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-03T19:32:00+07:00",
+  "updatedAt": "2026-12-04T05:35:00+07:00",
   "books": [
+    {
+      "id": "ciweimao-100511885",
+      "title": "Ảnh Chi Vạn Giới",
+      "edition": "normal",
+      "baseTitle": "Ảnh Chi Vạn Giới",
+      "status": "unknown",
+      "genres": [
+        "Đồng nhân",
+        "Crossover",
+        "Fantasy"
+      ],
+      "updatedAt": "2026-12-04T05:35:00+07:00",
+      "latestChapter": "Chương 25: Cô bé tóc vàng từ trên trời rơi xuống",
+      "bookPath": "books/ciweimao-100511885/book.json"
+    },
     {
       "id": "dp-700-fabric-data-engineering-audio",
       "title": "DP-700: Implement data engineering solutions using Microsoft Fabric (Audio)",

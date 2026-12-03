@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "ciweimao-100511885",
+  "title": "Ảnh Chi Vạn Giới",
+  "edition": "normal",
+  "baseTitle": "Ảnh Chi Vạn Giới",
+  "status": "unknown",
+  "genres": [
+    "Đồng nhân",
+    "Crossover",
+    "Fantasy"
+  ],
+  "updatedAt": "2026-12-04T05:35:00+07:00",
+  "language": "vi",
+  "chapters": [
+    {
+      "id": "chapter-0000",
+      "title": "Chương 0: Trời sập",
+      "order": 1,
+      "path": "books/ciweimao-100511885/chapters/chapter-0000.html"
+    },
+    {
+      "id": "chapter-0001",
+      "title": "Chương 1: Sự sủng ái của Lười Biếng",
+      "order": 2,
+      "path": "books/ciweimao-100511885/chapters/chapter-0001.html"
+    },
+    {
+      "id": "chapter-0002",
+      "title": "Chương 2: Tiến về kinh đô",
+      "order": 3,
+      "path": "books/ciweimao-100511885/chapters/chapter-0002.html"
+    },
+    {
+      "id": "chapter-0003",
+      "title": "Chương 3: Lướt qua nhau",
+      "order": 4,
+      "path": "books/ciweimao-100511885/chapters/chapter-0003.html"
+    },
+    {
+      "id": "chapter-0004",
+      "title": "Chương 4: Giám mục Kiêu Ngạo",
+      "order": 5,
+      "path": "books/ciweimao-100511885/chapters/chapter-0004.html"
+    },
+    {
+      "id": "chapter-0005",
+      "title": "Chương 5: Đạn hạt nhân sưởi ấm",
+      "order": 6,
+      "path": "books/ciweimao-100511885/chapters/chapter-0005.html"
+    },
+    {
+      "id": "chapter-0006",
+      "title": "Chương 6: Khoảnh khắc Shadow",
+      "order": 7,
+      "path": "books/ciweimao-100511885/chapters/chapter-0006.html"
+    },
+    {
+      "id": "chapter-0007",
+      "title": "Chương 7: Chẳng thèm diễn nữa",
+      "order": 8,
+      "path": "books/ciweimao-100511885/chapters/chapter-0007.html"
+    },
+    {
+      "id": "chapter-0008",
+      "title": "Chương 8: Cuộc gặp gỡ lịch sử",
+      "order": 9,
+      "path": "books/ciweimao-100511885/chapters/chapter-0008.html"
+    },
+    {
+      "id": "chapter-0009",
+      "title": "Chương 9: Ở đây hết chỗ rồi",
+      "order": 10,
+      "path": "books/ciweimao-100511885/chapters/chapter-0009.html"
+    },
+    {
+      "id": "chapter-0010",
+      "title": "Chương 10: Vừa rồi chỉ là đùa thôi",
+      "order": 11,
+      "path": "books/ciweimao-100511885/chapters/chapter-0010.html"
+    },
+    {
+      "id": "chapter-0011",
+      "title": "Chương 11: Kẻ uy hiếp",
+      "order": 12,
+      "path": "books/ciweimao-100511885/chapters/chapter-0011.html"
+    },
+    {
+      "id": "chapter-0012",
+      "title": "Chương 12: Đại náo Lâu Đài Giấc Mơ",
+      "order": 13,
+      "path": "books/ciweimao-100511885/chapters/chapter-0012.html"
+    },
+    {
+      "id": "chapter-0013",
+      "title": "Chương 13: Uống quá chén",
+      "order": 14,
+      "path": "books/ciweimao-100511885/chapters/chapter-0013.html"
+    },
+    {
+      "id": "chapter-0014",
+      "title": "Chương 14: Điểm yếu của Shadow",
+      "order": 15,
+      "path": "books/ciweimao-100511885/chapters/chapter-0014.html"
+    },
+    {
+      "id": "chapter-0015",
+      "title": "Chương 15: Cho qua một chút",
+      "order": 16,
+      "path": "books/ciweimao-100511885/chapters/chapter-0015.html"
+    },
+    {
+      "id": "chapter-0016",
+      "title": "Chương 16: Tương tư đơn phương",
+      "order": 17,
+      "path": "books/ciweimao-100511885/chapters/chapter-0016.html"
+    },
+    {
+      "id": "chapter-0017",
+      "title": "Chương 17: Bạn thân",
+      "order": 18,
+      "path": "books/ciweimao-100511885/chapters/chapter-0017.html"
+    },
+    {
+      "id": "chapter-0018",
+      "title": "Chương 18: Sao chép Lâu Đài Giấc Mơ",
+      "order": 19,
+      "path": "books/ciweimao-100511885/chapters/chapter-0018.html"
+    },
+    {
+      "id": "chapter-0019",
+      "title": "Chương 19: Ngày nghỉ của Shadow",
+      "order": 20,
+      "path": "books/ciweimao-100511885/chapters/chapter-0019.html"
+    },
+    {
+      "id": "chapter-0020",
+      "title": "Chương 20: Lại tình cờ gặp nhau",
+      "order": 21,
+      "path": "books/ciweimao-100511885/chapters/chapter-0020.html"
+    },
+    {
+      "id": "chapter-0021",
+      "title": "Chương 21: Trận đấu đỉnh cao giữa hai người đứng đầu",
+      "order": 22,
+      "path": "books/ciweimao-100511885/chapters/chapter-0021.html"
+    },
+    {
+      "id": "chapter-0022",
+      "title": "Chương 22: Khoảng lặng giữa hai cơn gió",
+      "order": 23,
+      "path": "books/ciweimao-100511885/chapters/chapter-0022.html"
+    },
+    {
+      "id": "chapter-0023",
+      "title": "Chương 23: Sân khấu mới",
+      "order": 24,
+      "path": "books/ciweimao-100511885/chapters/chapter-0023.html"
+    },
+    {
+      "id": "chapter-0024",
+      "title": "Chương 24: Năng lực hằng mong ước",
+      "order": 25,
+      "path": "books/ciweimao-100511885/chapters/chapter-0024.html"
+    },
+    {
+      "id": "chapter-0025",
+      "title": "Chương 25: Cô bé tóc vàng từ trên trời rơi xuống",
+      "order": 26,
+      "path": "books/ciweimao-100511885/chapters/chapter-0025.html"
+    }
+  ],
+  "volumes": []
+}
