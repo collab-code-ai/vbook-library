@@ -4,6 +4,25 @@
   "updatedAt": "2026-12-05T00:12:00+07:00",
   "books": [
     {
+      "id": "qidian-1050868804",
+      "title": "Đồng học, ngươi cũng muốn công lược tu tiên giả là ta sao?",
+      "author": "Hắc Hắc Đích Khuyển",
+      "description": "",
+      "cover": "",
+      "status": "unknown",
+      "edition": "normal",
+      "baseTitle": "Đồng học, ngươi cũng muốn công lược tu tiên giả là ta sao?",
+      "genres": [
+        "Đô thị",
+        "Tu tiên",
+        "Học đường",
+        "Hài hước"
+      ],
+      "updatedAt": "2026-12-05T00:12:00+07:00",
+      "latestChapter": "Chương 1: Tu tiên bắt đầu từ việc đối mắt với mỹ thiếu nữ tam vô",
+      "bookPath": "books/qidian-1050868804/book.json"
+    },
+    {
       "id": "qidian-1050046338",
       "title": "Thiên Thu Khế",
       "author": "姬叉",
