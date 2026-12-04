@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-04T18:11:00+07:00",
+  "updatedAt": "2026-12-05T00:01:00+07:00",
   "books": [
     {
       "id": "qidian-1049898328",
@@ -146,8 +146,8 @@
         "Huyền huyễn",
         "Quỷ dị"
       ],
-      "updatedAt": "2026-12-03T06:56:00+07:00",
-      "latestChapter": "Chương 84: Linh Hư Giới",
+      "updatedAt": "2026-12-05T00:01:00+07:00",
+      "latestChapter": "Chương 200: Biến hóa của tà ma",
       "bookPath": "books/qidian-1045999486/book.json"
     }
   ]
