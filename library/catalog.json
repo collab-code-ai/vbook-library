@@ -1,8 +1,27 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-04T06:42:00+07:00",
+  "updatedAt": "2026-12-04T18:11:00+07:00",
   "books": [
+    {
+      "id": "qidian-1049898328",
+      "title": "Xin đừng độ kiếp lúc thi đại học",
+      "author": "Tối Bạch Đích Ô Nha",
+      "description": "",
+      "cover": "",
+      "status": "unknown",
+      "edition": "normal",
+      "baseTitle": "Xin đừng độ kiếp lúc thi đại học",
+      "genres": [
+        "Đô thị",
+        "Tu tiên",
+        "Học đường",
+        "Hài hước"
+      ],
+      "updatedAt": "2026-12-04T18:11:00+07:00",
+      "latestChapter": "",
+      "bookPath": "books/qidian-1049898328/book.json"
+    },
     {
       "id": "fanqie-7695334957425626137",
       "title": "Xuyên thư nữ tần: Cái gì gọi là ngôn tình Tu La tràng?",
