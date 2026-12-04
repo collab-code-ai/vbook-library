@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-05T00:01:00+07:00",
+  "updatedAt": "2026-12-05T00:12:00+07:00",
   "books": [
     {
       "id": "qidian-1049898328",
@@ -18,8 +18,8 @@
         "Học đường",
         "Hài hước"
       ],
-      "updatedAt": "2026-12-04T18:11:00+07:00",
-      "latestChapter": "",
+      "updatedAt": "2026-12-05T00:12:00+07:00",
+      "latestChapter": "Chương 10: Quỷ Che Mắt",
       "bookPath": "books/qidian-1049898328/book.json"
     },
     {
