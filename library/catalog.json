@@ -4,6 +4,24 @@
   "updatedAt": "2026-12-05T00:12:00+07:00",
   "books": [
     {
+      "id": "qidian-1050046338",
+      "title": "Thiên Thu Khế",
+      "author": "姬叉",
+      "description": "",
+      "cover": "",
+      "status": "unknown",
+      "edition": "normal",
+      "baseTitle": "Thiên Thu Khế",
+      "genres": [
+        "Tiên hiệp",
+        "Tu tiên",
+        "Chuyển sinh"
+      ],
+      "updatedAt": "2026-12-05T00:12:00+07:00",
+      "latestChapter": "Chương 90: Hai chúng ta đâu phải tán tu",
+      "bookPath": "books/qidian-1050046338/book.json"
+    },
+    {
       "id": "qidian-1049898328",
       "title": "Xin đừng độ kiếp lúc thi đại học",
       "author": "Tối Bạch Đích Ô Nha",
