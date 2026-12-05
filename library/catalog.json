@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-05T00:12:00+07:00",
+  "updatedAt": "2026-12-05T13:04:00+07:00",
   "books": [
     {
       "id": "qidian-1050868804",
@@ -55,8 +55,8 @@
         "Học đường",
         "Hài hước"
       ],
-      "updatedAt": "2026-12-05T00:12:00+07:00",
-      "latestChapter": "Chương 70: Nghi hoặc của Giáo sư",
+      "updatedAt": "2026-12-05T13:04:00+07:00",
+      "latestChapter": "Chương 100: Trận chiến ngang tài ngang sức",
       "bookPath": "books/qidian-1049898328/book.json"
     },
     {

@@ -14,7 +14,7 @@
     "Học đường",
     "Hài hước"
   ],
-  "updatedAt": "2026-12-05T00:12:00+07:00",
+  "updatedAt": "2026-12-05T13:04:00+07:00",
   "language": "vi",
   "chapters": [
     {
@@ -436,6 +436,186 @@
       "title": "Chương 70: Nghi hoặc của Giáo sư",
       "order": 70,
       "path": "books/qidian-1049898328/chapters/chapter-0070.html"
+    },
+    {
+      "id": "chapter-0071",
+      "title": "Chương 71: Quyết tâm của Hồn Vương",
+      "order": 71,
+      "path": "books/qidian-1049898328/chapters/chapter-0071.html"
+    },
+    {
+      "id": "chapter-0072",
+      "title": "Chương 72: Qua cầu rút ván?",
+      "order": 72,
+      "path": "books/qidian-1049898328/chapters/chapter-0072.html"
+    },
+    {
+      "id": "chapter-0073",
+      "title": "Chương 73: Quan tài ngọc",
+      "order": 73,
+      "path": "books/qidian-1049898328/chapters/chapter-0073.html"
+    },
+    {
+      "id": "chapter-0074",
+      "title": "Chương 74: Dám đối xử với Truyền Quốc Ngọc Tỷ như vậy?",
+      "order": 74,
+      "path": "books/qidian-1049898328/chapters/chapter-0074.html"
+    },
+    {
+      "id": "chapter-0075",
+      "title": "Chương 75: Ma tai ngàn năm trước",
+      "order": 75,
+      "path": "books/qidian-1049898328/chapters/chapter-0075.html"
+    },
+    {
+      "id": "chapter-0076",
+      "title": "Chương 76: Vị này là Chu Du đạo hữu của Tiêu Dao môn",
+      "order": 76,
+      "path": "books/qidian-1049898328/chapters/chapter-0076.html"
+    },
+    {
+      "id": "chapter-0077",
+      "title": "Chương 77: Đi trộm ngọc tỷ",
+      "order": 77,
+      "path": "books/qidian-1049898328/chapters/chapter-0077.html"
+    },
+    {
+      "id": "chapter-0078",
+      "title": "Chương 78: Xích Vương chiến Quỷ Vương",
+      "order": 78,
+      "path": "books/qidian-1049898328/chapters/chapter-0078.html"
+    },
+    {
+      "id": "chapter-0079",
+      "title": "Chương 79: Chém gió quá đà",
+      "order": 79,
+      "path": "books/qidian-1049898328/chapters/chapter-0079.html"
+    },
+    {
+      "id": "chapter-0080",
+      "title": "Chương 80: Lý do không thể thua",
+      "order": 80,
+      "path": "books/qidian-1049898328/chapters/chapter-0080.html"
+    },
+    {
+      "id": "chapter-0081",
+      "title": "Chương 81: Thiên Tai là ai?",
+      "order": 81,
+      "path": "books/qidian-1049898328/chapters/chapter-0081.html"
+    },
+    {
+      "id": "chapter-0082",
+      "title": "Chương 82: Một tin tốt và ba tin xấu",
+      "order": 82,
+      "path": "books/qidian-1049898328/chapters/chapter-0082.html"
+    },
+    {
+      "id": "chapter-0083",
+      "title": "Chương 83: Công khai kết quả đấu pháp",
+      "order": 83,
+      "path": "books/qidian-1049898328/chapters/chapter-0083.html"
+    },
+    {
+      "id": "chapter-0084",
+      "title": "Chương 84: Thủy quân",
+      "order": 84,
+      "path": "books/qidian-1049898328/chapters/chapter-0084.html"
+    },
+    {
+      "id": "chapter-0085",
+      "title": "Chương 85: Tin tức từ Ma Minh",
+      "order": 85,
+      "path": "books/qidian-1049898328/chapters/chapter-0085.html"
+    },
+    {
+      "id": "chapter-0086",
+      "title": "Chương 86: Tung tích Quy Tịch Ma Tôn",
+      "order": 86,
+      "path": "books/qidian-1049898328/chapters/chapter-0086.html"
+    },
+    {
+      "id": "chapter-0087",
+      "title": "Chương 87: Hồn Vương đến",
+      "order": 87,
+      "path": "books/qidian-1049898328/chapters/chapter-0087.html"
+    },
+    {
+      "id": "chapter-0088",
+      "title": "Chương 88: Bị nhốt?",
+      "order": 88,
+      "path": "books/qidian-1049898328/chapters/chapter-0088.html"
+    },
+    {
+      "id": "chapter-0089",
+      "title": "Chương 89: Những tưởng tượng thời thơ ấu",
+      "order": 89,
+      "path": "books/qidian-1049898328/chapters/chapter-0089.html"
+    },
+    {
+      "id": "chapter-0090",
+      "title": "Chương 90: Quả Quả",
+      "order": 90,
+      "path": "books/qidian-1049898328/chapters/chapter-0090.html"
+    },
+    {
+      "id": "chapter-0091",
+      "title": "Chương 91: Trảm!",
+      "order": 91,
+      "path": "books/qidian-1049898328/chapters/chapter-0091.html"
+    },
+    {
+      "id": "chapter-0092",
+      "title": "Chương 92: Thì đã sao?",
+      "order": 92,
+      "path": "books/qidian-1049898328/chapters/chapter-0092.html"
+    },
+    {
+      "id": "chapter-0093",
+      "title": "Chương 93: Hợp táng",
+      "order": 93,
+      "path": "books/qidian-1049898328/chapters/chapter-0093.html"
+    },
+    {
+      "id": "chapter-0094",
+      "title": "Chương 94: Ngự kiếm phi hành",
+      "order": 94,
+      "path": "books/qidian-1049898328/chapters/chapter-0094.html"
+    },
+    {
+      "id": "chapter-0095",
+      "title": "Chương 95: Không có Trúc Cơ kỳ mà cũng xứng gọi là tông môn?",
+      "order": 95,
+      "path": "books/qidian-1049898328/chapters/chapter-0095.html"
+    },
+    {
+      "id": "chapter-0096",
+      "title": "Chương 96: Nội đấu Tiêu Dao môn",
+      "order": 96,
+      "path": "books/qidian-1049898328/chapters/chapter-0096.html"
+    },
+    {
+      "id": "chapter-0097",
+      "title": "Chương 97: Đoàn Ngữ Tiên đi làm",
+      "order": 97,
+      "path": "books/qidian-1049898328/chapters/chapter-0097.html"
+    },
+    {
+      "id": "chapter-0098",
+      "title": "Chương 98: Từ chức",
+      "order": 98,
+      "path": "books/qidian-1049898328/chapters/chapter-0098.html"
+    },
+    {
+      "id": "chapter-0099",
+      "title": "Chương 99: Phần thưởng",
+      "order": 99,
+      "path": "books/qidian-1049898328/chapters/chapter-0099.html"
+    },
+    {
+      "id": "chapter-0100",
+      "title": "Chương 100: Trận chiến ngang tài ngang sức",
+      "order": 100,
+      "path": "books/qidian-1049898328/chapters/chapter-0100.html"
     }
   ],
   "volumes": []
