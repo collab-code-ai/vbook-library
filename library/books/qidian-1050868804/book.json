@@ -14,7 +14,7 @@
     "Học đường",
     "Hài hước"
   ],
-  "updatedAt": "2026-12-05T00:12:00+07:00",
+  "updatedAt": "2026-12-05T22:31:00+07:00",
   "language": "vi",
   "chapters": [
     {
@@ -22,6 +22,420 @@
       "title": "Chương 1: Tu tiên bắt đầu từ việc đối mắt với mỹ thiếu nữ tam vô",
       "order": 1,
       "path": "books/qidian-1050868804/chapters/chapter-0001.html"
+    },
+    {
+      "id": "chapter-0002",
+      "title": "Chương 2: Tu tiên giả không cần thanh mai trúc mã",
+      "order": 2,
+      "path": "books/qidian-1050868804/chapters/chapter-0002.html"
+    },
+    {
+      "id": "chapter-0003",
+      "title": "Chương 3: Việc cấp bách của ngươi là lập tức cất cánh",
+      "order": 3,
+      "path": "books/qidian-1050868804/chapters/chapter-0003.html"
+    },
+    {
+      "id": "chapter-0004",
+      "title": "Chương 4: Ta nuôi ngươi nhé",
+      "order": 4,
+      "path": "books/qidian-1050868804/chapters/chapter-0004.html"
+    },
+    {
+      "id": "chapter-0005",
+      "title": "Chương 5: Phong cảnh ký túc xá nữ sinh",
+      "order": 5,
+      "path": "books/qidian-1050868804/chapters/chapter-0005.html"
+    },
+    {
+      "id": "chapter-0006",
+      "title": "Chương 6: Nhất định phải nhịn cười",
+      "order": 6,
+      "path": "books/qidian-1050868804/chapters/chapter-0006.html"
+    },
+    {
+      "id": "chapter-0007",
+      "title": "Chương 7: Văn học Ly Quốc chuộng nhân thê (Cầu các nghĩa phụ đọc tiếp!)",
+      "order": 7,
+      "path": "books/qidian-1050868804/chapters/chapter-0007.html"
+    },
+    {
+      "id": "chapter-0008",
+      "title": "Chương 8: Lớp trưởng và bạn cùng bàn bị Gia Hào làm choáng",
+      "order": 8,
+      "path": "books/qidian-1050868804/chapters/chapter-0008.html"
+    },
+    {
+      "id": "chapter-0009",
+      "title": "Chương 9: Sính lễ của bạn cùng bàn là ba trăm tám mươi nghìn",
+      "order": 9,
+      "path": "books/qidian-1050868804/chapters/chapter-0009.html"
+    },
+    {
+      "id": "chapter-0010",
+      "title": "Chương 10: Ngửi mùi hương trên người bạn cùng bàn",
+      "order": 10,
+      "path": "books/qidian-1050868804/chapters/chapter-0010.html"
+    },
+    {
+      "id": "chapter-0011",
+      "title": "Chương 11: Ăn một chút bánh bao nhỏ của ngươi",
+      "order": 11,
+      "path": "books/qidian-1050868804/chapters/chapter-0011.html"
+    },
+    {
+      "id": "chapter-0012",
+      "title": "Chương 12: Lần này thật sự thành chó rồi",
+      "order": 12,
+      "path": "books/qidian-1050868804/chapters/chapter-0012.html"
+    },
+    {
+      "id": "chapter-0013",
+      "title": "Chương 13: Không có cách ly sinh sản với mỹ thiếu nữ",
+      "order": 13,
+      "path": "books/qidian-1050868804/chapters/chapter-0013.html"
+    },
+    {
+      "id": "chapter-0014",
+      "title": "Chương 14: Dưới cánh tay thiếu nữ",
+      "order": 14,
+      "path": "books/qidian-1050868804/chapters/chapter-0014.html"
+    },
+    {
+      "id": "chapter-0015",
+      "title": "Chương 15: Nghĩ đến nàng a",
+      "order": 15,
+      "path": "books/qidian-1050868804/chapters/chapter-0015.html"
+    },
+    {
+      "id": "chapter-0016",
+      "title": "Chương 16: Đừng cào như thế",
+      "order": 16,
+      "path": "books/qidian-1050868804/chapters/chapter-0016.html"
+    },
+    {
+      "id": "chapter-0017",
+      "title": "Chương 17: Trương Dật bị trêu đến phát khóc",
+      "order": 17,
+      "path": "books/qidian-1050868804/chapters/chapter-0017.html"
+    },
+    {
+      "id": "chapter-0018",
+      "title": "Chương 18: Kỹ thuật ăn xúc xích của Bạch Tô Tuyết (Chương lớn tăng thêm, cầu các nghĩa phụ đọc tiếp!)",
+      "order": 18,
+      "path": "books/qidian-1050868804/chapters/chapter-0018.html"
+    },
+    {
+      "id": "chapter-0019",
+      "title": "Chương 19: Ảnh gốc của Lâm Tri Hàm (Hai chương hợp nhất)",
+      "order": 19,
+      "path": "books/qidian-1050868804/chapters/chapter-0019.html"
+    },
+    {
+      "id": "chapter-0020",
+      "title": "Chương 20: Hôn lưỡi",
+      "order": 20,
+      "path": "books/qidian-1050868804/chapters/chapter-0020.html"
+    },
+    {
+      "id": "chapter-0021",
+      "title": "Chương 21: Ta thích ngươi! (Chương tăng thêm 7K, cầu đọc tiếp~)",
+      "order": 21,
+      "path": "books/qidian-1050868804/chapters/chapter-0021.html"
+    },
+    {
+      "id": "chapter-0022",
+      "title": "Chương 22: Thật sự bị lớp trưởng giẫm rồi",
+      "order": 22,
+      "path": "books/qidian-1050868804/chapters/chapter-0022.html"
+    },
+    {
+      "id": "chapter-0023",
+      "title": "Chương 23: Chẳng lẽ ta cũng muốn yêu sớm với hắn sao?",
+      "order": 23,
+      "path": "books/qidian-1050868804/chapters/chapter-0023.html"
+    },
+    {
+      "id": "chapter-0024",
+      "title": "Chương 24: Đánh giá Gia Hào bằng thành tích",
+      "order": 24,
+      "path": "books/qidian-1050868804/chapters/chapter-0024.html"
+    },
+    {
+      "id": "chapter-0025",
+      "title": "Chương 25: Bị nữ lớp trưởng tưởng tượng trong đầu",
+      "order": 25,
+      "path": "books/qidian-1050868804/chapters/chapter-0025.html"
+    },
+    {
+      "id": "chapter-0026",
+      "title": "Chương 26: Có bạn cùng bàn tốt là phúc",
+      "order": 26,
+      "path": "books/qidian-1050868804/chapters/chapter-0026.html"
+    },
+    {
+      "id": "chapter-0027",
+      "title": "Chương 27: Tháo kính của hắn ra...",
+      "order": 27,
+      "path": "books/qidian-1050868804/chapters/chapter-0027.html"
+    },
+    {
+      "id": "chapter-0028",
+      "title": "Chương 28: Hôn một cái",
+      "order": 28,
+      "path": "books/qidian-1050868804/chapters/chapter-0028.html"
+    },
+    {
+      "id": "chapter-0029",
+      "title": "Chương 29: Vì sao đều thích Gia Hào?",
+      "order": 29,
+      "path": "books/qidian-1050868804/chapters/chapter-0029.html"
+    },
+    {
+      "id": "chapter-0030",
+      "title": "Chương 30: Tỷ tỷ, đừng quay đầu",
+      "order": 30,
+      "path": "books/qidian-1050868804/chapters/chapter-0030.html"
+    },
+    {
+      "id": "chapter-0031",
+      "title": "Chương 31: Bạn thân là để cướp người yêu mà (Cầu đọc tiếp!!!)",
+      "order": 31,
+      "path": "books/qidian-1050868804/chapters/chapter-0031.html"
+    },
+    {
+      "id": "chapter-0032",
+      "title": "Chương 32: Hãy làm đạo lữ của ta đi!",
+      "order": 32,
+      "path": "books/qidian-1050868804/chapters/chapter-0032.html"
+    },
+    {
+      "id": "chapter-0033",
+      "title": "Chương 33: Muốn làm thanh kiếm để hắn ngự kiếm phi hành (Cầu đọc tiếp ~)",
+      "order": 33,
+      "path": "books/qidian-1050868804/chapters/chapter-0033.html"
+    },
+    {
+      "id": "chapter-0034",
+      "title": "Chương 34: To bằng miệng bát",
+      "order": 34,
+      "path": "books/qidian-1050868804/chapters/chapter-0034.html"
+    },
+    {
+      "id": "chapter-0035",
+      "title": "Chương 35: Gửi ảnh nóng vào nhóm lớp (Cầu nguyệt phiếu!!)",
+      "order": 35,
+      "path": "books/qidian-1050868804/chapters/chapter-0035.html"
+    },
+    {
+      "id": "chapter-0036",
+      "title": "Chương 36: Tặng thú bông",
+      "order": 36,
+      "path": "books/qidian-1050868804/chapters/chapter-0036.html"
+    },
+    {
+      "id": "chapter-0037",
+      "title": "Chương 37: Cùng bạn cùng bàn tuẫn tình (Cầu đọc tiếp!)",
+      "order": 37,
+      "path": "books/qidian-1050868804/chapters/chapter-0037.html"
+    },
+    {
+      "id": "chapter-0038",
+      "title": "Chương 38: Thỏ nhỏ ngoan ngoãn, hãy mở... ra",
+      "order": 38,
+      "path": "books/qidian-1050868804/chapters/chapter-0038.html"
+    },
+    {
+      "id": "chapter-0039",
+      "title": "Chương 39: Trò xếp chồng chó con (Cầu đọc tiếp ~)",
+      "order": 39,
+      "path": "books/qidian-1050868804/chapters/chapter-0039.html"
+    },
+    {
+      "id": "chapter-0040",
+      "title": "Chương 40: Tỷ muội rất dễ thích cùng một người nhỉ?",
+      "order": 40,
+      "path": "books/qidian-1050868804/chapters/chapter-0040.html"
+    },
+    {
+      "id": "chapter-0041",
+      "title": "Chương 41: Plank cùng Lâm Tri Hàm (Cầu đọc tiếp~)",
+      "order": 41,
+      "path": "books/qidian-1050868804/chapters/chapter-0041.html"
+    },
+    {
+      "id": "chapter-0042",
+      "title": "Chương 42: Trương Dật thành ma (Thêm chương 7K! Cầu đọc tiếp và nguyệt phiếu!!)",
+      "order": 42,
+      "path": "books/qidian-1050868804/chapters/chapter-0042.html"
+    },
+    {
+      "id": "chapter-0043",
+      "title": "Chương 43: Gia Hào của nhân dân (Thêm chương dài, cầu đọc tiếp!! Xin mọi người!)",
+      "order": 43,
+      "path": "books/qidian-1050868804/chapters/chapter-0043.html"
+    },
+    {
+      "id": "chapter-0044",
+      "title": "Chương 44: Hắn sinh ra trong nhà vệ sinh",
+      "order": 44,
+      "path": "books/qidian-1050868804/chapters/chapter-0044.html"
+    },
+    {
+      "id": "chapter-0045",
+      "title": "Chương 45: Bụng ta sắp to lên rồi! (Cầu nguyệt phiếu nha~)",
+      "order": 45,
+      "path": "books/qidian-1050868804/chapters/chapter-0045.html"
+    },
+    {
+      "id": "chapter-0046",
+      "title": "Chương 46: Trương Dật không còn u buồn (Cảm tạ minh chủ Thu Thu Ta Thu Thu~)",
+      "order": 46,
+      "path": "books/qidian-1050868804/chapters/chapter-0046.html"
+    },
+    {
+      "id": "chapter-0047",
+      "title": "Chương 47: Một ngày của An Nhược Tịch (Cầu đặt mua chương đầu~)",
+      "order": 47,
+      "path": "books/qidian-1050868804/chapters/chapter-0047.html"
+    },
+    {
+      "id": "chapter-0048",
+      "title": "Chương 48: Một ngày của An Nhược Tịch (2)",
+      "order": 48,
+      "path": "books/qidian-1050868804/chapters/chapter-0048.html"
+    },
+    {
+      "id": "chapter-0049",
+      "title": "Chương 49: Ta tới cứu ngươi",
+      "order": 49,
+      "path": "books/qidian-1050868804/chapters/chapter-0049.html"
+    },
+    {
+      "id": "chapter-0050",
+      "title": "Chương 50: Sau này ngươi cũng phải gọi nàng là mẹ (Thêm chương xin lỗi)",
+      "order": 50,
+      "path": "books/qidian-1050868804/chapters/chapter-0050.html"
+    },
+    {
+      "id": "chapter-0051",
+      "title": "Chương 51: KTV của mỹ thiếu nữ nồng nặc mùi yêu đương",
+      "order": 51,
+      "path": "books/qidian-1050868804/chapters/chapter-0051.html"
+    },
+    {
+      "id": "chapter-0052",
+      "title": "Chương 52: Tỷ tỷ, ngươi ăn ngon thật đấy",
+      "order": 52,
+      "path": "books/qidian-1050868804/chapters/chapter-0052.html"
+    },
+    {
+      "id": "chapter-0053",
+      "title": "Chương 53: Bị mẹ đuổi khỏi nhà",
+      "order": 53,
+      "path": "books/qidian-1050868804/chapters/chapter-0053.html"
+    },
+    {
+      "id": "chapter-0054",
+      "title": "Chương 54: Lâm Tri Hàm đánh thây ma",
+      "order": 54,
+      "path": "books/qidian-1050868804/chapters/chapter-0054.html"
+    },
+    {
+      "id": "chapter-0055",
+      "title": "Chương 55: Trương Dật đi ăn xin!",
+      "order": 55,
+      "path": "books/qidian-1050868804/chapters/chapter-0055.html"
+    },
+    {
+      "id": "chapter-0056",
+      "title": "Chương 56: Thỏ nhỏ hiến tế hồn hoàn",
+      "order": 56,
+      "path": "books/qidian-1050868804/chapters/chapter-0056.html"
+    },
+    {
+      "id": "chapter-0057",
+      "title": "Chương 57: Đại đạo lý của Trương Dật!",
+      "order": 57,
+      "path": "books/qidian-1050868804/chapters/chapter-0057.html"
+    },
+    {
+      "id": "chapter-0058",
+      "title": "Chương 58: Thế này thì không lấy được vợ đâu",
+      "order": 58,
+      "path": "books/qidian-1050868804/chapters/chapter-0058.html"
+    },
+    {
+      "id": "chapter-0059",
+      "title": "Chương 59: Trương Dật sám hối với Bạch Tô Tuyết",
+      "order": 59,
+      "path": "books/qidian-1050868804/chapters/chapter-0059.html"
+    },
+    {
+      "id": "chapter-0060",
+      "title": "Chương 60: Chiến sĩ thuần ái Trương Dật",
+      "order": 60,
+      "path": "books/qidian-1050868804/chapters/chapter-0060.html"
+    },
+    {
+      "id": "chapter-0061",
+      "title": "Chương 61: Tiểu Trương Dật đi tìm mẹ",
+      "order": 61,
+      "path": "books/qidian-1050868804/chapters/chapter-0061.html"
+    },
+    {
+      "id": "chapter-0062",
+      "title": "Chương 62: Về nhà ngoại",
+      "order": 62,
+      "path": "books/qidian-1050868804/chapters/chapter-0062.html"
+    },
+    {
+      "id": "chapter-0063",
+      "title": "Chương 63: Hóa ra mẹ là người xấu!",
+      "order": 63,
+      "path": "books/qidian-1050868804/chapters/chapter-0063.html"
+    },
+    {
+      "id": "chapter-0064",
+      "title": "Chương 64: Hắn chắc chắn thích ta...",
+      "order": 64,
+      "path": "books/qidian-1050868804/chapters/chapter-0064.html"
+    },
+    {
+      "id": "chapter-0065",
+      "title": "Chương 65: Lâm Tri Hàm gục trên người cún con",
+      "order": 65,
+      "path": "books/qidian-1050868804/chapters/chapter-0065.html"
+    },
+    {
+      "id": "chapter-0066",
+      "title": "Chương 66: Trương Dật không thở nổi",
+      "order": 66,
+      "path": "books/qidian-1050868804/chapters/chapter-0066.html"
+    },
+    {
+      "id": "chapter-0067",
+      "title": "Chương 67: Trương Dật được trái ôm phải ấp",
+      "order": 67,
+      "path": "books/qidian-1050868804/chapters/chapter-0067.html"
+    },
+    {
+      "id": "chapter-0068",
+      "title": "Chương 68: Người hắn muốn cứu chính là ta sao?",
+      "order": 68,
+      "path": "books/qidian-1050868804/chapters/chapter-0068.html"
+    },
+    {
+      "id": "chapter-0069",
+      "title": "Chương 69: Định móc họng ngươi à?",
+      "order": 69,
+      "path": "books/qidian-1050868804/chapters/chapter-0069.html"
+    },
+    {
+      "id": "chapter-0070",
+      "title": "Chương 70: Nói nhiều thì sướng lắm sao?",
+      "order": 70,
+      "path": "books/qidian-1050868804/chapters/chapter-0070.html"
     }
   ],
   "volumes": []

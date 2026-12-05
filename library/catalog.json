@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-05T14:50:19.889Z",
+  "updatedAt": "2026-12-05T22:31:00+07:00",
   "books": [
     {
       "id": "qidian-1050868804",
@@ -18,8 +18,8 @@
         "Học đường",
         "Hài hước"
       ],
-      "updatedAt": "2026-12-05T00:12:00+07:00",
-      "latestChapter": "Chương 1: Tu tiên bắt đầu từ việc đối mắt với mỹ thiếu nữ tam vô",
+      "updatedAt": "2026-12-05T22:31:00+07:00",
+      "latestChapter": "Chương 70: Nói nhiều thì sướng lắm sao?",
       "bookPath": "books/qidian-1050868804/book.json"
     },
     {
