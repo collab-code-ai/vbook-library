@@ -13,7 +13,7 @@
     "Tu tiên",
     "Chuyển sinh"
   ],
-  "updatedAt": "2026-12-05T00:12:00+07:00",
+  "updatedAt": "2026-12-05T14:47:16.443+07:00",
   "language": "vi",
   "chapters": [
     {
@@ -555,6 +555,30 @@
       "title": "Chương 90: Hai chúng ta đâu phải tán tu",
       "order": 90,
       "path": "books/qidian-1050046338/chapters/chapter-0090.html"
+    },
+    {
+      "id": "chapter-0121",
+      "title": "Chương 121: Dị thú ăn thịt người",
+      "order": 121,
+      "path": "books/qidian-1050046338/chapters/chapter-0121.html"
+    },
+    {
+      "id": "chapter-0122",
+      "title": "Chương 122: Nối giáo cho giặc?",
+      "order": 122,
+      "path": "books/qidian-1050046338/chapters/chapter-0122.html"
+    },
+    {
+      "id": "chapter-0123",
+      "title": "Chương 123: Du Thu",
+      "order": 123,
+      "path": "books/qidian-1050046338/chapters/chapter-0123.html"
+    },
+    {
+      "id": "chapter-0124",
+      "title": "Chương 124: Cái gọi là công đức",
+      "order": 124,
+      "path": "books/qidian-1050046338/chapters/chapter-0124.html"
     }
   ],
   "volumes": []
