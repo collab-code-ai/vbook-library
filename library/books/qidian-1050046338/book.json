@@ -13,7 +13,7 @@
     "Tu tiên",
     "Chuyển sinh"
   ],
-  "updatedAt": "2026-12-05T15:27:04.736+07:00",
+  "updatedAt": "2026-12-05T23:25:00+07:00",
   "language": "vi",
   "chapters": [
     {
@@ -759,6 +759,60 @@
       "title": "Chương 124: Cái gọi là công đức",
       "order": 124,
       "path": "books/qidian-1050046338/chapters/chapter-0124.html"
+    },
+    {
+      "id": "chapter-0125",
+      "title": "Chương 125: Cái gì là Phật?",
+      "order": 125,
+      "path": "books/qidian-1050046338/chapters/chapter-0125.html"
+    },
+    {
+      "id": "chapter-0126",
+      "title": "Chương 126: Tiểu ni cô thuê người",
+      "order": 126,
+      "path": "books/qidian-1050046338/chapters/chapter-0126.html"
+    },
+    {
+      "id": "chapter-0127",
+      "title": "Chương 127: Tắm uyên ương từ xa",
+      "order": 127,
+      "path": "books/qidian-1050046338/chapters/chapter-0127.html"
+    },
+    {
+      "id": "chapter-0128",
+      "title": "Chương 128: Muốn yêu bao nhiêu người thì cứ yêu",
+      "order": 128,
+      "path": "books/qidian-1050046338/chapters/chapter-0128.html"
+    },
+    {
+      "id": "chapter-0129",
+      "title": "Chương 129: Thế nào là đội ngũ toàn nữ?",
+      "order": 129,
+      "path": "books/qidian-1050046338/chapters/chapter-0129.html"
+    },
+    {
+      "id": "chapter-0130",
+      "title": "Chương 130: Huyết sắc",
+      "order": 130,
+      "path": "books/qidian-1050046338/chapters/chapter-0130.html"
+    },
+    {
+      "id": "chapter-0131",
+      "title": "Chương 131: Yêu!",
+      "order": 131,
+      "path": "books/qidian-1050046338/chapters/chapter-0131.html"
+    },
+    {
+      "id": "chapter-0132",
+      "title": "Chương 132: Nàng là ai",
+      "order": 132,
+      "path": "books/qidian-1050046338/chapters/chapter-0132.html"
+    },
+    {
+      "id": "chapter-0133",
+      "title": "Chương 133: Hòa thượng muốn làm phản với ni cô",
+      "order": 133,
+      "path": "books/qidian-1050046338/chapters/chapter-0133.html"
     }
   ],
   "volumes": []
