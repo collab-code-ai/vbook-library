@@ -13,7 +13,7 @@
     "Tu tiên",
     "Chuyển sinh"
   ],
-  "updatedAt": "2026-12-05T14:47:16.443+07:00",
+  "updatedAt": "2026-12-05T15:27:04.736+07:00",
   "language": "vi",
   "chapters": [
     {
@@ -555,6 +555,186 @@
       "title": "Chương 90: Hai chúng ta đâu phải tán tu",
       "order": 90,
       "path": "books/qidian-1050046338/chapters/chapter-0090.html"
+    },
+    {
+      "id": "chapter-0091",
+      "title": "Chương 91: Tung hoành",
+      "order": 91,
+      "path": "books/qidian-1050046338/chapters/chapter-0091.html"
+    },
+    {
+      "id": "chapter-0092",
+      "title": "Chương 92: Đoạt châu",
+      "order": 92,
+      "path": "books/qidian-1050046338/chapters/chapter-0092.html"
+    },
+    {
+      "id": "chapter-0093",
+      "title": "Chương 93: Đây mới là chữa thương",
+      "order": 93,
+      "path": "books/qidian-1050046338/chapters/chapter-0093.html"
+    },
+    {
+      "id": "chapter-0094",
+      "title": "Chương 94: Trả mèo cho ta",
+      "order": 94,
+      "path": "books/qidian-1050046338/chapters/chapter-0094.html"
+    },
+    {
+      "id": "chapter-0095",
+      "title": "Chương 95: Bạn đồng hành",
+      "order": 95,
+      "path": "books/qidian-1050046338/chapters/chapter-0095.html"
+    },
+    {
+      "id": "chapter-0096",
+      "title": "Chương 96: Minh Uyên năm xưa",
+      "order": 96,
+      "path": "books/qidian-1050046338/chapters/chapter-0096.html"
+    },
+    {
+      "id": "chapter-0097",
+      "title": "Chương 97: Lần này thật sự thành mèo chung rồi",
+      "order": 97,
+      "path": "books/qidian-1050046338/chapters/chapter-0097.html"
+    },
+    {
+      "id": "chapter-0098",
+      "title": "Chương 98: Bộ Phong Tróc Ảnh",
+      "order": 98,
+      "path": "books/qidian-1050046338/chapters/chapter-0098.html"
+    },
+    {
+      "id": "chapter-0099",
+      "title": "Chương 99: Tuyệt sắc và thiên kiêu",
+      "order": 99,
+      "path": "books/qidian-1050046338/chapters/chapter-0099.html"
+    },
+    {
+      "id": "chapter-0100",
+      "title": "Chương 100: Nàng lần đầu hoài nghi",
+      "order": 100,
+      "path": "books/qidian-1050046338/chapters/chapter-0100.html"
+    },
+    {
+      "id": "chapter-0101",
+      "title": "Chương 101: Hắn trêu ghẹo",
+      "order": 101,
+      "path": "books/qidian-1050046338/chapters/chapter-0101.html"
+    },
+    {
+      "id": "chapter-0102",
+      "title": "Chương 102: Ngươi thích nàng",
+      "order": 102,
+      "path": "books/qidian-1050046338/chapters/chapter-0102.html"
+    },
+    {
+      "id": "chapter-0103",
+      "title": "Chương 103: Phong vân lôi đài",
+      "order": 103,
+      "path": "books/qidian-1050046338/chapters/chapter-0103.html"
+    },
+    {
+      "id": "chapter-0104",
+      "title": "Chương 104: Bằng Hư Các chẳng qua cũng chỉ có thế",
+      "order": 104,
+      "path": "books/qidian-1050046338/chapters/chapter-0104.html"
+    },
+    {
+      "id": "chapter-0105",
+      "title": "Chương 105: Con sâu nào dám lên tiếng?",
+      "order": 105,
+      "path": "books/qidian-1050046338/chapters/chapter-0105.html"
+    },
+    {
+      "id": "chapter-0106",
+      "title": "Chương 106: Cửu tông hội Thiên Diễn",
+      "order": 106,
+      "path": "books/qidian-1050046338/chapters/chapter-0106.html"
+    },
+    {
+      "id": "chapter-0107",
+      "title": "Chương 107: Thế nào mới gọi là hồi máu đỉnh cấp?",
+      "order": 107,
+      "path": "books/qidian-1050046338/chapters/chapter-0107.html"
+    },
+    {
+      "id": "chapter-0108",
+      "title": "Chương 108: Sự phấn đấu của họ",
+      "order": 108,
+      "path": "books/qidian-1050046338/chapters/chapter-0108.html"
+    },
+    {
+      "id": "chapter-0109",
+      "title": "Chương 109: Khác biệt giữa yêu qua mạng và bạn qua mạng",
+      "order": 109,
+      "path": "books/qidian-1050046338/chapters/chapter-0109.html"
+    },
+    {
+      "id": "chapter-0110",
+      "title": "Chương 110: Phong vân",
+      "order": 110,
+      "path": "books/qidian-1050046338/chapters/chapter-0110.html"
+    },
+    {
+      "id": "chapter-0111",
+      "title": "Chương 111: Cáo từ",
+      "order": 111,
+      "path": "books/qidian-1050046338/chapters/chapter-0111.html"
+    },
+    {
+      "id": "chapter-0112",
+      "title": "Chương 112: Cho ngươi cơ hội mà ngươi không biết nắm lấy",
+      "order": 112,
+      "path": "books/qidian-1050046338/chapters/chapter-0112.html"
+    },
+    {
+      "id": "chapter-0113",
+      "title": "Chương 113: Giáo chủ lão nhân gia",
+      "order": 113,
+      "path": "books/qidian-1050046338/chapters/chapter-0113.html"
+    },
+    {
+      "id": "chapter-0114",
+      "title": "Chương 114: Vòi tiền như gõ mõ",
+      "order": 114,
+      "path": "books/qidian-1050046338/chapters/chapter-0114.html"
+    },
+    {
+      "id": "chapter-0115",
+      "title": "Chương 115: Dạo phố",
+      "order": 115,
+      "path": "books/qidian-1050046338/chapters/chapter-0115.html"
+    },
+    {
+      "id": "chapter-0116",
+      "title": "Chương 116: Đây mới là Bảng Tuyệt Sắc",
+      "order": 116,
+      "path": "books/qidian-1050046338/chapters/chapter-0116.html"
+    },
+    {
+      "id": "chapter-0117",
+      "title": "Chương 117: Một chuyến thăm dò Mai Sơn",
+      "order": 117,
+      "path": "books/qidian-1050046338/chapters/chapter-0117.html"
+    },
+    {
+      "id": "chapter-0118",
+      "title": "Chương 118: Ước hẹn Hóa Thần",
+      "order": 118,
+      "path": "books/qidian-1050046338/chapters/chapter-0118.html"
+    },
+    {
+      "id": "chapter-0119",
+      "title": "Chương 119: Có người đang đợi ta",
+      "order": 119,
+      "path": "books/qidian-1050046338/chapters/chapter-0119.html"
+    },
+    {
+      "id": "chapter-0120",
+      "title": "Chương 120: Ta đứng đầu bảng rồi sao?",
+      "order": 120,
+      "path": "books/qidian-1050046338/chapters/chapter-0120.html"
     },
     {
       "id": "chapter-0121",
