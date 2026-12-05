@@ -11,7 +11,7 @@
     "Đồng nhân tiểu thuyết",
     "Anh mỹ diễn sinh"
   ],
-  "updatedAt": "2026-12-05T00:12:00+07:00",
+  "updatedAt": "2026-12-05T14:50:19.889Z",
   "language": "vi",
   "chapters": [
     {
@@ -247,6 +247,660 @@
       "title": "Chương 39: Sao lại có chuyện của hắn?",
       "order": 39,
       "path": "books/ciweimao-100504689/chapters/chapter-0039.html"
+    },
+    {
+      "id": "chapter-0040",
+      "title": "Chương 40: Bà Hudson có đột quỵ cũng chẳng nói ra lời ấy",
+      "order": 40,
+      "path": "books/ciweimao-100504689/chapters/chapter-0040.html"
+    },
+    {
+      "id": "chapter-0041",
+      "title": "Chương 41: Sự cứu rỗi của nicotine",
+      "order": 41,
+      "path": "books/ciweimao-100504689/chapters/chapter-0041.html"
+    },
+    {
+      "id": "chapter-0042",
+      "title": "Chương 42: Đằng nào cũng đã đến rồi",
+      "order": 42,
+      "path": "books/ciweimao-100504689/chapters/chapter-0042.html"
+    },
+    {
+      "id": "chapter-0043",
+      "title": "Chương 43: Hãy chờ đợi và hy vọng",
+      "order": 43,
+      "path": "books/ciweimao-100504689/chapters/chapter-0043.html"
+    },
+    {
+      "id": "chapter-0044",
+      "title": "Chương 44: Không có mua bán, không có sát hại",
+      "order": 44,
+      "path": "books/ciweimao-100504689/chapters/chapter-0044.html"
+    },
+    {
+      "id": "chapter-0045",
+      "title": "Chương 45: Sức mạnh của độc giả thật to lớn",
+      "order": 45,
+      "path": "books/ciweimao-100504689/chapters/chapter-0045.html"
+    },
+    {
+      "id": "chapter-0046",
+      "title": "Chương 46: Molly!",
+      "order": 46,
+      "path": "books/ciweimao-100504689/chapters/chapter-0046.html"
+    },
+    {
+      "id": "chapter-0047",
+      "title": "Chương 47: Đừng lặng lẽ bước vào đêm ấy",
+      "order": 47,
+      "path": "books/ciweimao-100504689/chapters/chapter-0047.html"
+    },
+    {
+      "id": "chapter-0048",
+      "title": "Chương 48: Bưu kiện của Roman Dantès",
+      "order": 48,
+      "path": "books/ciweimao-100504689/chapters/chapter-0048.html"
+    },
+    {
+      "id": "chapter-0049",
+      "title": "Chương 49: Một câu chuyện chờ được lật đổ",
+      "order": 49,
+      "path": "books/ciweimao-100504689/chapters/chapter-0049.html"
+    },
+    {
+      "id": "chapter-0050",
+      "title": "Chương 50: Ngài từng nghe nói đến Sổ Ghi Thù chưa?",
+      "order": 50,
+      "path": "books/ciweimao-100504689/chapters/chapter-0050.html"
+    },
+    {
+      "id": "chapter-0051",
+      "title": "Chương 51: Cao thủ giả vờ hồ đồ",
+      "order": 51,
+      "path": "books/ciweimao-100504689/chapters/chapter-0051.html"
+    },
+    {
+      "id": "chapter-0052",
+      "title": "Chương 52: Tin tưởng không cần lý do",
+      "order": 52,
+      "path": "books/ciweimao-100504689/chapters/chapter-0052.html"
+    },
+    {
+      "id": "chapter-0053",
+      "title": "Chương 53: Ý nghĩa của chiếc kẹp hoa lá phong đỏ là...",
+      "order": 53,
+      "path": "books/ciweimao-100504689/chapters/chapter-0053.html"
+    },
+    {
+      "id": "chapter-0054",
+      "title": "Chương 54: Tha lỗi cho ta, đây là lần cuối cùng",
+      "order": 54,
+      "path": "books/ciweimao-100504689/chapters/chapter-0054.html"
+    },
+    {
+      "id": "chapter-0055",
+      "title": "Chương 55: Ám sát tiểu thuyết gia",
+      "order": 55,
+      "path": "books/ciweimao-100504689/chapters/chapter-0055.html"
+    },
+    {
+      "id": "chapter-0056",
+      "title": "Chương 56: Mỗi ngày kể từ khi gặp tiểu thư Morstan đều là một ngày càng thêm may mắn",
+      "order": 56,
+      "path": "books/ciweimao-100504689/chapters/chapter-0056.html"
+    },
+    {
+      "id": "chapter-0057",
+      "title": "Chương 57: Bởi vì ngài là Charlotte, nên ngài là người mạnh nhất",
+      "order": 57,
+      "path": "books/ciweimao-100504689/chapters/chapter-0057.html"
+    },
+    {
+      "id": "chapter-0058",
+      "title": "Chương 58: Ta sẽ tổ chức lễ giải nghệ cho ngươi",
+      "order": 58,
+      "path": "books/ciweimao-100504689/chapters/chapter-0058.html"
+    },
+    {
+      "id": "chapter-0059",
+      "title": "Chương 59: Hãy làm điều cậu cho là đúng",
+      "order": 59,
+      "path": "books/ciweimao-100504689/chapters/chapter-0059.html"
+    },
+    {
+      "id": "chapter-0060",
+      "title": "Chương 60: Khẩu súng của Chekhov",
+      "order": 60,
+      "path": "books/ciweimao-100504689/chapters/chapter-0060.html"
+    },
+    {
+      "id": "chapter-0061",
+      "title": "Chương 61: Charlotte, ta nhũn chân rồi",
+      "order": 61,
+      "path": "books/ciweimao-100504689/chapters/chapter-0061.html"
+    },
+    {
+      "id": "chapter-0062",
+      "title": "Chương 62: Nàng muốn là ngươi cho sao?",
+      "order": 62,
+      "path": "books/ciweimao-100504689/chapters/chapter-0062.html"
+    },
+    {
+      "id": "chapter-0063",
+      "title": "Chương 63: The Other Side of Paradise",
+      "order": 63,
+      "path": "books/ciweimao-100504689/chapters/chapter-0063.html"
+    },
+    {
+      "id": "chapter-0064",
+      "title": "Chương 64: Tất cả đều là cái cớ",
+      "order": 64,
+      "path": "books/ciweimao-100504689/chapters/chapter-0064.html"
+    },
+    {
+      "id": "chapter-0065",
+      "title": "Chương 65: Đạn không giết được Roland",
+      "order": 65,
+      "path": "books/ciweimao-100504689/chapters/chapter-0065.html"
+    },
+    {
+      "id": "chapter-0066",
+      "title": "Chương 66: Cho nên, Charlotte đã thắng",
+      "order": 66,
+      "path": "books/ciweimao-100504689/chapters/chapter-0066.html"
+    },
+    {
+      "id": "chapter-0067",
+      "title": "Chương 67: Mọi người cùng ăn cá chiên và khoai tây chiên",
+      "order": 67,
+      "path": "books/ciweimao-100504689/chapters/chapter-0067.html"
+    },
+    {
+      "id": "chapter-0068",
+      "title": "Chương 68: Vậy thì tập thơ đi",
+      "order": 68,
+      "path": "books/ciweimao-100504689/chapters/chapter-0068.html"
+    },
+    {
+      "id": "chapter-0069",
+      "title": "Chương 69: Ta hận kẻ có tiền",
+      "order": 69,
+      "path": "books/ciweimao-100504689/chapters/chapter-0069.html"
+    },
+    {
+      "id": "chapter-0070",
+      "title": "Chương 70: Irene Adler",
+      "order": 70,
+      "path": "books/ciweimao-100504689/chapters/chapter-0070.html"
+    },
+    {
+      "id": "chapter-0071",
+      "title": "Chương 71: Diễn viên tài năng bẩm sinh",
+      "order": 71,
+      "path": "books/ciweimao-100504689/chapters/chapter-0071.html"
+    },
+    {
+      "id": "chapter-0072",
+      "title": "Chương 72: Vụ bê bối xứ Bohemia",
+      "order": 72,
+      "path": "books/ciweimao-100504689/chapters/chapter-0072.html"
+    },
+    {
+      "id": "chapter-0073",
+      "title": "Chương 73: Tùy tiện phơi bày vết thương lòng với người khác khi chưa được cho phép là rất thất lễ",
+      "order": 73,
+      "path": "books/ciweimao-100504689/chapters/chapter-0073.html"
+    },
+    {
+      "id": "chapter-0074",
+      "title": "Chương 74: Người hướng ngoại tuyệt đối, sự cởi mở sinh ra từ đó",
+      "order": 74,
+      "path": "books/ciweimao-100504689/chapters/chapter-0074.html"
+    },
+    {
+      "id": "chapter-0075",
+      "title": "Chương 75: Bạn học với nhau chẳng phải nên là một đại gia đình ấm áp sao?",
+      "order": 75,
+      "path": "books/ciweimao-100504689/chapters/chapter-0075.html"
+    },
+    {
+      "id": "chapter-0076",
+      "title": "Chương 76: Làm bạn với ta nhé",
+      "order": 76,
+      "path": "books/ciweimao-100504689/chapters/chapter-0076.html"
+    },
+    {
+      "id": "chapter-0077",
+      "title": "Chương 77: Thiên phú là ranh giới tàn khốc nhất",
+      "order": 77,
+      "path": "books/ciweimao-100504689/chapters/chapter-0077.html"
+    },
+    {
+      "id": "chapter-0078",
+      "title": "Chương 78: Đeo mặt nạ lâu rồi, nó sẽ thật sự trở thành khuôn mặt của ngươi",
+      "order": 78,
+      "path": "books/ciweimao-100504689/chapters/chapter-0078.html"
+    },
+    {
+      "id": "chapter-0079",
+      "title": "Chương 79: Nếu một vở kịch được diễn suốt cả đời thì sao?",
+      "order": 79,
+      "path": "books/ciweimao-100504689/chapters/chapter-0079.html"
+    },
+    {
+      "id": "chapter-0080",
+      "title": "Chương 80: Ngươi thế này rất dễ bị tập kích đấy",
+      "order": 80,
+      "path": "books/ciweimao-100504689/chapters/chapter-0080.html"
+    },
+    {
+      "id": "chapter-0081",
+      "title": "Chương 81: Viên đá mắt mèo chỉ thuộc về ta",
+      "order": 81,
+      "path": "books/ciweimao-100504689/chapters/chapter-0081.html"
+    },
+    {
+      "id": "chapter-0082",
+      "title": "Chương 82: Tâm ta, hành vi của ta trong sáng tựa gương",
+      "order": 82,
+      "path": "books/ciweimao-100504689/chapters/chapter-0082.html"
+    },
+    {
+      "id": "chapter-0083",
+      "title": "Chương 83: Chỉ trẻ con mới phải lựa chọn",
+      "order": 83,
+      "path": "books/ciweimao-100504689/chapters/chapter-0083.html"
+    },
+    {
+      "id": "chapter-0084",
+      "title": "Chương 84: Viết mà không đăng, lòng dạ hẹp hòi",
+      "order": 84,
+      "path": "books/ciweimao-100504689/chapters/chapter-0084.html"
+    },
+    {
+      "id": "chapter-0085",
+      "title": "Chương 85: Cái ác thuần túy và cái ác cần thiết",
+      "order": 85,
+      "path": "books/ciweimao-100504689/chapters/chapter-0085.html"
+    },
+    {
+      "id": "chapter-0086",
+      "title": "Chương 86: Chiến khu không tồn tại",
+      "order": 86,
+      "path": "books/ciweimao-100504689/chapters/chapter-0086.html"
+    },
+    {
+      "id": "chapter-0087",
+      "title": "Chương 87: Một quái tặc có tính cách kỳ quặc? (3k, đầu tháng xin nguyệt phiếu)",
+      "order": 87,
+      "path": "books/ciweimao-100504689/chapters/chapter-0087.html"
+    },
+    {
+      "id": "chapter-0088",
+      "title": "Chương 88: Lestrade: Chúng ta là bạn chí cốt mà! (4k)",
+      "order": 88,
+      "path": "books/ciweimao-100504689/chapters/chapter-0088.html"
+    },
+    {
+      "id": "chapter-0089",
+      "title": "Chương 89: Câu chuyện của ta, vốn nên do ngươi viết",
+      "order": 89,
+      "path": "books/ciweimao-100504689/chapters/chapter-0089.html"
+    },
+    {
+      "id": "chapter-0090",
+      "title": "Chương 90: Dù nói thế nào, ưu thế vẫn thuộc về ta!",
+      "order": 90,
+      "path": "books/ciweimao-100504689/chapters/chapter-0090.html"
+    },
+    {
+      "id": "chapter-0091",
+      "title": "Chương 91: Roland: Dễ dàng nhịn cười (3K)",
+      "order": 91,
+      "path": "books/ciweimao-100504689/chapters/chapter-0091.html"
+    },
+    {
+      "id": "chapter-0092",
+      "title": "Chương 92: Kẻ trộm đến cũng phải để lại hai trăm rồi mới đi",
+      "order": 92,
+      "path": "books/ciweimao-100504689/chapters/chapter-0092.html"
+    },
+    {
+      "id": "chapter-0093",
+      "title": "Chương 93: Say My Name (3k)",
+      "order": 93,
+      "path": "books/ciweimao-100504689/chapters/chapter-0093.html"
+    },
+    {
+      "id": "chapter-0094",
+      "title": "Chương 94: Lupin đời thứ ba (4k)",
+      "order": 94,
+      "path": "books/ciweimao-100504689/chapters/chapter-0094.html"
+    },
+    {
+      "id": "chapter-0095",
+      "title": "Chương 95: Qua được cửa ải của ta rồi hãy bàn chuyện tương lai",
+      "order": 95,
+      "path": "books/ciweimao-100504689/chapters/chapter-0095.html"
+    },
+    {
+      "id": "chapter-0096",
+      "title": "Chương 96: Trái tim châu Phi (3k)",
+      "order": 96,
+      "path": "books/ciweimao-100504689/chapters/chapter-0096.html"
+    },
+    {
+      "id": "chapter-0097",
+      "title": "Chương 97: Giáo sư Moriarty ở nhà (4k)",
+      "order": 97,
+      "path": "books/ciweimao-100504689/chapters/chapter-0097.html"
+    },
+    {
+      "id": "chapter-0098",
+      "title": "Chương 98: Beneath the Mask",
+      "order": 98,
+      "path": "books/ciweimao-100504689/chapters/chapter-0098.html"
+    },
+    {
+      "id": "chapter-0099",
+      "title": "Chương 99: Life Will Change (6k4)",
+      "order": 99,
+      "path": "books/ciweimao-100504689/chapters/chapter-0099.html"
+    },
+    {
+      "id": "chapter-0100",
+      "title": "Chương 100: Last Surprise (5k)",
+      "order": 100,
+      "path": "books/ciweimao-100504689/chapters/chapter-0100.html"
+    },
+    {
+      "id": "chapter-0101",
+      "title": "Chương 101: Trái tim châu Phi chỉ thuộc về Charlotte",
+      "order": 101,
+      "path": "books/ciweimao-100504689/chapters/chapter-0101.html"
+    },
+    {
+      "id": "chapter-0102",
+      "title": "Chương 102: Người gặp chuyện vui, tinh thần sảng khoái",
+      "order": 102,
+      "path": "books/ciweimao-100504689/chapters/chapter-0102.html"
+    },
+    {
+      "id": "chapter-0103",
+      "title": "Chương 103: Chiến sĩ FX Đại học London",
+      "order": 103,
+      "path": "books/ciweimao-100504689/chapters/chapter-0103.html"
+    },
+    {
+      "id": "chapter-0104",
+      "title": "Chương 104: Bản miêu rõ ràng chưa từng làm chuyện xấu nào, meo!",
+      "order": 104,
+      "path": "books/ciweimao-100504689/chapters/chapter-0104.html"
+    },
+    {
+      "id": "chapter-0105",
+      "title": "Chương 105: Nữ thần dị văn lục (Persona)",
+      "order": 105,
+      "path": "books/ciweimao-100504689/chapters/chapter-0105.html"
+    },
+    {
+      "id": "chapter-0106",
+      "title": "Chương 106: Thiếu nữ trắng và mèo đen",
+      "order": 106,
+      "path": "books/ciweimao-100504689/chapters/chapter-0106.html"
+    },
+    {
+      "id": "chapter-0107",
+      "title": "Chương 107: Sau này đừng hòng đòi đồ của ta nữa",
+      "order": 107,
+      "path": "books/ciweimao-100504689/chapters/chapter-0107.html"
+    },
+    {
+      "id": "chapter-0108",
+      "title": "Chương 108: Lupin đời thứ ba muốn trở nên đặc biệt",
+      "order": 108,
+      "path": "books/ciweimao-100504689/chapters/chapter-0108.html"
+    },
+    {
+      "id": "chapter-0109",
+      "title": "Chương 109: Mẹ ta đến rồi",
+      "order": 109,
+      "path": "books/ciweimao-100504689/chapters/chapter-0109.html"
+    },
+    {
+      "id": "chapter-0110",
+      "title": "Chương 110: Edgar Allan Poe",
+      "order": 110,
+      "path": "books/ciweimao-100504689/chapters/chapter-0110.html"
+    },
+    {
+      "id": "chapter-0111",
+      "title": "Chương 111: Im lặng là sự khinh miệt lớn nhất",
+      "order": 111,
+      "path": "books/ciweimao-100504689/chapters/chapter-0111.html"
+    },
+    {
+      "id": "chapter-0112",
+      "title": "Chương 112: Zarathustra đã nói như thế",
+      "order": 112,
+      "path": "books/ciweimao-100504689/chapters/chapter-0112.html"
+    },
+    {
+      "id": "chapter-0113",
+      "title": "Chương 113: Thám tử lừng danh Roland",
+      "order": 113,
+      "path": "books/ciweimao-100504689/chapters/chapter-0113.html"
+    },
+    {
+      "id": "chapter-0114",
+      "title": "Chương 114: Biết lễ mới thành người",
+      "order": 114,
+      "path": "books/ciweimao-100504689/chapters/chapter-0114.html"
+    },
+    {
+      "id": "chapter-0115",
+      "title": "Chương 115: Siêu nhân cũng biết đổ máu?",
+      "order": 115,
+      "path": "books/ciweimao-100504689/chapters/chapter-0115.html"
+    },
+    {
+      "id": "chapter-0116",
+      "title": "Chương 116: Có người bật hack nhìn xuyên tường thì chơi kiểu gì?",
+      "order": 116,
+      "path": "books/ciweimao-100504689/chapters/chapter-0116.html"
+    },
+    {
+      "id": "chapter-0117",
+      "title": "Chương 117: Các ngươi, đám nhà văn, có phải mắc bệnh gì không?",
+      "order": 117,
+      "path": "books/ciweimao-100504689/chapters/chapter-0117.html"
+    },
+    {
+      "id": "chapter-0118",
+      "title": "Chương 118: Mary, đừng dò xét nữa",
+      "order": 118,
+      "path": "books/ciweimao-100504689/chapters/chapter-0118.html"
+    },
+    {
+      "id": "chapter-0119",
+      "title": "Chương 119: Ta hình như ngẩn người rồi",
+      "order": 119,
+      "path": "books/ciweimao-100504689/chapters/chapter-0119.html"
+    },
+    {
+      "id": "chapter-0120",
+      "title": "Chương 120: Bởi vì học tỷ là nhân vật chính của câu chuyện mà",
+      "order": 120,
+      "path": "books/ciweimao-100504689/chapters/chapter-0120.html"
+    },
+    {
+      "id": "chapter-0121",
+      "title": "Chương 121: Roland là kẻ ngoài nghề",
+      "order": 121,
+      "path": "books/ciweimao-100504689/chapters/chapter-0121.html"
+    },
+    {
+      "id": "chapter-0122",
+      "title": "Chương 122: Một con vật mang tên Allan Poe",
+      "order": 122,
+      "path": "books/ciweimao-100504689/chapters/chapter-0122.html"
+    },
+    {
+      "id": "chapter-0123",
+      "title": "Chương 123: Thánh Đấu Sĩ không thể bị đánh bại bởi cùng một chiêu",
+      "order": 123,
+      "path": "books/ciweimao-100504689/chapters/chapter-0123.html"
+    },
+    {
+      "id": "chapter-0124",
+      "title": "Chương 124: Gặp câu hỏi khó trả lời, lại im lặng rồi",
+      "order": 124,
+      "path": "books/ciweimao-100504689/chapters/chapter-0124.html"
+    },
+    {
+      "id": "chapter-0125",
+      "title": "Chương 125: Saria, thứ này đang rung lắc!",
+      "order": 125,
+      "path": "books/ciweimao-100504689/chapters/chapter-0125.html"
+    },
+    {
+      "id": "chapter-0126",
+      "title": "Chương 126: Balalaika",
+      "order": 126,
+      "path": "books/ciweimao-100504689/chapters/chapter-0126.html"
+    },
+    {
+      "id": "chapter-0127",
+      "title": "Chương 127: Tích lũy lâu rồi thì nên giải tỏa một chút",
+      "order": 127,
+      "path": "books/ciweimao-100504689/chapters/chapter-0127.html"
+    },
+    {
+      "id": "chapter-0128",
+      "title": "Chương 128: Đây là lần đầu hai quái vật cùng đối đầu Jack",
+      "order": 128,
+      "path": "books/ciweimao-100504689/chapters/chapter-0128.html"
+    },
+    {
+      "id": "chapter-0129",
+      "title": "Chương 129: Mèo đen",
+      "order": 129,
+      "path": "books/ciweimao-100504689/chapters/chapter-0129.html"
+    },
+    {
+      "id": "chapter-0130",
+      "title": "Chương 130: Mạnh nhất lịch sử đối đầu với mạnh nhất thời hiện đại!",
+      "order": 130,
+      "path": "books/ciweimao-100504689/chapters/chapter-0130.html"
+    },
+    {
+      "id": "chapter-0131",
+      "title": "Chương 131: Là cảm giác rung động",
+      "order": 131,
+      "path": "books/ciweimao-100504689/chapters/chapter-0131.html"
+    },
+    {
+      "id": "chapter-0132",
+      "title": "Chương 132: Cái gì gọi là ta là đồng tác giả thứ hai của cuốn sách này?!",
+      "order": 132,
+      "path": "books/ciweimao-100504689/chapters/chapter-0132.html"
+    },
+    {
+      "id": "chapter-0133",
+      "title": "Chương 133: Đầu tiên là Roland, kẻ phạm tội kiêu ngạo",
+      "order": 133,
+      "path": "books/ciweimao-100504689/chapters/chapter-0133.html"
+    },
+    {
+      "id": "chapter-0134",
+      "title": "Chương 134: Mau mời Holmes đến",
+      "order": 134,
+      "path": "books/ciweimao-100504689/chapters/chapter-0134.html"
+    },
+    {
+      "id": "chapter-0135",
+      "title": "Chương 135: Ký ức phủ bụi",
+      "order": 135,
+      "path": "books/ciweimao-100504689/chapters/chapter-0135.html"
+    },
+    {
+      "id": "chapter-0136",
+      "title": "Chương 136: Tăng ca lúc nửa đêm có phụ cấp không?",
+      "order": 136,
+      "path": "books/ciweimao-100504689/chapters/chapter-0136.html"
+    },
+    {
+      "id": "chapter-0137",
+      "title": "Chương 137: Khi ngươi nhìn vào vực sâu, vực sâu cũng đang nhìn lại ngươi",
+      "order": 137,
+      "path": "books/ciweimao-100504689/chapters/chapter-0137.html"
+    },
+    {
+      "id": "chapter-0138",
+      "title": "Chương 138: Việc đã xảy ra, ắt sẽ còn tái diễn",
+      "order": 138,
+      "path": "books/ciweimao-100504689/chapters/chapter-0138.html"
+    },
+    {
+      "id": "chapter-0139",
+      "title": "Chương 139: Lostbelt tuyệt vọng không có truyện cổ tích",
+      "order": 139,
+      "path": "books/ciweimao-100504689/chapters/chapter-0139.html"
+    },
+    {
+      "id": "chapter-0140",
+      "title": "Chương 140: Chẳng phải phát dao dịp Giáng sinh là đồng thuận chung sao?",
+      "order": 140,
+      "path": "books/ciweimao-100504689/chapters/chapter-0140.html"
+    },
+    {
+      "id": "chapter-0141",
+      "title": "Chương 141: Quan tâm ông lão Roland sống cô quạnh",
+      "order": 141,
+      "path": "books/ciweimao-100504689/chapters/chapter-0141.html"
+    },
+    {
+      "id": "chapter-0142",
+      "title": "Chương 142: Cố gắng trở nên tốt hơn",
+      "order": 142,
+      "path": "books/ciweimao-100504689/chapters/chapter-0142.html"
+    },
+    {
+      "id": "chapter-0143",
+      "title": "Chương 143: Cảm ơn cậu đã bằng lòng trở thành trợ thủ của tôi",
+      "order": 143,
+      "path": "books/ciweimao-100504689/chapters/chapter-0143.html"
+    },
+    {
+      "id": "chapter-0144",
+      "title": "Chương 144: Giáng sinh vui vẻ",
+      "order": 144,
+      "path": "books/ciweimao-100504689/chapters/chapter-0144.html"
+    },
+    {
+      "id": "chapter-0145",
+      "title": "Chương 145: Roland: Hô hô, thế này cũng có lương à?",
+      "order": 145,
+      "path": "books/ciweimao-100504689/chapters/chapter-0145.html"
+    },
+    {
+      "id": "chapter-0146",
+      "title": "Chương 146: Đặc quyền dành cho khán giả đặc biệt",
+      "order": 146,
+      "path": "books/ciweimao-100504689/chapters/chapter-0146.html"
+    },
+    {
+      "id": "chapter-0147",
+      "title": "Chương 147: Đều là lỗi của giáo sư Moriarty",
+      "order": 147,
+      "path": "books/ciweimao-100504689/chapters/chapter-0147.html"
+    },
+    {
+      "id": "chapter-0148",
+      "title": "Chương 148: Một bóng ma lảng vảng trên bầu trời London",
+      "order": 148,
+      "path": "books/ciweimao-100504689/chapters/chapter-0148.html"
     }
   ],
   "volumes": []
