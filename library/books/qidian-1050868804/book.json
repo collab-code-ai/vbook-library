@@ -14,7 +14,7 @@
     "Học đường",
     "Hài hước"
   ],
-  "updatedAt": "2026-12-05T22:31:00+07:00",
+  "updatedAt": "2026-12-06",
   "language": "vi",
   "chapters": [
     {
@@ -61,7 +61,7 @@
     },
     {
       "id": "chapter-0008",
-      "title": "Chương 8: Lớp trưởng và bạn cùng bàn bị Gia Hào làm choáng",
+      "title": "Chương 8: Lớp trưởng và bạn cùng bàn choáng váng vì tên trung nhị",
       "order": 8,
       "path": "books/qidian-1050868804/chapters/chapter-0008.html"
     },
@@ -133,7 +133,7 @@
     },
     {
       "id": "chapter-0020",
-      "title": "Chương 20: Hôn lưỡi",
+      "title": "Chương 20: Nụ hôn kiểu Pháp",
       "order": 20,
       "path": "books/qidian-1050868804/chapters/chapter-0020.html"
     },
@@ -157,7 +157,7 @@
     },
     {
       "id": "chapter-0024",
-      "title": "Chương 24: Đánh giá Gia Hào bằng thành tích",
+      "title": "Chương 24: Đánh giá dân trung nhị qua thành tích",
       "order": 24,
       "path": "books/qidian-1050868804/chapters/chapter-0024.html"
     },
@@ -187,7 +187,7 @@
     },
     {
       "id": "chapter-0029",
-      "title": "Chương 29: Vì sao đều thích Gia Hào?",
+      "title": "Chương 29: Vì sao ai cũng thích tên trung nhị?",
       "order": 29,
       "path": "books/qidian-1050868804/chapters/chapter-0029.html"
     },

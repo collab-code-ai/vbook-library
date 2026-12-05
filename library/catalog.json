@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-05T23:25:00+07:00",
+  "updatedAt": "2026-12-06",
   "books": [
     {
       "id": "qidian-1050868804",
@@ -18,7 +18,7 @@
         "Học đường",
         "Hài hước"
       ],
-      "updatedAt": "2026-12-05T22:31:00+07:00",
+      "updatedAt": "2026-12-06",
       "latestChapter": "Chương 70: Nói nhiều thì sướng lắm sao?",
       "bookPath": "books/qidian-1050868804/book.json"
     },
