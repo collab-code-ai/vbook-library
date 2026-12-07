@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "test-dinh-dang",
+  "title": "Test Định Dạng",
+  "description": "Sách thử nghiệm khả năng hiển thị định dạng nội dung trong Vbook.",
+  "language": "vi",
+  "status": "unknown",
+  "edition": "normal",
+  "baseTitle": "Test Định Dạng",
+  "updatedAt": "2026-12-07T13:05:13+07:00",
+  "chapters": [
+    {
+      "id": "chapter-0001",
+      "title": "Chương 1: Test vbook load ảnh",
+      "order": 1,
+      "path": "books/test-dinh-dang/chapters/chapter-0001.html"
+    }
+  ],
+  "volumes": []
+}
