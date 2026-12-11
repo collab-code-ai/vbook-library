@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-11T21:08:03+07:00",
+  "updatedAt": "2026-12-11T21:59:00+07:00",
   "books": [
     {
       "id": "qidian-1050868804",
@@ -36,7 +36,7 @@
         "Tu tiên",
         "Chuyển sinh"
       ],
-      "updatedAt": "2026-12-05T23:25:00+07:00",
+      "updatedAt": "2026-12-11T21:59:00+07:00",
       "latestChapter": "Chương 133: Hòa thượng muốn làm phản với ni cô",
       "bookPath": "books/qidian-1050046338/book.json"
     },
