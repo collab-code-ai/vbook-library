@@ -13,7 +13,7 @@
     "Tu tiên",
     "Chuyển sinh"
   ],
-  "updatedAt": "2026-12-11T21:59:00+07:00",
+  "updatedAt": "2026-12-11T22:55:00+07:00",
   "language": "vi",
   "chapters": [
     {
@@ -48,7 +48,7 @@
     },
     {
       "id": "chapter-0006",
-      "title": "Chương 6: Nhóc hay khóc",
+      "title": "Chương 6: Nha đầu hay khóc",
       "order": 6,
       "path": "books/qidian-1050046338/chapters/chapter-0006.html"
     },
@@ -132,7 +132,7 @@
     },
     {
       "id": "chapter-0020",
-      "title": "Chương 20: Nhóc hay khóc vùng lên",
+      "title": "Chương 20: Tiểu nha đầu vùng lên",
       "order": 20,
       "path": "books/qidian-1050046338/chapters/chapter-0020.html"
     },
