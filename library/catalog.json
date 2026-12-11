@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-11T21:08:03+07:00",
   "books": [
     {
       "id": "qidian-1050868804",
@@ -197,6 +197,21 @@
       "updatedAt": "2026-12-07T13:05:13+07:00",
       "latestChapter": "Chương 1: Test vbook load ảnh",
       "bookPath": "books/test-dinh-dang/book.json"
+    },
+    {
+      "status": "unknown",
+      "genres": [
+        "Đô thị",
+        "Học đường",
+        "Hài hước"
+      ],
+      "id": "qidian-1045463939",
+      "title": "Tỷ tỷ, ta cũng muốn làm nữ bộc sao?",
+      "edition": "normal",
+      "baseTitle": "Tỷ tỷ, ta cũng muốn làm nữ bộc sao?",
+      "updatedAt": "2026-12-11T21:08:03+07:00",
+      "bookPath": "books/qidian-1045463939/book.json",
+      "latestChapter": "Chương 156: Vậy... hiện giờ có người mình thích không?"
     }
   ]
 }

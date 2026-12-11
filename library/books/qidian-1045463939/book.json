@@ -1,0 +1,949 @@
+{
+  "schemaVersion": 1,
+  "id": "qidian-1045463939",
+  "title": "Tỷ tỷ, ta cũng muốn làm nữ bộc sao?",
+  "status": "unknown",
+  "chapters": [
+    {
+      "id": "chapter-0001",
+      "title": "Chương 1: Thu tiền thuê nhà, rồi gặp kỳ tích y học",
+      "path": "books/qidian-1045463939/chapters/chapter-0001.html",
+      "order": 1
+    },
+    {
+      "id": "chapter-0002",
+      "title": "Chương 2: Không trả nổi tiền thuê nhà thì làm nữ bộc cho ta để trả nợ đi",
+      "path": "books/qidian-1045463939/chapters/chapter-0002.html",
+      "order": 2
+    },
+    {
+      "id": "chapter-0003",
+      "title": "Chương 3: Suốt ngày nghĩ đến nữ bộc thì có thể là người đứng đắn gì chứ!",
+      "path": "books/qidian-1045463939/chapters/chapter-0003.html",
+      "order": 3
+    },
+    {
+      "id": "chapter-0004",
+      "title": "Chương 4: Biệt thự á? Đến chó còn chẳng thèm ở!",
+      "path": "books/qidian-1045463939/chapters/chapter-0004.html",
+      "order": 4
+    },
+    {
+      "id": "chapter-0005",
+      "title": "Chương 5: Lâm Thính Vãn, Giang Du Bạch",
+      "path": "books/qidian-1045463939/chapters/chapter-0005.html",
+      "order": 5
+    },
+    {
+      "id": "chapter-0006",
+      "title": "Chương 6: Rốt cuộc ngươi muốn làm gì?",
+      "path": "books/qidian-1045463939/chapters/chapter-0006.html",
+      "order": 6
+    },
+    {
+      "id": "chapter-0007",
+      "title": "Chương 7: Cô “Lâm Thính Vãn” này, chẳng lẽ là...",
+      "path": "books/qidian-1045463939/chapters/chapter-0007.html",
+      "order": 7
+    },
+    {
+      "id": "chapter-0008",
+      "title": "Chương 8: Cô bạn cùng bàn này, ngươi cũng không muốn...",
+      "path": "books/qidian-1045463939/chapters/chapter-0008.html",
+      "order": 8
+    },
+    {
+      "id": "chapter-0009",
+      "title": "Chương 9: Thấy sắc đẹp liền nảy ý đồ",
+      "path": "books/qidian-1045463939/chapters/chapter-0009.html",
+      "order": 9
+    },
+    {
+      "id": "chapter-0010",
+      "title": "Chương 10: Lâm Kiến Hạ",
+      "path": "books/qidian-1045463939/chapters/chapter-0010.html",
+      "order": 10
+    },
+    {
+      "id": "chapter-0011",
+      "title": "Chương 11: Lâm Kiến Hạ rất cảnh giác",
+      "path": "books/qidian-1045463939/chapters/chapter-0011.html",
+      "order": 11
+    },
+    {
+      "id": "chapter-0012",
+      "title": "Chương 12: Chỉ mang về cho Vãn Vãn ăn thôi mà!",
+      "path": "books/qidian-1045463939/chapters/chapter-0012.html",
+      "order": 12
+    },
+    {
+      "id": "chapter-0013",
+      "title": "Chương 13: Hừ hừ, mọi thứ đều nằm trong lòng bàn tay!",
+      "path": "books/qidian-1045463939/chapters/chapter-0013.html",
+      "order": 13
+    },
+    {
+      "id": "chapter-0014",
+      "title": "Chương 14: Thứ Sáu đan xen giữa được cho ăn và bị trêu chọc",
+      "path": "books/qidian-1045463939/chapters/chapter-0014.html",
+      "order": 14
+    },
+    {
+      "id": "chapter-0015",
+      "title": "Chương 15: Thiếu nữ thu mình trong bóng tối",
+      "path": "books/qidian-1045463939/chapters/chapter-0015.html",
+      "order": 15
+    },
+    {
+      "id": "chapter-0016",
+      "title": "Chương 16: Giang Du Bạch, tên khốn nhà ngươi!",
+      "path": "books/qidian-1045463939/chapters/chapter-0016.html",
+      "order": 16
+    },
+    {
+      "id": "chapter-0017",
+      "title": "Chương 17: Hắn... không phải bị mình khóc đến mức bỏ đi rồi chứ? (Hai chương gộp một)",
+      "path": "books/qidian-1045463939/chapters/chapter-0017.html",
+      "order": 17
+    },
+    {
+      "id": "chapter-0018",
+      "title": "Chương 18: Ta chỉ đến thu tiền thuê nhà",
+      "path": "books/qidian-1045463939/chapters/chapter-0018.html",
+      "order": 18
+    },
+    {
+      "id": "chapter-0019",
+      "title": "Chương 19: Những lời hắn nói đều là lời của ta mà!",
+      "path": "books/qidian-1045463939/chapters/chapter-0019.html",
+      "order": 19
+    },
+    {
+      "id": "chapter-0020",
+      "title": "Chương 20: Nếu có thể lấy thân báo đáp thì tốt quá",
+      "path": "books/qidian-1045463939/chapters/chapter-0020.html",
+      "order": 20
+    },
+    {
+      "id": "chapter-0021",
+      "title": "Chương 21: Ngươi qua làm nữ bộc cho ta được không?",
+      "path": "books/qidian-1045463939/chapters/chapter-0021.html",
+      "order": 21
+    },
+    {
+      "id": "chapter-0022",
+      "title": "Chương 22: Cái gì mà thèm tài nấu nướng của ta, rõ ràng thứ thèm hơn là...",
+      "path": "books/qidian-1045463939/chapters/chapter-0022.html",
+      "order": 22
+    },
+    {
+      "id": "chapter-0023",
+      "title": "Chương 23: Ta đợi ngươi ở rừng cây nhỏ sau trường",
+      "path": "books/qidian-1045463939/chapters/chapter-0023.html",
+      "order": 23
+    },
+    {
+      "id": "chapter-0024",
+      "title": "Chương 24: Không phải hẹn đánh nhau thì là tỏ tình",
+      "path": "books/qidian-1045463939/chapters/chapter-0024.html",
+      "order": 24
+    },
+    {
+      "id": "chapter-0025",
+      "title": "Chương 25: Bí mật của Lâm Kiến Hạ",
+      "path": "books/qidian-1045463939/chapters/chapter-0025.html",
+      "order": 25
+    },
+    {
+      "id": "chapter-0026",
+      "title": "Chương 26: Lâm Thính Vãn sắp đến trường? (Cầu nguyệt phiếu, cầu theo dõi ~)",
+      "path": "books/qidian-1045463939/chapters/chapter-0026.html",
+      "order": 26
+    },
+    {
+      "id": "chapter-0027",
+      "title": "Chương 27: Sát nhân rồi! Sát nhân rồi!",
+      "path": "books/qidian-1045463939/chapters/chapter-0027.html",
+      "order": 27
+    },
+    {
+      "id": "chapter-0028",
+      "title": "Chương 28: Con vì một cô gái nhỏ mà đánh nhau với người ta sao? (Cầu theo dõi, cầu nguyệt phiếu ~)",
+      "path": "books/qidian-1045463939/chapters/chapter-0028.html",
+      "order": 28
+    },
+    {
+      "id": "chapter-0029",
+      "title": "Chương 29: Lén nhìn bạn cùng bàn ngủ trưa bị bắt quả tang thì phải làm sao? Đang chờ trả lời trực tuyến, gấp!",
+      "path": "books/qidian-1045463939/chapters/chapter-0029.html",
+      "order": 29
+    },
+    {
+      "id": "chapter-0030",
+      "title": "Chương 30: Chủ nhà họ Giang vĩ đại sắp tới căn nhà mới trung thành của mình",
+      "path": "books/qidian-1045463939/chapters/chapter-0030.html",
+      "order": 30
+    },
+    {
+      "id": "chapter-0031",
+      "title": "Chương 31: Hôm nay cặp sinh đôi nhà bên cũng rất đáng yêu",
+      "path": "books/qidian-1045463939/chapters/chapter-0031.html",
+      "order": 31
+    },
+    {
+      "id": "chapter-0032",
+      "title": "Chương 32: 「Chào ngươi, Giang Du Bạch!」",
+      "path": "books/qidian-1045463939/chapters/chapter-0032.html",
+      "order": 32
+    },
+    {
+      "id": "chapter-0033",
+      "title": "Chương 33: Chắc tên này cũng chẳng dám nảy ý đồ xấu gì",
+      "path": "books/qidian-1045463939/chapters/chapter-0033.html",
+      "order": 33
+    },
+    {
+      "id": "chapter-0034",
+      "title": "Chương 34: Giang! Du! Bạch!!!",
+      "path": "books/qidian-1045463939/chapters/chapter-0034.html",
+      "order": 34
+    },
+    {
+      "id": "chapter-0035",
+      "title": "Chương 35: Đã là nữ bộc thì đương nhiên phải mặc trang phục nữ bộc chứ",
+      "path": "books/qidian-1045463939/chapters/chapter-0035.html",
+      "order": 35
+    },
+    {
+      "id": "chapter-0036",
+      "title": "Chương 36: Ồ ~~ Là chọn quần áo cho bạn trai à?",
+      "path": "books/qidian-1045463939/chapters/chapter-0036.html",
+      "order": 36
+    },
+    {
+      "id": "chapter-0037",
+      "title": "Chương 37: Không phải muốn hôn nhau thì là muốn đánh nhau",
+      "path": "books/qidian-1045463939/chapters/chapter-0037.html",
+      "order": 37
+    },
+    {
+      "id": "chapter-0038",
+      "title": "Chương 38: Quan hệ chủ tớ thuần khiết (Cầu đọc tiếp)",
+      "path": "books/qidian-1045463939/chapters/chapter-0038.html",
+      "order": 38
+    },
+    {
+      "id": "chapter-0039",
+      "title": "Chương 39: Giang Du Bạch, rốt cuộc ngươi có được không vậy? (Cầu đọc tiếp)",
+      "path": "books/qidian-1045463939/chapters/chapter-0039.html",
+      "order": 39
+    },
+    {
+      "id": "chapter-0040",
+      "title": "Chương 40: Bước ngoặt của Lâm Thính Vãn (Cầu đọc tiếp)",
+      "path": "books/qidian-1045463939/chapters/chapter-0040.html",
+      "order": 40
+    },
+    {
+      "id": "chapter-0041",
+      "title": "Chương 41: Lâm Kiến Hạ, cô gái có thể làm mẹ ấy",
+      "path": "books/qidian-1045463939/chapters/chapter-0041.html",
+      "order": 41
+    },
+    {
+      "id": "chapter-0042",
+      "title": "Chương 42: Lời thỉnh cầu của Lâm Kiến Hạ",
+      "path": "books/qidian-1045463939/chapters/chapter-0042.html",
+      "order": 42
+    },
+    {
+      "id": "chapter-0043",
+      "title": "Chương 43: Ngươi là người tốt (Canh ba ~ Cầu đọc tiếp)",
+      "path": "books/qidian-1045463939/chapters/chapter-0043.html",
+      "order": 43
+    },
+    {
+      "id": "chapter-0044",
+      "title": "Chương 44: Là chính ngươi yêu cầu, không tính là ta bắt nạt em gái ngươi đâu nhỉ?",
+      "path": "books/qidian-1045463939/chapters/chapter-0044.html",
+      "order": 44
+    },
+    {
+      "id": "chapter-0045",
+      "title": "Chương 45: Cô em gái vui vẻ và người chị nghe lén",
+      "path": "books/qidian-1045463939/chapters/chapter-0045.html",
+      "order": 45
+    },
+    {
+      "id": "chapter-0046",
+      "title": "Chương 46: Ở trong phòng nửa tiếng, vừa ra ngoài ngươi đã gọi ta là chủ nhân?",
+      "path": "books/qidian-1045463939/chapters/chapter-0046.html",
+      "order": 46
+    },
+    {
+      "id": "chapter-0047",
+      "title": "Chương 47: Cô nữ bộc Lâm Thính Vãn",
+      "path": "books/qidian-1045463939/chapters/chapter-0047.html",
+      "order": 47
+    },
+    {
+      "id": "chapter-0048",
+      "title": "Chương 48: Con heo ủi cải trắng",
+      "path": "books/qidian-1045463939/chapters/chapter-0048.html",
+      "order": 48
+    },
+    {
+      "id": "chapter-0049",
+      "title": "Chương 49: Quan hệ bạn bè trong sáng",
+      "path": "books/qidian-1045463939/chapters/chapter-0049.html",
+      "order": 49
+    },
+    {
+      "id": "chapter-0050",
+      "title": "Chương 50: Chú nhím nhỏ luôn bị trêu chọc",
+      "path": "books/qidian-1045463939/chapters/chapter-0050.html",
+      "order": 50
+    },
+    {
+      "id": "chapter-0051",
+      "title": "Chương 51: Cô nữ bộc nhỏ này, ngươi định lấy gì để đổi đây?",
+      "path": "books/qidian-1045463939/chapters/chapter-0051.html",
+      "order": 51
+    },
+    {
+      "id": "chapter-0052",
+      "title": "Chương 52: Vãn Vãn chơi trò đút đồ ăn",
+      "path": "books/qidian-1045463939/chapters/chapter-0052.html",
+      "order": 52
+    },
+    {
+      "id": "chapter-0053",
+      "title": "Chương 53: Ngươi thế mà lại thèm thân thể ta!",
+      "path": "books/qidian-1045463939/chapters/chapter-0053.html",
+      "order": 53
+    },
+    {
+      "id": "chapter-0054",
+      "title": "Chương 54: Gia sư mỹ thiếu nữ, cô giáo Lâm",
+      "path": "books/qidian-1045463939/chapters/chapter-0054.html",
+      "order": 54
+    },
+    {
+      "id": "chapter-0055",
+      "title": "Chương 55: Phần thưởng của Lâm Kiến Hạ",
+      "path": "books/qidian-1045463939/chapters/chapter-0055.html",
+      "order": 55
+    },
+    {
+      "id": "chapter-0056",
+      "title": "Chương 56: Bảo đảm khiến ngươi hài lòng",
+      "path": "books/qidian-1045463939/chapters/chapter-0056.html",
+      "order": 56
+    },
+    {
+      "id": "chapter-0057",
+      "title": "Chương 57: Nhìn ta làm gì, nằm lên giường đi!",
+      "path": "books/qidian-1045463939/chapters/chapter-0057.html",
+      "order": 57
+    },
+    {
+      "id": "chapter-0058",
+      "title": "Chương 58: Cái đó... có cần cởi áo không?",
+      "path": "books/qidian-1045463939/chapters/chapter-0058.html",
+      "order": 58
+    },
+    {
+      "id": "chapter-0059",
+      "title": "Chương 59: Lâm Kiến Hạ đang nấu cơm",
+      "path": "books/qidian-1045463939/chapters/chapter-0059.html",
+      "order": 59
+    },
+    {
+      "id": "chapter-0060",
+      "title": "Chương 60: Còn có một người khác nữa?!",
+      "path": "books/qidian-1045463939/chapters/chapter-0060.html",
+      "order": 60
+    },
+    {
+      "id": "chapter-0061",
+      "title": "Chương 61: Kiến Kiến Hạ phát hiện mình bị giáp công hai mặt",
+      "path": "books/qidian-1045463939/chapters/chapter-0061.html",
+      "order": 61
+    },
+    {
+      "id": "chapter-0062",
+      "title": "Chương 62: Mẹ ta nói... phải chú ý an toàn",
+      "path": "books/qidian-1045463939/chapters/chapter-0062.html",
+      "order": 62
+    },
+    {
+      "id": "chapter-0063",
+      "title": "Chương 63: Chủ nhân và nữ bộc",
+      "path": "books/qidian-1045463939/chapters/chapter-0063.html",
+      "order": 63
+    },
+    {
+      "id": "chapter-0064",
+      "title": "Chương 64: Kiến Kiến Hạ hình như có gì đó không ổn",
+      "path": "books/qidian-1045463939/chapters/chapter-0064.html",
+      "order": 64
+    },
+    {
+      "id": "chapter-0065",
+      "title": "Chương 65: Giang Du Bạch, ta không phải nữ bộc",
+      "path": "books/qidian-1045463939/chapters/chapter-0065.html",
+      "order": 65
+    },
+    {
+      "id": "chapter-0066",
+      "title": "Chương 66: Buổi sáng không có Lâm Kiến Hạ",
+      "path": "books/qidian-1045463939/chapters/chapter-0066.html",
+      "order": 66
+    },
+    {
+      "id": "chapter-0067",
+      "title": "Chương 67: Tám phần là có ý với ngươi",
+      "path": "books/qidian-1045463939/chapters/chapter-0067.html",
+      "order": 67
+    },
+    {
+      "id": "chapter-0068",
+      "title": "Chương 68: Hôm nay là đại thắng của Lâm Thính Vãn",
+      "path": "books/qidian-1045463939/chapters/chapter-0068.html",
+      "order": 68
+    },
+    {
+      "id": "chapter-0069",
+      "title": "Chương 69: Du Bạch và Hạ Hạ làm hòa rồi",
+      "path": "books/qidian-1045463939/chapters/chapter-0069.html",
+      "order": 69
+    },
+    {
+      "id": "chapter-0070",
+      "title": "Chương 70: Im lặng, lại là im lặng",
+      "path": "books/qidian-1045463939/chapters/chapter-0070.html",
+      "order": 70
+    },
+    {
+      "id": "chapter-0071",
+      "title": "Chương 71: Kiến Kiến Hạ cuối cùng cũng nhận ra có gì đó không ổn",
+      "path": "books/qidian-1045463939/chapters/chapter-0071.html",
+      "order": 71
+    },
+    {
+      "id": "chapter-0072",
+      "title": "Chương 72: Tỷ tỷ thân yêu, đoạn sau quên mất rồi, dù sao cũng chúc ngươi may mắn",
+      "path": "books/qidian-1045463939/chapters/chapter-0072.html",
+      "order": 72
+    },
+    {
+      "id": "chapter-0073",
+      "title": "Chương 73: Lâm Thính Vãn mất tích",
+      "path": "books/qidian-1045463939/chapters/chapter-0073.html",
+      "order": 73
+    },
+    {
+      "id": "chapter-0074",
+      "title": "Chương 74: Lời xin lỗi muộn màng",
+      "path": "books/qidian-1045463939/chapters/chapter-0074.html",
+      "order": 74
+    },
+    {
+      "id": "chapter-0075",
+      "title": "Chương 75: Nhanh lên nào, chị ngươi còn đang đợi chúng ta ăn cơm đấy",
+      "path": "books/qidian-1045463939/chapters/chapter-0075.html",
+      "order": 75
+    },
+    {
+      "id": "chapter-0076",
+      "title": "Chương 76: Cô nữ bộc nhỏ Lâm Kiến Hạ",
+      "path": "books/qidian-1045463939/chapters/chapter-0076.html",
+      "order": 76
+    },
+    {
+      "id": "chapter-0077",
+      "title": "Chương 77: Giang Du Bạch, ta không bao giờ muốn... nữa...",
+      "path": "books/qidian-1045463939/chapters/chapter-0077.html",
+      "order": 77
+    },
+    {
+      "id": "chapter-0078",
+      "title": "Chương 78: Tâm sự thiếu nữ tựa thơ",
+      "path": "books/qidian-1045463939/chapters/chapter-0078.html",
+      "order": 78
+    },
+    {
+      "id": "chapter-0079",
+      "title": "Chương 79: Lâm Kiến Hạ buồn bã cuối cùng cũng hiểu ra điều gì đó",
+      "path": "books/qidian-1045463939/chapters/chapter-0079.html",
+      "order": 79
+    },
+    {
+      "id": "chapter-0080",
+      "title": "Chương 80: Thời gian còn rất dài",
+      "path": "books/qidian-1045463939/chapters/chapter-0080.html",
+      "order": 80
+    },
+    {
+      "id": "chapter-0081",
+      "title": "Chương 81: Ta có thể mặc không?",
+      "path": "books/qidian-1045463939/chapters/chapter-0081.html",
+      "order": 81
+    },
+    {
+      "id": "chapter-0082",
+      "title": "Chương 82: Hai cô là sao?",
+      "path": "books/qidian-1045463939/chapters/chapter-0082.html",
+      "order": 82
+    },
+    {
+      "id": "chapter-0083",
+      "title": "Chương 83: Vãn, Vãn Vãn, ngươi đang làm gì thế!!!!",
+      "path": "books/qidian-1045463939/chapters/chapter-0083.html",
+      "order": 83
+    },
+    {
+      "id": "chapter-0084",
+      "title": "Chương 84: 「Giang Du Bạch không được sao?」",
+      "path": "books/qidian-1045463939/chapters/chapter-0084.html",
+      "order": 84
+    },
+    {
+      "id": "chapter-0085",
+      "title": "Chương 85: Lâm Thính Vãn có đi không?",
+      "path": "books/qidian-1045463939/chapters/chapter-0085.html",
+      "order": 85
+    },
+    {
+      "id": "chapter-0086",
+      "title": "Chương 86: Hóa ra tiểu thư Lâm Kiến Hạ bình thường toàn đọc những thứ này à?",
+      "path": "books/qidian-1045463939/chapters/chapter-0086.html",
+      "order": 86
+    },
+    {
+      "id": "chapter-0087",
+      "title": "Chương 87: Ai muốn nắm tay ngươi chứ!",
+      "path": "books/qidian-1045463939/chapters/chapter-0087.html",
+      "order": 87
+    },
+    {
+      "id": "chapter-0088",
+      "title": "Chương 88: Tỷ tỷ, ta cũng muốn đổi tên sao?",
+      "path": "books/qidian-1045463939/chapters/chapter-0088.html",
+      "order": 88
+    },
+    {
+      "id": "chapter-0089",
+      "title": "Chương 89: Vốn đã nghĩ ra một tiêu đề tuyệt diệu nhưng bây giờ không dùng được nữa",
+      "path": "books/qidian-1045463939/chapters/chapter-0089.html",
+      "order": 89
+    },
+    {
+      "id": "chapter-0090",
+      "title": "Chương 90: Học xong rồi nghỉ ngơi là chuyện rất bình thường mà!",
+      "path": "books/qidian-1045463939/chapters/chapter-0090.html",
+      "order": 90
+    },
+    {
+      "id": "chapter-0091",
+      "title": "Chương 91: Lâm Thính Vãn đang ăn đồ nướng",
+      "path": "books/qidian-1045463939/chapters/chapter-0091.html",
+      "order": 91
+    },
+    {
+      "id": "chapter-0092",
+      "title": "Chương 92: Bệnh tình của Lâm Thính Vãn",
+      "path": "books/qidian-1045463939/chapters/chapter-0092.html",
+      "order": 92
+    },
+    {
+      "id": "chapter-0093",
+      "title": "Chương 93: 「Muốn đi.」",
+      "path": "books/qidian-1045463939/chapters/chapter-0093.html",
+      "order": 93
+    },
+    {
+      "id": "chapter-0094",
+      "title": "Chương 94: Hôm nay là đại thắng của Lâm Thính Vãn",
+      "path": "books/qidian-1045463939/chapters/chapter-0094.html",
+      "order": 94
+    },
+    {
+      "id": "chapter-0095",
+      "title": "Chương 95: Mỹ thiếu nữ chiến sĩ Lâm Kiến Hạ, xuất kích!",
+      "path": "books/qidian-1045463939/chapters/chapter-0095.html",
+      "order": 95
+    },
+    {
+      "id": "chapter-0096",
+      "title": "Chương 96: Ta mới không phải cố ý đợi ngươi đâu!",
+      "path": "books/qidian-1045463939/chapters/chapter-0096.html",
+      "order": 96
+    },
+    {
+      "id": "chapter-0097",
+      "title": "Chương 97: Lâm Kiến Hạ tưởng tiến triển vượt bậc, lại phát hiện có gì đó không ổn",
+      "path": "books/qidian-1045463939/chapters/chapter-0097.html",
+      "order": 97
+    },
+    {
+      "id": "chapter-0098",
+      "title": "Chương 98: Lần sau đợi ta ra ngoài rồi hãy thay quần áo!",
+      "path": "books/qidian-1045463939/chapters/chapter-0098.html",
+      "order": 98
+    },
+    {
+      "id": "chapter-0099",
+      "title": "Chương 99: Đón nắng... Xin lỗi, vào nhầm trường quay",
+      "path": "books/qidian-1045463939/chapters/chapter-0099.html",
+      "order": 99
+    },
+    {
+      "id": "chapter-0100",
+      "title": "Chương 100: Câu chuyện nhỏ sau cơn mưa",
+      "path": "books/qidian-1045463939/chapters/chapter-0100.html",
+      "order": 100
+    },
+    {
+      "id": "chapter-0101",
+      "title": "Chương 101: Ta đến không đúng lúc à?",
+      "path": "books/qidian-1045463939/chapters/chapter-0101.html",
+      "order": 101
+    },
+    {
+      "id": "chapter-0102",
+      "title": "Chương 102: Không được phun ra",
+      "path": "books/qidian-1045463939/chapters/chapter-0102.html",
+      "order": 102
+    },
+    {
+      "id": "chapter-0103",
+      "title": "Chương 103: May mà chỉ là nếu như",
+      "path": "books/qidian-1045463939/chapters/chapter-0103.html",
+      "order": 103
+    },
+    {
+      "id": "chapter-0104",
+      "title": "Chương 104: Lúc đó ta vẫn thức đấy nhé",
+      "path": "books/qidian-1045463939/chapters/chapter-0104.html",
+      "order": 104
+    },
+    {
+      "id": "chapter-0105",
+      "title": "Chương 105: Muội muội ngủ, tỷ tỷ hẹn hò, thắng!",
+      "path": "books/qidian-1045463939/chapters/chapter-0105.html",
+      "order": 105
+    },
+    {
+      "id": "chapter-0106",
+      "title": "Chương 106: Ta đâu nói muốn mua cho ngươi",
+      "path": "books/qidian-1045463939/chapters/chapter-0106.html",
+      "order": 106
+    },
+    {
+      "id": "chapter-0107",
+      "title": "Chương 107: Về làm gì?",
+      "path": "books/qidian-1045463939/chapters/chapter-0107.html",
+      "order": 107
+    },
+    {
+      "id": "chapter-0108",
+      "title": "Chương 108: Tỷ tỷ bên trái, muội muội bên phải",
+      "path": "books/qidian-1045463939/chapters/chapter-0108.html",
+      "order": 108
+    },
+    {
+      "id": "chapter-0109",
+      "title": "Chương 109: Hôm nay nàng muốn đi học",
+      "path": "books/qidian-1045463939/chapters/chapter-0109.html",
+      "order": 109
+    },
+    {
+      "id": "chapter-0110",
+      "title": "Chương 110: Ta muốn đi học, hoa nở cười với ta~",
+      "path": "books/qidian-1045463939/chapters/chapter-0110.html",
+      "order": 110
+    },
+    {
+      "id": "chapter-0111",
+      "title": "Chương 111: Chia sẻ là cách một cô nàng ham ăn thể hiện rằng nàng yêu quý ngươi nhất~",
+      "path": "books/qidian-1045463939/chapters/chapter-0111.html",
+      "order": 111
+    },
+    {
+      "id": "chapter-0112",
+      "title": "Chương 112: Tỷ tỷ, Giang Du Bạch nói hắn có ý với tỷ",
+      "path": "books/qidian-1045463939/chapters/chapter-0112.html",
+      "order": 112
+    },
+    {
+      "id": "chapter-0113",
+      "title": "Chương 113: Lâm Kiến Hạ hình như sắp chết đến nơi rồi",
+      "path": "books/qidian-1045463939/chapters/chapter-0113.html",
+      "order": 113
+    },
+    {
+      "id": "chapter-0114",
+      "title": "Chương 114: Yêu cầu nho nhỏ của Lâm Kiến Hạ~",
+      "path": "books/qidian-1045463939/chapters/chapter-0114.html",
+      "order": 114
+    },
+    {
+      "id": "chapter-0115",
+      "title": "Chương 115: Chào mừng trở về, tiểu nữ bộc của ta",
+      "path": "books/qidian-1045463939/chapters/chapter-0115.html",
+      "order": 115
+    },
+    {
+      "id": "chapter-0116",
+      "title": "Chương 116: Kìa, Giang ca, ngươi nhìn xem đó là ai?",
+      "path": "books/qidian-1045463939/chapters/chapter-0116.html",
+      "order": 116
+    },
+    {
+      "id": "chapter-0117",
+      "title": "Chương 117: Lâm Kiến Hạ xù lông, Lâm Thính Vãn “ngoan ngoãn”",
+      "path": "books/qidian-1045463939/chapters/chapter-0117.html",
+      "order": 117
+    },
+    {
+      "id": "chapter-0118",
+      "title": "Chương 118: Tiểu nữ bộc không chút đề phòng",
+      "path": "books/qidian-1045463939/chapters/chapter-0118.html",
+      "order": 118
+    },
+    {
+      "id": "chapter-0119",
+      "title": "Chương 119: Tiểu nữ bộc cũng phải gặp cha mẹ chồng... À không, là chú dì",
+      "path": "books/qidian-1045463939/chapters/chapter-0119.html",
+      "order": 119
+    },
+    {
+      "id": "chapter-0120",
+      "title": "Chương 120: Trứng trà này... đúng là trà thật!",
+      "path": "books/qidian-1045463939/chapters/chapter-0120.html",
+      "order": 120
+    },
+    {
+      "id": "chapter-0121",
+      "title": "Chương 121: Vị hôn thê (?)",
+      "path": "books/qidian-1045463939/chapters/chapter-0121.html",
+      "order": 121
+    },
+    {
+      "id": "chapter-0122",
+      "title": "Chương 122: Giang Du Bạch và tỷ tỷ đánh nhau trên sofa",
+      "path": "books/qidian-1045463939/chapters/chapter-0122.html",
+      "order": 122
+    },
+    {
+      "id": "chapter-0123",
+      "title": "Chương 123: Kỳ thay trứng",
+      "path": "books/qidian-1045463939/chapters/chapter-0123.html",
+      "order": 123
+    },
+    {
+      "id": "chapter-0124",
+      "title": "Chương 124: 「Tỷ tỷ có ở đây không?」",
+      "path": "books/qidian-1045463939/chapters/chapter-0124.html",
+      "order": 124
+    },
+    {
+      "id": "chapter-0125",
+      "title": "Chương 125: Lâm Thính Vãn làm nũng",
+      "path": "books/qidian-1045463939/chapters/chapter-0125.html",
+      "order": 125
+    },
+    {
+      "id": "chapter-0126",
+      "title": "Chương 126: Đồng phục có dày đến đâu cũng không chịu nổi người ta trực tiếp khoác tay!",
+      "path": "books/qidian-1045463939/chapters/chapter-0126.html",
+      "order": 126
+    },
+    {
+      "id": "chapter-0127",
+      "title": "Chương 127: Đến lúc trêu chọc Kiến Hạ đang ngủ rồi",
+      "path": "books/qidian-1045463939/chapters/chapter-0127.html",
+      "order": 127
+    },
+    {
+      "id": "chapter-0128",
+      "title": "Chương 128: Chạy bộ sao thú vị bằng ngắm chân?",
+      "path": "books/qidian-1045463939/chapters/chapter-0128.html",
+      "order": 128
+    },
+    {
+      "id": "chapter-0129",
+      "title": "Chương 129: Ồ hô hô, lại có tu la tràng để xem rồi~",
+      "path": "books/qidian-1045463939/chapters/chapter-0129.html",
+      "order": 129
+    },
+    {
+      "id": "chapter-0130",
+      "title": "Chương 130: Tẩu tử cũng tới à?",
+      "path": "books/qidian-1045463939/chapters/chapter-0130.html",
+      "order": 130
+    },
+    {
+      "id": "chapter-0131",
+      "title": "Chương 131: Giang ca, ngươi vỗ tay cho nữ sinh khác ngay bên cạnh tẩu tử, thật sự không sao à?",
+      "path": "books/qidian-1045463939/chapters/chapter-0131.html",
+      "order": 131
+    },
+    {
+      "id": "chapter-0132",
+      "title": "Chương 132: Sao Lâm Thính Vãn lại mất tích nữa rồi?",
+      "path": "books/qidian-1045463939/chapters/chapter-0132.html",
+      "order": 132
+    },
+    {
+      "id": "chapter-0133",
+      "title": "Chương 133: Đắp chung một chiếc chăn cũng chẳng có gì to tát",
+      "path": "books/qidian-1045463939/chapters/chapter-0133.html",
+      "order": 133
+    },
+    {
+      "id": "chapter-0134",
+      "title": "Chương 134: Vãn Vãn chủ động sà vào lòng",
+      "path": "books/qidian-1045463939/chapters/chapter-0134.html",
+      "order": 134
+    },
+    {
+      "id": "chapter-0135",
+      "title": "Chương 135: Tỷ tỷ dùng đùi làm gối ở đây sao?",
+      "path": "books/qidian-1045463939/chapters/chapter-0135.html",
+      "order": 135
+    },
+    {
+      "id": "chapter-0136",
+      "title": "Chương 136: Thanh mai trúc mã Lâm Thính Vãn",
+      "path": "books/qidian-1045463939/chapters/chapter-0136.html",
+      "order": 136
+    },
+    {
+      "id": "chapter-0137",
+      "title": "Chương 137: Kỳ đèn đỏ của Giang Du Bạch sắp đến",
+      "path": "books/qidian-1045463939/chapters/chapter-0137.html",
+      "order": 137
+    },
+    {
+      "id": "chapter-0138",
+      "title": "Chương 138: Hóa ra sữa rửa mặt có thể chữa bệnh",
+      "path": "books/qidian-1045463939/chapters/chapter-0138.html",
+      "order": 138
+    },
+    {
+      "id": "chapter-0139",
+      "title": "Chương 139: Lâm Kiến Hạ bị đè ngã trên giường",
+      "path": "books/qidian-1045463939/chapters/chapter-0139.html",
+      "order": 139
+    },
+    {
+      "id": "chapter-0140",
+      "title": "Chương 140: Lâm Kiến Hạ bị trêu đến kiệt sức",
+      "path": "books/qidian-1045463939/chapters/chapter-0140.html",
+      "order": 140
+    },
+    {
+      "id": "chapter-0141",
+      "title": "Chương 141: 「Hơi đau.」",
+      "path": "books/qidian-1045463939/chapters/chapter-0141.html",
+      "order": 141
+    },
+    {
+      "id": "chapter-0142",
+      "title": "Chương 142: Vừa cho ăn no, sao lại đói rồi?",
+      "path": "books/qidian-1045463939/chapters/chapter-0142.html",
+      "order": 142
+    },
+    {
+      "id": "chapter-0143",
+      "title": "Chương 143: Này, mời ngươi đấy, đồ ngốc~",
+      "path": "books/qidian-1045463939/chapters/chapter-0143.html",
+      "order": 143
+    },
+    {
+      "id": "chapter-0144",
+      "title": "Chương 144: Không phải chứ, ngươi thật sự sờ à?",
+      "path": "books/qidian-1045463939/chapters/chapter-0144.html",
+      "order": 144
+    },
+    {
+      "id": "chapter-0145",
+      "title": "Chương 145: Chọn ta hay chọn Vãn Vãn?",
+      "path": "books/qidian-1045463939/chapters/chapter-0145.html",
+      "order": 145
+    },
+    {
+      "id": "chapter-0146",
+      "title": "Chương 146: Đồ đôi",
+      "path": "books/qidian-1045463939/chapters/chapter-0146.html",
+      "order": 146
+    },
+    {
+      "id": "chapter-0147",
+      "title": "Chương 147: Ngươi sờ chân ta làm gì?!",
+      "path": "books/qidian-1045463939/chapters/chapter-0147.html",
+      "order": 147
+    },
+    {
+      "id": "chapter-0149",
+      "title": "Chương 149: Đồi phong bại tục! Không được nhìn! (Phía trước có ngoại truyện nguyệt phiếu đấy~)",
+      "path": "books/qidian-1045463939/chapters/chapter-0149.html",
+      "order": 149
+    },
+    {
+      "id": "chapter-0150",
+      "title": "Chương 150: Giang Du Bạch, ngươi đang nghĩ đến chuyện gì đó rất bất lịch sự phải không? (13k/20k)",
+      "path": "books/qidian-1045463939/chapters/chapter-0150.html",
+      "order": 150
+    },
+    {
+      "id": "chapter-0151",
+      "title": "Chương 151: Hai chị em hoa tịnh đế (16k/20k)",
+      "path": "books/qidian-1045463939/chapters/chapter-0151.html",
+      "order": 151
+    },
+    {
+      "id": "chapter-0152",
+      "title": "Chương 152: Dạ tập? (20.4k/20k)",
+      "path": "books/qidian-1045463939/chapters/chapter-0152.html",
+      "order": 152
+    },
+    {
+      "id": "chapter-0153",
+      "title": "Chương 153: Thính Thính Vãn thật sự quá đáng yêu",
+      "path": "books/qidian-1045463939/chapters/chapter-0153.html",
+      "order": 153
+    },
+    {
+      "id": "chapter-0154",
+      "title": "Chương 154: Ngươi và Vãn Vãn có về nhà ăn Tết không?",
+      "path": "books/qidian-1045463939/chapters/chapter-0154.html",
+      "order": 154
+    },
+    {
+      "id": "chapter-0155",
+      "title": "Chương 155: Đời sống tình cảm của bạn học Lâm mỗ Hạ",
+      "path": "books/qidian-1045463939/chapters/chapter-0155.html",
+      "order": 155
+    },
+    {
+      "id": "chapter-0156",
+      "title": "Chương 156: Vậy... hiện giờ có người mình thích không?",
+      "path": "books/qidian-1045463939/chapters/chapter-0156.html",
+      "order": 156
+    }
+  ],
+  "volumes": [],
+  "language": "vi",
+  "genres": [
+    "Đô thị",
+    "Học đường",
+    "Hài hước"
+  ],
+  "editorBookId": "qidian-1045463939",
+  "edition": "normal",
+  "baseTitle": "Tỷ tỷ, ta cũng muốn làm nữ bộc sao?",
+  "updatedAt": "2026-12-11T21:08:03+07:00"
+}
