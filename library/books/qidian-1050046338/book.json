@@ -13,7 +13,7 @@
     "Tu tiên",
     "Chuyển sinh"
   ],
-  "updatedAt": "2026-12-12T17:06:50.456Z",
+  "updatedAt": "2026-12-13T02:58:00+07:00",
   "language": "vi",
   "chapters": [
     {
@@ -813,6 +813,72 @@
       "title": "Chương 133: Hòa thượng muốn làm phản với ni cô",
       "order": 133,
       "path": "books/qidian-1050046338/chapters/chapter-0133.html"
+    },
+    {
+      "id": "chapter-0134",
+      "title": "Chương 134: Truyền dạy",
+      "order": 134,
+      "path": "books/qidian-1050046338/chapters/chapter-0134.html"
+    },
+    {
+      "id": "chapter-0135",
+      "title": "Chương 135: Đi về phương bắc",
+      "order": 135,
+      "path": "books/qidian-1050046338/chapters/chapter-0135.html"
+    },
+    {
+      "id": "chapter-0136",
+      "title": "Chương 136: Một mình đến Pháp Huyền",
+      "order": 136,
+      "path": "books/qidian-1050046338/chapters/chapter-0136.html"
+    },
+    {
+      "id": "chapter-0137",
+      "title": "Chương 137: Sự khác thường của Tịnh Không",
+      "order": 137,
+      "path": "books/qidian-1050046338/chapters/chapter-0137.html"
+    },
+    {
+      "id": "chapter-0138",
+      "title": "Chương 138: Bóng dáng Yêu Hoàng",
+      "order": 138,
+      "path": "books/qidian-1050046338/chapters/chapter-0138.html"
+    },
+    {
+      "id": "chapter-0139",
+      "title": "Chương 139: Tịnh Khổ",
+      "order": 139,
+      "path": "books/qidian-1050046338/chapters/chapter-0139.html"
+    },
+    {
+      "id": "chapter-0140",
+      "title": "Chương 140: Tịnh Không",
+      "order": 140,
+      "path": "books/qidian-1050046338/chapters/chapter-0140.html"
+    },
+    {
+      "id": "chapter-0141",
+      "title": "Chương 141: Cầu bất đắc khổ",
+      "order": 141,
+      "path": "books/qidian-1050046338/chapters/chapter-0141.html"
+    },
+    {
+      "id": "chapter-0142",
+      "title": "Chương 142: Pháp Huyền Am nội ưu ngoại hoạn",
+      "order": 142,
+      "path": "books/qidian-1050046338/chapters/chapter-0142.html"
+    },
+    {
+      "id": "chapter-0143",
+      "title": "Chương 143: Yêu và Phật",
+      "order": 143,
+      "path": "books/qidian-1050046338/chapters/chapter-0143.html"
+    },
+    {
+      "id": "chapter-0144",
+      "title": "Chương 144: Đây là học Phật pháp",
+      "order": 144,
+      "path": "books/qidian-1050046338/chapters/chapter-0144.html"
     }
   ],
   "volumes": [],
