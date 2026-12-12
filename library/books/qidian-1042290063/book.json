@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "id": "qidian-1042290063",
+  "title": "Ai nói nơi này có chuyện lạ?",
+  "status": "unknown",
+  "chapters": [],
+  "volumes": [
+    {
+      "id": "volume-0001",
+      "title": "Quyển 1",
+      "order": 1,
+      "chapters": [
+        {
+          "id": "chapter-0001",
+          "title": "Chương 1: Kẻ cuồng theo dõi",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0001.html",
+          "order": 1,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/863892867/"
+          ]
+        },
+        {
+          "id": "chapter-0002",
+          "title": "Chương 2: Đồ giám",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0002.html",
+          "order": 2,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/863892861/"
+          ]
+        },
+        {
+          "id": "chapter-0003",
+          "title": "Chương 3: Chuyện lạ ở khắp nơi trong cuộc sống",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0003.html",
+          "order": 3,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/863945487/"
+          ]
+        },
+        {
+          "id": "chapter-0004",
+          "title": "Chương 4: Tình bạn quan trọng hơn chuyện lạ",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0004.html",
+          "order": 4,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/863952667/"
+          ]
+        },
+        {
+          "id": "chapter-0005",
+          "title": "Chương 5: Tao sẽ bám đuôi mày cho bằng được",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0005.html",
+          "order": 5,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/863955621/"
+          ]
+        },
+        {
+          "id": "chapter-0006",
+          "title": "Chương 6: Sắp đuổi kịp rồi",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0006.html",
+          "order": 6,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/863961889/"
+          ]
+        },
+        {
+          "id": "chapter-0007",
+          "title": "Chương 7: Truyền giáo",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0007.html",
+          "order": 7,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/864157334/"
+          ]
+        },
+        {
+          "id": "chapter-0008",
+          "title": "Chương 8: Thông báo tìm người",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0008.html",
+          "order": 8,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/864158371/"
+          ]
+        },
+        {
+          "id": "chapter-0009",
+          "title": "Chương 9: Ngắm phong cảnh, có người đang nhìn mình",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0009.html",
+          "order": 9,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/864159275/"
+          ]
+        },
+        {
+          "id": "chapter-0010",
+          "title": "Chương 10: Không nhận Thiên Địa Thông Bảo",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0010.html",
+          "order": 10,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/864158939/"
+          ]
+        },
+        {
+          "id": "chapter-0011",
+          "title": "Chương 11: Cha mẹ",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0011.html",
+          "order": 11,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/864159190/"
+          ]
+        },
+        {
+          "id": "chapter-0012",
+          "title": "Chương 12: Di vật",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0012.html",
+          "order": 12,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/864159161/"
+          ]
+        },
+        {
+          "id": "chapter-0013",
+          "title": "Chương 13: Sâu trong ống nước",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0013.html",
+          "order": 13,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/864857618/"
+          ]
+        },
+        {
+          "id": "chapter-0014",
+          "title": "Chương 14: Đạo cụ",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0014.html",
+          "order": 14,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/864862857/"
+          ]
+        },
+        {
+          "id": "chapter-0015",
+          "title": "Chương 15: Chiu mi",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0015.html",
+          "order": 15,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/864972096/"
+          ]
+        },
+        {
+          "id": "chapter-0016",
+          "title": "Chương 16: Con nhà ai đây?",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0016.html",
+          "order": 16,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/864972019/"
+          ]
+        },
+        {
+          "id": "chapter-0017",
+          "title": "Chương 17: Tống Dĩ Chu",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0017.html",
+          "order": 17,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/865072597/"
+          ]
+        },
+        {
+          "id": "chapter-0018",
+          "title": "Chương 18: Tiểu Thu thi triển kỹ năng",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0018.html",
+          "order": 18,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/865072625/"
+          ]
+        },
+        {
+          "id": "chapter-0019",
+          "title": "Chương 19: Tiễn Phương Hiển trong mưa",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0019.html",
+          "order": 19,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/865194017/"
+          ]
+        },
+        {
+          "id": "chapter-0020",
+          "title": "Chương 20: Im lặng là Chu",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0020.html",
+          "order": 20,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/865414601/"
+          ]
+        }
+      ]
+    }
+  ],
+  "language": "vi",
+  "genres": [
+    "Kinh dị",
+    "Linh dị",
+    "Đô thị",
+    "Hệ thống",
+    "Học đường",
+    "Hài hước"
+  ],
+  "editorBookId": "qidian-1042290063",
+  "edition": "normal",
+  "baseTitle": "Ai nói nơi này có chuyện lạ?",
+  "updatedAt": "2026-12-13T01:15:46+07:00"
+}

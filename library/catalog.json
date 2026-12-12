@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-13T01:13:29+07:00",
+  "updatedAt": "2026-12-13T01:15:46+07:00",
   "books": [
     {
       "id": "qidian-1050868804",
@@ -232,6 +232,24 @@
       "updatedAt": "2026-12-13T01:13:29+07:00",
       "bookPath": "books/truyendich-17675/book.json",
       "latestChapter": "Chương 85: Duy trì cuộc gọi"
+    },
+    {
+      "status": "unknown",
+      "genres": [
+        "Kinh dị",
+        "Linh dị",
+        "Đô thị",
+        "Hệ thống",
+        "Học đường",
+        "Hài hước"
+      ],
+      "id": "qidian-1042290063",
+      "title": "Ai nói nơi này có chuyện lạ?",
+      "edition": "normal",
+      "baseTitle": "Ai nói nơi này có chuyện lạ?",
+      "updatedAt": "2026-12-13T01:15:46+07:00",
+      "bookPath": "books/qidian-1042290063/book.json",
+      "latestChapter": "Chương 20: Im lặng là Chu"
     }
   ]
 }
