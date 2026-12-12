@@ -189,6 +189,96 @@
           "sourceUrls": [
             "https://sangtacviet.com/truyen/qidian/1/1042290063/865414601/"
           ]
+        },
+        {
+          "id": "chapter-0021",
+          "title": "Chương 21: Chuyện lạ mới",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0021.html",
+          "order": 21,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/865419932/"
+          ]
+        },
+        {
+          "id": "chapter-0022",
+          "title": "Chương 22: Cuộc đời là một chuyến xe buýt",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0022.html",
+          "order": 22,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/865600479/"
+          ]
+        },
+        {
+          "id": "chapter-0023",
+          "title": "Chương 23: Homestay là bến đỗ của người trẻ",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0023.html",
+          "order": 23,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/865722816/"
+          ]
+        },
+        {
+          "id": "chapter-0024",
+          "title": "Chương 24: Thả mồi dụ cá",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0024.html",
+          "order": 24,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/865727758/"
+          ]
+        },
+        {
+          "id": "chapter-0025",
+          "title": "Chương 25: Thám hiểm phải đợi sau nửa đêm",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0025.html",
+          "order": 25,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/865945733/"
+          ]
+        },
+        {
+          "id": "chapter-0026",
+          "title": "Chương 26: Cá quái dị",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0026.html",
+          "order": 26,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/865950252/"
+          ]
+        },
+        {
+          "id": "chapter-0027",
+          "title": "Chương 27: Người câu cá bằng giấy",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0027.html",
+          "order": 27,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/866089921/"
+          ]
+        },
+        {
+          "id": "chapter-0028",
+          "title": "Chương 28: Tuệ Tuệ đại giá quang lâm",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0028.html",
+          "order": 28,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/866125661/"
+          ]
+        },
+        {
+          "id": "chapter-0029",
+          "title": "Chương 29: Đang làm việc, xin đừng làm phiền",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0029.html",
+          "order": 29,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/866274260/"
+          ]
+        },
+        {
+          "id": "chapter-0030",
+          "title": "Chương 30: Chuyện lạ lớn, chuyện lạ nhỏ",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0030.html",
+          "order": 30,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/866292994/"
+          ]
         }
       ]
     }
@@ -205,5 +295,5 @@
   "editorBookId": "qidian-1042290063",
   "edition": "normal",
   "baseTitle": "Ai nói nơi này có chuyện lạ?",
-  "updatedAt": "2026-12-13T01:15:46+07:00"
+  "updatedAt": "2026-12-13T03:42:25+07:00"
 }
