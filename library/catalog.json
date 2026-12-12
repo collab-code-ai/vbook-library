@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-12T17:06:50.456Z",
+  "updatedAt": "2026-12-13T01:13:29+07:00",
   "books": [
     {
       "id": "qidian-1050868804",
@@ -212,6 +212,26 @@
       "updatedAt": "2026-12-11T21:08:03+07:00",
       "bookPath": "books/qidian-1045463939/book.json",
       "latestChapter": "Chương 156: Vậy... hiện giờ có người mình thích không?"
+    },
+    {
+      "genres": [
+        "Linh dị",
+        "Huyền huyễn",
+        "Đô thị dị năng",
+        "Trinh thám",
+        "Vô hạn lưu"
+      ],
+      "author": "Mại Báo Tiểu Lang Quân",
+      "cover": "",
+      "status": "unknown",
+      "description": "",
+      "id": "truyendich-17675",
+      "title": "Linh Cảnh Hành Giả",
+      "edition": "normal",
+      "baseTitle": "Linh Cảnh Hành Giả",
+      "updatedAt": "2026-12-13T01:13:29+07:00",
+      "bookPath": "books/truyendich-17675/book.json",
+      "latestChapter": "Chương 85: Duy trì cuộc gọi"
     }
   ]
 }
