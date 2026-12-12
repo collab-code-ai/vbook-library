@@ -13,7 +13,7 @@
     "Tu tiên",
     "Chuyển sinh"
   ],
-  "updatedAt": "2026-12-11T22:55:00+07:00",
+  "updatedAt": "2026-12-12T17:06:50.456Z",
   "language": "vi",
   "chapters": [
     {
@@ -324,37 +324,37 @@
     },
     {
       "id": "chapter-0052",
-      "title": "Chương 52: Ngươi muốn phần thưởng đến thế sao? (Cầu đặt mua chương đầu)",
+      "title": "Chương 52: Ngươi muốn phần thưởng đến thế sao?",
       "order": 52,
       "path": "books/qidian-1050046338/chapters/chapter-0052.html"
     },
     {
       "id": "chapter-0053",
-      "title": "Chương 53: Những ngày ở cùng sư tỷ (Cầu đặt mua chương đầu)",
+      "title": "Chương 53: Những ngày ở cùng sư tỷ",
       "order": 53,
       "path": "books/qidian-1050046338/chapters/chapter-0053.html"
     },
     {
       "id": "chapter-0054",
-      "title": "Chương 54: Tề Diễn chủ động tiến công (Cầu đặt mua chương đầu)",
+      "title": "Chương 54: Tề Diễn chủ động tiến công",
       "order": 54,
       "path": "books/qidian-1050046338/chapters/chapter-0054.html"
     },
     {
       "id": "chapter-0055",
-      "title": "Chương 55: Trước thềm đại tỷ thí (Cầu đặt mua chương đầu, cầu nguyệt phiếu)",
+      "title": "Chương 55: Trước thềm đại tỷ thí",
       "order": 55,
       "path": "books/qidian-1050046338/chapters/chapter-0055.html"
     },
     {
       "id": "chapter-0056",
-      "title": "Chương 56: Mai rùa (Cầu đặt mua, cầu nguyệt phiếu)",
+      "title": "Chương 56: Mai rùa",
       "order": 56,
       "path": "books/qidian-1050046338/chapters/chapter-0056.html"
     },
     {
       "id": "chapter-0057",
-      "title": "Chương 57: Đại tỷ thí khai mạc (Cầu nguyệt phiếu)",
+      "title": "Chương 57: Đại tỷ thí khai mạc",
       "order": 57,
       "path": "books/qidian-1050046338/chapters/chapter-0057.html"
     },
@@ -815,5 +815,6 @@
       "path": "books/qidian-1050046338/chapters/chapter-0133.html"
     }
   ],
-  "volumes": []
+  "volumes": [],
+  "editorBookId": "qidian-1050046338"
 }
