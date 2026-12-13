@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-13T08:30:34.445Z",
+  "updatedAt": "2026-12-13T09:54:11.760Z",
   "books": [
     {
       "id": "qidian-1050868804",
@@ -247,9 +247,9 @@
       "title": "Ai nói nơi này có chuyện lạ?",
       "edition": "normal",
       "baseTitle": "Ai nói nơi này có chuyện lạ?",
-      "updatedAt": "2026-12-13T08:30:34.445Z",
+      "updatedAt": "2026-12-13T09:54:11.760Z",
       "bookPath": "books/qidian-1042290063/book.json",
-      "latestChapter": "Chương 60: Cuộc đời ta là Raticate và Pokémon chim đầu game"
+      "latestChapter": "Chương 80: Tiền tài"
     }
   ]
 }
