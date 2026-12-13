@@ -459,6 +459,96 @@
           "sourceUrls": [
             "https://sangtacviet.com/truyen/qidian/1/1042290063/868560775/"
           ]
+        },
+        {
+          "id": "chapter-0051",
+          "title": "Chương 51: Khúc nhạc trong mưa",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0051.html",
+          "order": 51,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/868761662/"
+          ]
+        },
+        {
+          "id": "chapter-0052",
+          "title": "Chương 52: Kẻ cuồng theo dõi sẽ yêu Đồ Tể Đêm Mưa sao?",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0052.html",
+          "order": 52,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/869016226/"
+          ]
+        },
+        {
+          "id": "chapter-0053",
+          "title": "Chương 53: Con mẹ nó, đây còn là con người sao?",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0053.html",
+          "order": 53,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/869043927/"
+          ]
+        },
+        {
+          "id": "chapter-0054",
+          "title": "Chương 54: Đêm mưa, cầu vượt, Magikarp!",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0054.html",
+          "order": 54,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/869058229/"
+          ]
+        },
+        {
+          "id": "chapter-0055",
+          "title": "Chương 55: Ta và Đồ Tể Đêm Mưa ngang tài ngang sức",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0055.html",
+          "order": 55,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/869172538/"
+          ]
+        },
+        {
+          "id": "chapter-0056",
+          "title": "Chương 56: Ta có thể thi làm nghiên cứu sinh của ngươi không?",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0056.html",
+          "order": 56,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/869172617/"
+          ]
+        },
+        {
+          "id": "chapter-0057",
+          "title": "Chương 57: Bộ dạng Chuyện Lạ hơi kỳ quái!",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0057.html",
+          "order": 57,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/869402901/"
+          ]
+        },
+        {
+          "id": "chapter-0058",
+          "title": "Chương 58: Hiển Tử ca sắp không chịu nổi nữa rồi",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0058.html",
+          "order": 58,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/869440448/"
+          ]
+        },
+        {
+          "id": "chapter-0059",
+          "title": "Chương 59: Bắt gặp hình nhân giấy đang trộm tất đen",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0059.html",
+          "order": 59,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/869611498/"
+          ]
+        },
+        {
+          "id": "chapter-0060",
+          "title": "Chương 60: Cuộc đời ta là Raticate và Pokémon chim đầu game",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0060.html",
+          "order": 60,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/869663367/"
+          ]
         }
       ]
     }
@@ -475,5 +565,5 @@
   "editorBookId": "qidian-1042290063",
   "edition": "normal",
   "baseTitle": "Ai nói nơi này có chuyện lạ?",
-  "updatedAt": "2026-12-13T15:00:00+07:00"
+  "updatedAt": "2026-12-13T08:30:34.445Z"
 }
