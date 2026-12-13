@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-13T09:54:11.760Z",
+  "updatedAt": "2026-12-13T12:12:07.240Z",
   "books": [
     {
       "id": "qidian-1050868804",
@@ -247,9 +247,9 @@
       "title": "Ai nói nơi này có chuyện lạ?",
       "edition": "normal",
       "baseTitle": "Ai nói nơi này có chuyện lạ?",
-      "updatedAt": "2026-12-13T09:54:11.760Z",
+      "updatedAt": "2026-12-13T12:12:07.240Z",
       "bookPath": "books/qidian-1042290063/book.json",
-      "latestChapter": "Chương 80: Tiền tài"
+      "latestChapter": "Chương 100: Mẫu thân cho ta Chuyện Lạ Truyền Thuyết mà ta yêu thích nhất!"
     }
   ]
 }
