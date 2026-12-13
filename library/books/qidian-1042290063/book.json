@@ -1100,6 +1100,373 @@
           ]
         }
       ]
+    },
+    {
+      "id": "volume-0002",
+      "title": "Quyển 2: Thiếu niên thế kỷ XX",
+      "order": 2,
+      "chapters": [
+        {
+          "id": "chapter-0001",
+          "title": "Chương 1: Hội kể chuyện lạ",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0001.html",
+          "order": 1,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874162444/"
+          ]
+        },
+        {
+          "id": "chapter-0002",
+          "title": "Chương 2: Thợ vận hành cần trục tháp Phương Hiển",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0002.html",
+          "order": 2,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874177596/"
+          ]
+        },
+        {
+          "id": "chapter-0003",
+          "title": "Chương 3: Hồng Long phủ kín lưng, Chuyện Lạ sợ kẻ ác",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0003.html",
+          "order": 3,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874224930/"
+          ]
+        },
+        {
+          "id": "chapter-0004",
+          "title": "Chương 4: Yêu đương mới là Chuyện Lạ lớn nhất",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0004.html",
+          "order": 4,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874234762/"
+          ]
+        },
+        {
+          "id": "chapter-0005",
+          "title": "Chương 5: Sổ tay tu luyện Nhân Loại Dị Thường",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0005.html",
+          "order": 5,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874263506/"
+          ]
+        },
+        {
+          "id": "chapter-0006",
+          "title": "Chương 6: Tiểu hoàng mao và Chuyện Lạ mới",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0006.html",
+          "order": 6,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874291865/"
+          ]
+        },
+        {
+          "id": "chapter-0007",
+          "title": "Chương 7: Hắn không giống những người khác",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0007.html",
+          "order": 7,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874317806/"
+          ]
+        },
+        {
+          "id": "chapter-0008",
+          "title": "Chương 8: Trận hỏa hoạn năm thiên niên kỷ",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0008.html",
+          "order": 8,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874361703/"
+          ]
+        },
+        {
+          "id": "chapter-0009",
+          "title": "Chương 9: Phóng viên, tà giáo, tiếp theo bắt giữ ai đây?",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0009.html",
+          "order": 9,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874368437/"
+          ]
+        },
+        {
+          "id": "chapter-0010",
+          "title": "Chương 10: Giáo phái dị thường",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0010.html",
+          "order": 10,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874445321/"
+          ]
+        },
+        {
+          "id": "chapter-0011",
+          "title": "Chương 11: Người Chủ Trì Đài Phát Thanh Chuyện Lạ",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0011.html",
+          "order": 11,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874451636/"
+          ]
+        },
+        {
+          "id": "chapter-0012",
+          "title": "Chương 12: Bắt Chuyện Lạ thì phải chuẩn bị thật chu toàn!",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0012.html",
+          "order": 12,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874542768/"
+          ]
+        },
+        {
+          "id": "chapter-0013",
+          "title": "Chương 13: Người định bắt giữ Truyền Thuyết",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0013.html",
+          "order": 13,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874553120/"
+          ]
+        },
+        {
+          "id": "chapter-0014",
+          "title": "Chương 14: Khách Đến Trong Mưa liệu có phải Blastoise của ta không?",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0014.html",
+          "order": 14,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874654372/"
+          ]
+        },
+        {
+          "id": "chapter-0015",
+          "title": "Chương 15: Ánh mắt",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0015.html",
+          "order": 15,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874683706/"
+          ]
+        },
+        {
+          "id": "chapter-0016",
+          "title": "Chương 16: Khu nghỉ dưỡng này đâu đâu cũng có vấn đề",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0016.html",
+          "order": 16,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874691764/"
+          ]
+        },
+        {
+          "id": "chapter-0017",
+          "title": "Chương 17: Ngày đầu tiên Phương Hiển đã bị đánh",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0017.html",
+          "order": 17,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874766647/"
+          ]
+        },
+        {
+          "id": "chapter-0018",
+          "title": "Chương 18: Hồ Kính dường như nguy cơ tứ phía",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0018.html",
+          "order": 18,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874889952/"
+          ]
+        },
+        {
+          "id": "chapter-0019",
+          "title": "Chương 19: Ướt sũng",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0019.html",
+          "order": 19,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874919450/"
+          ]
+        },
+        {
+          "id": "chapter-0020",
+          "title": "Chương 20: Thấm đẫm",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0020.html",
+          "order": 20,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/874995155/"
+          ]
+        },
+        {
+          "id": "chapter-0021",
+          "title": "Chương 21: Nhà huấn luyện Chuyện Lạ chính năng lượng",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0021.html",
+          "order": 21,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/875005752/"
+          ]
+        },
+        {
+          "id": "chapter-0022",
+          "title": "Chương 22: Địa linh nhân kiệt",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0022.html",
+          "order": 22,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/875120419/"
+          ]
+        },
+        {
+          "id": "chapter-0023",
+          "title": "Chương 23: Sát thủ liên hoàn",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0023.html",
+          "order": 23,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/875127569/"
+          ]
+        },
+        {
+          "id": "chapter-0024",
+          "title": "Chương 24: Vũ Nữ, ta thề phải bắt được ngươi!",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0024.html",
+          "order": 24,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/875292692/"
+          ]
+        },
+        {
+          "id": "chapter-0025",
+          "title": "Chương 25: Nhà gỗ, bình xịt và sát nhân cuồng Phương Hiển",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0025.html",
+          "order": 25,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/875297649/"
+          ]
+        },
+        {
+          "id": "chapter-0026",
+          "title": "Chương 26: Chân tướng, đạo cụ và Chuyện Lạ",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0026.html",
+          "order": 26,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/875401638/"
+          ]
+        },
+        {
+          "id": "chapter-0027",
+          "title": "Chương 27: Ta thích nữ nhân, cũng thích nữ Chuyện Lạ",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0027.html",
+          "order": 27,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/875412786/"
+          ]
+        },
+        {
+          "id": "chapter-0028",
+          "title": "Chương 28: Thu phục 【Vũ Nữ】!",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0028.html",
+          "order": 28,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/875406857/"
+          ]
+        },
+        {
+          "id": "chapter-0029",
+          "title": "Chương 29: Ai dám giết ta, ai dám giết ta!",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0029.html",
+          "order": 29,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/875465863/"
+          ]
+        },
+        {
+          "id": "chapter-0030",
+          "title": "Chương 30: Những người đã biến mất",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0030.html",
+          "order": 30,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/875513429/"
+          ]
+        },
+        {
+          "id": "chapter-0031",
+          "title": "Chương 31: Trên người hắn toàn là Chuyện Lạ",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0031.html",
+          "order": 31,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/875536543/"
+          ]
+        },
+        {
+          "id": "chapter-0032",
+          "title": "Chương 32: Đừng chọc Bệnh Viện",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0032.html",
+          "order": 32,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/875737662/"
+          ]
+        },
+        {
+          "id": "chapter-0033",
+          "title": "Chương 33: Tạ tội với gia đình Ôn Nhu tiểu thư",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0033.html",
+          "order": 33,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/875768800/"
+          ]
+        },
+        {
+          "id": "chapter-0034",
+          "title": "Chương 34: Hiển Tử ca bận rộn",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0034.html",
+          "order": 34,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/875915925/"
+          ]
+        },
+        {
+          "id": "chapter-0035",
+          "title": "Chương 35: Âm thanh truyền đến từ đài phát thanh",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0035.html",
+          "order": 35,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/875928248/"
+          ]
+        },
+        {
+          "id": "chapter-0036",
+          "title": "Chương 36: Tâm tư nhỏ của Tống Dĩ Chu",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0036.html",
+          "order": 36,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/876045233/"
+          ]
+        },
+        {
+          "id": "chapter-0037",
+          "title": "Chương 37: Bác sĩ Tân Hải",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0037.html",
+          "order": 37,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/876057520/"
+          ]
+        },
+        {
+          "id": "chapter-0038",
+          "title": "Chương 38: Loạn đấu",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0038.html",
+          "order": 38,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/876096521/"
+          ]
+        },
+        {
+          "id": "chapter-0039",
+          "title": "Chương 39: “Lột Da”",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0039.html",
+          "order": 39,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/876178491/"
+          ]
+        },
+        {
+          "id": "chapter-0040",
+          "title": "Chương 40: “Y Tá”",
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0040.html",
+          "order": 40,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/876217813/"
+          ]
+        }
+      ]
     }
   ],
   "language": "vi",
@@ -1114,5 +1481,5 @@
   "editorBookId": "qidian-1042290063",
   "edition": "normal",
   "baseTitle": "Ai nói nơi này có chuyện lạ?",
-  "updatedAt": "2026-12-13T21:30:00.000Z"
+  "updatedAt": "2026-12-13T22:13:14Z"
 }
