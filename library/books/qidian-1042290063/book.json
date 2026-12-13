@@ -279,6 +279,96 @@
           "sourceUrls": [
             "https://sangtacviet.com/truyen/qidian/1/1042290063/866292994/"
           ]
+        },
+        {
+          "id": "chapter-0031",
+          "title": "Chương 31: Đứa trẻ hư",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0031.html",
+          "order": 31,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/866469098/"
+          ]
+        },
+        {
+          "id": "chapter-0032",
+          "title": "Chương 32: Sao Magikarp lại khó bắt thế?",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0032.html",
+          "order": 32,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/866486950/"
+          ]
+        },
+        {
+          "id": "chapter-0033",
+          "title": "Chương 33: Đâm tra",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0033.html",
+          "order": 33,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/866487160/"
+          ]
+        },
+        {
+          "id": "chapter-0034",
+          "title": "Chương 34: 【Cá】【Điện thoại không người】",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0034.html",
+          "order": 34,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/866487046/"
+          ]
+        },
+        {
+          "id": "chapter-0035",
+          "title": "Chương 35: Trả thù",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0035.html",
+          "order": 35,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/866487072/"
+          ]
+        },
+        {
+          "id": "chapter-0036",
+          "title": "Chương 36: Đi tiểu chưa hết",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0036.html",
+          "order": 36,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/866808184/"
+          ]
+        },
+        {
+          "id": "chapter-0037",
+          "title": "Chương 37: Hình nhân giấy Chuyện Lạ có mơ thấy tất đen không?",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0037.html",
+          "order": 37,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/866821719/"
+          ]
+        },
+        {
+          "id": "chapter-0038",
+          "title": "Chương 38: Chuyện Lạ hoàn toàn có thể vận dụng vào đời sống",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0038.html",
+          "order": 38,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/866821668/"
+          ]
+        },
+        {
+          "id": "chapter-0039",
+          "title": "Chương 39: Có đó không?",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0039.html",
+          "order": 39,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/866953478/"
+          ]
+        },
+        {
+          "id": "chapter-0040",
+          "title": "Chương 40: Ta tên Phương Hiển, có gan thì đến tìm ta",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0040.html",
+          "order": 40,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/867313854/"
+          ]
         }
       ]
     }
@@ -295,5 +385,5 @@
   "editorBookId": "qidian-1042290063",
   "edition": "normal",
   "baseTitle": "Ai nói nơi này có chuyện lạ?",
-  "updatedAt": "2026-12-13T08:02:19+07:00"
+  "updatedAt": "2026-12-13T13:05:00+07:00"
 }
