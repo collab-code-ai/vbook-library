@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-13T13:05:00+07:00",
+  "updatedAt": "2026-12-13T15:00:00+07:00",
   "books": [
     {
       "id": "qidian-1050868804",
@@ -247,9 +247,9 @@
       "title": "Ai nói nơi này có chuyện lạ?",
       "edition": "normal",
       "baseTitle": "Ai nói nơi này có chuyện lạ?",
-      "updatedAt": "2026-12-13T13:05:00+07:00",
+      "updatedAt": "2026-12-13T15:00:00+07:00",
       "bookPath": "books/qidian-1042290063/book.json",
-      "latestChapter": "Chương 40: Ta tên Phương Hiển, có gan thì đến tìm ta"
+      "latestChapter": "Chương 50: Tiểu mê muội của kẻ cuồng theo dõi"
     }
   ]
 }

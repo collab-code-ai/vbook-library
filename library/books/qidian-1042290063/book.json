@@ -369,6 +369,96 @@
           "sourceUrls": [
             "https://sangtacviet.com/truyen/qidian/1/1042290063/867313854/"
           ]
+        },
+        {
+          "id": "chapter-0041",
+          "title": "Chương 41: Nói lời kỳ quái mà chẳng ai phát hiện",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0041.html",
+          "order": 41,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/867752128/"
+          ]
+        },
+        {
+          "id": "chapter-0042",
+          "title": "Chương 42: School Days",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0042.html",
+          "order": 42,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/867760792/"
+          ]
+        },
+        {
+          "id": "chapter-0043",
+          "title": "Chương 43: Hồng Long",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0043.html",
+          "order": 43,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/867769597/"
+          ]
+        },
+        {
+          "id": "chapter-0044",
+          "title": "Chương 44: Trước trận mưa lớn ấy",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0044.html",
+          "order": 44,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/867991947/"
+          ]
+        },
+        {
+          "id": "chapter-0045",
+          "title": "Chương 45: Chuyện Lạ hoàn toàn mới",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0045.html",
+          "order": 45,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/868201135/"
+          ]
+        },
+        {
+          "id": "chapter-0046",
+          "title": "Chương 46: Cổ của ngươi",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0046.html",
+          "order": 46,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/868201491/"
+          ]
+        },
+        {
+          "id": "chapter-0047",
+          "title": "Chương 47: Ai đang theo dõi trong đêm?",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0047.html",
+          "order": 47,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/868215965/"
+          ]
+        },
+        {
+          "id": "chapter-0048",
+          "title": "Chương 48: Ta chính là Chuyện Lạ đô thị",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0048.html",
+          "order": 48,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/868449773/"
+          ]
+        },
+        {
+          "id": "chapter-0049",
+          "title": "Chương 49: Ta muốn trở thành đại sư Chuyện Lạ hệ Mãnh Quỷ",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0049.html",
+          "order": 49,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/868521372/"
+          ]
+        },
+        {
+          "id": "chapter-0050",
+          "title": "Chương 50: Tiểu mê muội của kẻ cuồng theo dõi",
+          "path": "books/qidian-1042290063/volumes/volume-0001/chapter-0050.html",
+          "order": 50,
+          "sourceUrls": [
+            "https://sangtacviet.com/truyen/qidian/1/1042290063/868560775/"
+          ]
         }
       ]
     }
@@ -385,5 +475,5 @@
   "editorBookId": "qidian-1042290063",
   "edition": "normal",
   "baseTitle": "Ai nói nơi này có chuyện lạ?",
-  "updatedAt": "2026-12-13T13:05:00+07:00"
+  "updatedAt": "2026-12-13T15:00:00+07:00"
 }
