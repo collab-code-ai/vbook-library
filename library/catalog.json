@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-13T22:13:14Z",
+  "updatedAt": "2026-12-14T05:27:00Z",
   "books": [
     {
       "id": "qidian-1050868804",
@@ -247,9 +247,9 @@
       "title": "Ai nói nơi này có chuyện lạ?",
       "edition": "normal",
       "baseTitle": "Ai nói nơi này có chuyện lạ?",
-      "updatedAt": "2026-12-13T22:13:14Z",
+      "updatedAt": "2026-12-14T05:27:00Z",
       "bookPath": "books/qidian-1042290063/book.json",
-      "latestChapter": "Chương 40: “Y Tá”"
+      "latestChapter": "Chương 60: Toàn Qua tái khởi động, việc làm thêm, mắc kẹt"
     }
   ]
 }
