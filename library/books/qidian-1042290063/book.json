@@ -1825,6 +1825,366 @@
           "sourceUrls": [
             "https://sangtacviet.com/truyen/qidian/1/1042290063/879246732/"
           ]
+        },
+        {
+          "id": "chapter-0081",
+          "title": "Chương 81: Khởi đầu chuyện gặp nạn của Tuệ Tuệ Tử",
+          "order": 81,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0081.html"
+        },
+        {
+          "id": "chapter-0082",
+          "title": "Chương 82: Chạy trốn!",
+          "order": 82,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0082.html"
+        },
+        {
+          "id": "chapter-0083",
+          "title": "Chương 83: Trong số tình nguyện viên còn có người tốt sao?",
+          "order": 83,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0083.html"
+        },
+        {
+          "id": "chapter-0084",
+          "title": "Chương 84: Nghiên cứu về Trường Mộng",
+          "order": 84,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0084.html"
+        },
+        {
+          "id": "chapter-0085",
+          "title": "Chương 85: Tuệ Tuệ Tử lại tè ra quần",
+          "order": 85,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0085.html"
+        },
+        {
+          "id": "chapter-0086",
+          "title": "Chương 86: Chuyện Lạ giới hạn theo khu vực",
+          "order": 86,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0086.html"
+        },
+        {
+          "id": "chapter-0087",
+          "title": "Chương 87: Giấc mộng của Hùng Dã — Kẻ giết vợ",
+          "order": 87,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0087.html"
+        },
+        {
+          "id": "chapter-0088",
+          "title": "Chương 88: Kẻ cuồng sát mới",
+          "order": 88,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0088.html"
+        },
+        {
+          "id": "chapter-0089",
+          "title": "Chương 89: Không có Chuyện Lạ, Phương Hiển ta vẫn đánh đâu thắng đó",
+          "order": 89,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0089.html"
+        },
+        {
+          "id": "chapter-0090",
+          "title": "Chương 90: Nhà giam vĩnh cửu không thể thoát khỏi",
+          "order": 90,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0090.html"
+        },
+        {
+          "id": "chapter-0091",
+          "title": "Chương 91: Thần khám và cuộc tranh đoạt Đạo Quán Chủ",
+          "order": 91,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0091.html"
+        },
+        {
+          "id": "chapter-0092",
+          "title": "Chương 92: Chúng ta cùng trở thành đại sư huấn luyện Chuyện Lạ nào!",
+          "order": 92,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0092.html"
+        },
+        {
+          "id": "chapter-0093",
+          "title": "Chương 93: Nụ hôn đầu của Tuệ Tuệ Tử, Phương Hiển tỉnh lại!",
+          "order": 93,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0093.html"
+        },
+        {
+          "id": "chapter-0094",
+          "title": "Chương 94: Thu phục Chuyện Lạ mới!",
+          "order": 94,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0094.html"
+        },
+        {
+          "id": "chapter-0095",
+          "title": "Chương 95",
+          "order": 95,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0095.html"
+        },
+        {
+          "id": "chapter-0096",
+          "title": "Chương 96: Thi cuối kỳ, tiến vào chiếm giữ Hồng Long",
+          "order": 96,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0096.html"
+        },
+        {
+          "id": "chapter-0097",
+          "title": "Chương 97: Uy hiếp hay dụ dỗ, tóm lại là chiêu mộ",
+          "order": 97,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0097.html"
+        },
+        {
+          "id": "chapter-0098",
+          "title": "Chương 98: Phương Hiển: Ta sợ sóng to gió lớn sao?",
+          "order": 98,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0098.html"
+        },
+        {
+          "id": "chapter-0099",
+          "title": "Chương 99: Giá lâm",
+          "order": 99,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0099.html"
+        },
+        {
+          "id": "chapter-0100",
+          "title": "Chương 100: Từ nay về sau, ta chính là Hồng Long",
+          "order": 100,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0100.html"
+        },
+        {
+          "id": "chapter-0101",
+          "title": "Chương 101: Cuộc sống chủ tịch bắt đầu từ con số không",
+          "order": 101,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0101.html"
+        },
+        {
+          "id": "chapter-0102",
+          "title": "Chương 102: Phân bộ Tân Hải, phó bản của bác sĩ trường học",
+          "order": 102,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0102.html"
+        },
+        {
+          "id": "chapter-0103",
+          "title": "Chương 103: Tin tức từ Giang Ninh, nhiệm vụ Chuyện Lạ mới",
+          "order": 103,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0103.html"
+        },
+        {
+          "id": "chapter-0104",
+          "title": "Chương 104: Cáo và thỏ con cũng có thể chung sống rất vui vẻ",
+          "order": 104,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0104.html"
+        },
+        {
+          "id": "chapter-0105",
+          "title": "Chương 105: Phiên bản mới, bản đồ mới — Tiểu Giang Ninh thần bí hồi sinh",
+          "order": 105,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0105.html"
+        },
+        {
+          "id": "chapter-0106",
+          "title": "Chương 106: Nhà tù nữ Sái Thủ, chợ đen",
+          "order": 106,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0106.html"
+        },
+        {
+          "id": "chapter-0107",
+          "title": "Chương 107: Người mới trong thế giới Chuyện Lạ, mua sắm đạo cụ Chuyện Lạ",
+          "order": 107,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0107.html"
+        },
+        {
+          "id": "chapter-0108",
+          "title": "Chương 108: Quan niệm đúng sai mộc mạc của con người",
+          "order": 108,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0108.html"
+        },
+        {
+          "id": "chapter-0109",
+          "title": "Chương 109: Có thứ gì đó âm thầm bồi dưỡng Nhân Loại Dị Thường",
+          "order": 109,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0109.html"
+        },
+        {
+          "id": "chapter-0110",
+          "title": "Chương 110: Diêu Tuệ thẳng thắn, Chuyện Lạ nghĩa trang",
+          "order": 110,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0110.html"
+        },
+        {
+          "id": "chapter-0111",
+          "title": "Chương 111: Ghi chép của Bọ Ngựa, nghĩa trang cũng có huynh đệ Chuyện Lạ",
+          "order": 111,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0111.html"
+        },
+        {
+          "id": "chapter-0112",
+          "title": "Chương 112: Cuối cùng cũng lên đường tới 【Trấn Toàn Qua】!",
+          "order": 112,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0112.html"
+        },
+        {
+          "id": "chapter-0113",
+          "title": "Chương 113: Cuồng Toàn Qua — Phần một",
+          "order": 113,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0113.html"
+        },
+        {
+          "id": "chapter-0114",
+          "title": "Chương 114: Ngươi ôm ta rơi nước mắt, nói thế giới này quá phức tạp",
+          "order": 114,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0114.html"
+        },
+        {
+          "id": "chapter-0115",
+          "title": "Chương 115: Hộ khẩu bản địa trấn Toàn Qua",
+          "order": 115,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0115.html"
+        },
+        {
+          "id": "chapter-0116",
+          "title": "Chương 116: Mây, dây rốn, bệnh viện",
+          "order": 116,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0116.html"
+        },
+        {
+          "id": "chapter-0117",
+          "title": "Chương 117: Tiểu Hắc khéo dùng kế Toàn Qua, Phương Hiển đại phá đài dây rốn",
+          "order": 117,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0117.html"
+        },
+        {
+          "id": "chapter-0118",
+          "title": "Chương 118: Toàn Qua từ đâu tới, đạo cụ hoa lệ",
+          "order": 118,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0118.html"
+        },
+        {
+          "id": "chapter-0119",
+          "title": "Chương 119: Cuộc sống là vòng xoáy của người trưởng thành!",
+          "order": 119,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0119.html"
+        },
+        {
+          "id": "chapter-0120",
+          "title": "Chương 120: Toàn Qua của Phương Hiển, thu hoạch và cạm bẫy?",
+          "order": 120,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0120.html"
+        },
+        {
+          "id": "chapter-0121",
+          "title": "Chương 121: Rợn Tóc Gáy, cự vật dưới đáy hồ!",
+          "order": 121,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0121.html"
+        },
+        {
+          "id": "chapter-0122",
+          "title": "Chương 122: Dẫu trong thời kỳ đi xuống, vẫn phải hiên ngang đứng đầu con sóng! (Một)",
+          "order": 122,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0122.html"
+        },
+        {
+          "id": "chapter-0123",
+          "title": "Chương 123: Dẫu trong thời kỳ đi xuống, vẫn phải hiên ngang đứng đầu con sóng! (Hai)",
+          "order": 123,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0123.html"
+        },
+        {
+          "id": "chapter-0124",
+          "title": "Chương 124: Nhớ thỏ con",
+          "order": 124,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0124.html"
+        },
+        {
+          "id": "chapter-0125",
+          "title": "Chương 125: Thần khám 【Độc Ngã Chi Nhân】, quyết đoán của Diêu Tuệ",
+          "order": 125,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0125.html"
+        },
+        {
+          "id": "chapter-0126",
+          "title": "Chương 126: Chuyện Lạ mới, kẻ địch mới",
+          "order": 126,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0126.html"
+        },
+        {
+          "id": "chapter-0127",
+          "title": "Chương 127: Lén đến nhà Tống Dĩ Chu",
+          "order": 127,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0127.html"
+        },
+        {
+          "id": "chapter-0128",
+          "title": "Chương 128: Gia đình bình thường của Tống Dĩ Chu, bác sĩ tâm lý Vệ Quang Minh",
+          "order": 128,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0128.html"
+        },
+        {
+          "id": "chapter-0129",
+          "title": "Chương 129: Người Chủ Trì tới! (Một)",
+          "order": 129,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0129.html"
+        },
+        {
+          "id": "chapter-0130",
+          "title": "Chương 130: Người Chủ Trì tới! (Hai)",
+          "order": 130,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0130.html"
+        },
+        {
+          "id": "chapter-0131",
+          "title": "Chương 131: Vẫn phải là Rợn Tóc Gáy chính hiệu",
+          "order": 131,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0131.html"
+        },
+        {
+          "id": "chapter-0132",
+          "title": "Chương 132: Học thành trở về, người giấy 【Kim Đồng】",
+          "order": 132,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0132.html"
+        },
+        {
+          "id": "chapter-0133",
+          "title": "Chương 133: Người Chủ Trì, Quân Vụ Cục",
+          "order": 133,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0133.html"
+        },
+        {
+          "id": "chapter-0134",
+          "title": "Chương 134: Người Chủ Trì giả, nhạc phụ thật",
+          "order": 134,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0134.html"
+        },
+        {
+          "id": "chapter-0135",
+          "title": "Chương 135: Các ông bố và tên tóc vàng xăm trổ khó đối phó",
+          "order": 135,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0135.html"
+        },
+        {
+          "id": "chapter-0136",
+          "title": "Chương 136: Ta tên Phương Hiển, là người tốt!",
+          "order": 136,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0136.html"
+        },
+        {
+          "id": "chapter-0137",
+          "title": "Chương 137: An Nguyên Khánh lôi kéo, tâm tư nhỏ của Tống Bình Cương",
+          "order": 137,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0137.html"
+        },
+        {
+          "id": "chapter-0138",
+          "title": "Chương 138: Công năng thần khám, phần mới trong nhật ký Diệp Thiên Vương",
+          "order": 138,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0138.html"
+        },
+        {
+          "id": "chapter-0139",
+          "title": "Chương 139: Trở về quê hương",
+          "order": 139,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0139.html"
+        },
+        {
+          "id": "chapter-0140",
+          "title": "Chương 140: Biến cố ẩn giấu",
+          "order": 140,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0140.html"
         }
       ]
     }
@@ -1841,5 +2201,5 @@
   "editorBookId": "qidian-1042290063",
   "edition": "normal",
   "baseTitle": "Ai nói nơi này có chuyện lạ?",
-  "updatedAt": "2026-12-14T11:11:00Z"
+  "updatedAt": "2026-12-15T03:28:00Z"
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-14T11:11:00Z",
+  "updatedAt": "2026-12-15T03:28:00Z",
   "books": [
     {
       "id": "qidian-1050868804",
@@ -247,9 +247,9 @@
       "title": "Ai nói nơi này có chuyện lạ?",
       "edition": "normal",
       "baseTitle": "Ai nói nơi này có chuyện lạ?",
-      "updatedAt": "2026-12-14T11:11:00Z",
+      "updatedAt": "2026-12-15T03:28:00Z",
       "bookPath": "books/qidian-1042290063/book.json",
-      "latestChapter": "Chương 80: Từ hôm nay bắt đầu mơ giữa ban ngày"
+      "latestChapter": "Chương 140: Biến cố ẩn giấu"
     }
   ]
 }
