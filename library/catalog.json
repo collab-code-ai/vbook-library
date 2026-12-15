@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-15T20:00:39.581Z",
+  "updatedAt": "2026-12-15T21:44:19.651Z",
   "books": [
     {
       "id": "qidian-1050868804",
@@ -247,7 +247,7 @@
       "title": "Ai nói nơi này có chuyện lạ?",
       "edition": "normal",
       "baseTitle": "Ai nói nơi này có chuyện lạ?",
-      "updatedAt": "2026-12-15T20:00:39.581Z",
+      "updatedAt": "2026-12-15T21:44:19.651Z",
       "bookPath": "books/qidian-1042290063/book.json",
       "latestChapter": "Chương 140: Biến cố ẩn giấu"
     }
