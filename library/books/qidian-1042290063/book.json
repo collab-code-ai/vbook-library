@@ -3145,6 +3145,126 @@
           "title": "Chương 300: Chuyển biến xấu",
           "order": 300,
           "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0300.html"
+        },
+        {
+          "id": "chapter-0301",
+          "title": "Chương 301: Thiên Hy",
+          "order": 301,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0301.html"
+        },
+        {
+          "id": "chapter-0302",
+          "title": "Chương 302: Lục Hợp",
+          "order": 302,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0302.html"
+        },
+        {
+          "id": "chapter-0303",
+          "title": "Chương 303: Giẫm đạp",
+          "order": 303,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0303.html"
+        },
+        {
+          "id": "chapter-0304",
+          "title": "Chương 304: Địa ngục",
+          "order": 304,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0304.html"
+        },
+        {
+          "id": "chapter-0305",
+          "title": "Chương 305: Thiên Vương",
+          "order": 305,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0305.html"
+        },
+        {
+          "id": "chapter-0306",
+          "title": "Chương 306: Sau cuộc giẫm đạp, An Nguyên Khánh và Bằng Hữu",
+          "order": 306,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0306.html"
+        },
+        {
+          "id": "chapter-0307",
+          "title": "Chương 307: Y tế Kiến Sinh, bệnh nhân “Linh Môi”",
+          "order": 307,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0307.html"
+        },
+        {
+          "id": "chapter-0308",
+          "title": "Chương 308: Một trái tim, một mạng",
+          "order": 308,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0308.html"
+        },
+        {
+          "id": "chapter-0309",
+          "title": "Chương 309: Hắc Sắc Quan Quách, chúc mừng Ngày của Mẹ, Diệp mụ mụ",
+          "order": 309,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0309.html"
+        },
+        {
+          "id": "chapter-0310",
+          "title": "Chương 310: Điểm danh mạnh lên, đếm ngược tổng tuyển cử",
+          "order": 310,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0310.html"
+        },
+        {
+          "id": "chapter-0311",
+          "title": "Chương 311: Sự kiện linh dị liên quan đến đảo Sùng Quang",
+          "order": 311,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0311.html"
+        },
+        {
+          "id": "chapter-0312",
+          "title": "Chương 312: Thành phố đáng sợ, ta đáng sợ",
+          "order": 312,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0312.html"
+        },
+        {
+          "id": "chapter-0313",
+          "title": "Chương 313: Tin nhắn của người chết, vé lên tàu",
+          "order": 313,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0313.html"
+        },
+        {
+          "id": "chapter-0314",
+          "title": "Chương 314: Không cần bị xe tải tông, Hiển Tử cũng có thể tới dị thế giới!",
+          "order": 314,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0314.html"
+        },
+        {
+          "id": "chapter-0315",
+          "title": "Chương 315: La Trình và cái bóng nho nhỏ",
+          "order": 315,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0315.html"
+        },
+        {
+          "id": "chapter-0316",
+          "title": "Chương 316: Phương Hiển ra biển",
+          "order": 316,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0316.html"
+        },
+        {
+          "id": "chapter-0317",
+          "title": "Chương 317: Bóng ma trên mặt biển, Thiên Việt chào đón ngươi!",
+          "order": 317,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0317.html"
+        },
+        {
+          "id": "chapter-0318",
+          "title": "Chương 318: Ta ở Thiên Việt rất nhớ ngươi",
+          "order": 318,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0318.html"
+        },
+        {
+          "id": "chapter-0319",
+          "title": "Chương 319: Tân Hiển diễn tấu cho những người đã khuất ở nơi không người",
+          "order": 319,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0319.html"
+        },
+        {
+          "id": "chapter-0320",
+          "title": "Chương 320: Muôn hình vạn trạng, tầng tám",
+          "order": 320,
+          "path": "books/qidian-1042290063/volumes/volume-0002/chapter-0320.html"
         }
       ]
     }
@@ -3162,5 +3282,5 @@
   "edition": "normal",
   "baseTitle": "Ai nói nơi này có chuyện lạ?",
   "updatedAt": "2026-12-16T11:24:00+07:00",
-  "latestChapter": "Chương 300: Chuyển biến xấu"
+  "latestChapter": "Chương 320: Muôn hình vạn trạng, tầng tám"
 }
