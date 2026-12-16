@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-16T11:24:00+07:00",
+  "updatedAt": "2026-12-17T02:14:09+07:00",
   "books": [
     {
       "id": "qidian-1050868804",
@@ -247,7 +247,7 @@
       "title": "Ai nói nơi này có chuyện lạ?",
       "edition": "normal",
       "baseTitle": "Ai nói nơi này có chuyện lạ?",
-      "updatedAt": "2026-12-16T11:24:00+07:00",
+      "updatedAt": "2026-12-17T02:14:09+07:00",
       "bookPath": "books/qidian-1042290063/book.json",
       "latestChapter": "Chương 320: Muôn hình vạn trạng, tầng tám"
     }
