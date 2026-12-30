@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryName": "VBook Personal Library",
-  "updatedAt": "2026-12-30T05:23:33.365Z",
+  "updatedAt": "2026-12-30T06:47:57.839Z",
   "books": [
     {
       "id": "qidian-1050868804",
@@ -247,9 +247,9 @@
       "title": "Ai nói nơi này có chuyện lạ?",
       "edition": "normal",
       "baseTitle": "Ai nói nơi này có chuyện lạ?",
-      "updatedAt": "2026-12-30T05:23:33.365Z",
+      "updatedAt": "2026-12-30T06:47:57.839Z",
       "bookPath": "books/qidian-1042290063/book.json",
-      "latestChapter": "Chương 120: Đại Hội Vỡ Kính, liên quân linh dị!"
+      "latestChapter": "Chương 140: Vỏ Xác Kỳ Lân, Đại Chiến Kinh Thiên, Linh Kính Cùng Diệt Vong (Một)"
     }
   ]
 }
